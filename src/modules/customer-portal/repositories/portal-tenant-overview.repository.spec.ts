@@ -12,7 +12,9 @@ interface CapturedQuery {
   hasLeftJoin: boolean;
   leftJoinTable?: unknown;
   hasGroupBy: boolean;
+  groupByArgs: unknown[];
   hasOrderBy: boolean;
+  orderByArgs: unknown[];
   limitArg?: number;
 }
 
@@ -123,7 +125,9 @@ function createOverviewDbMock(fixtures: MockFixtureData) {
             projectionValues,
             hasLeftJoin: false,
             hasGroupBy: false,
+            groupByArgs: [],
             hasOrderBy: false,
+            orderByArgs: [],
           };
           capturedQueries.push(record);
 
@@ -137,12 +141,14 @@ function createOverviewDbMock(fixtures: MockFixtureData) {
               record.whereClause = clause;
               return chain;
             }),
-            groupBy: mock(() => {
+            groupBy: mock((...args: unknown[]) => {
               record.hasGroupBy = true;
+              record.groupByArgs = args;
               return chain;
             }),
-            orderBy: mock(() => {
+            orderBy: mock((...args: unknown[]) => {
               record.hasOrderBy = true;
+              record.orderByArgs = args;
               return chain;
             }),
             limit: mock((n: number) => {
@@ -437,6 +443,82 @@ describe('PortalTenantOverviewRepository', () => {
         q.projectionKeys.includes('action'),
     );
     expect(recentAuditQuery?.limitArg).toBe(6);
+
+    const authMethodQuery = capturedQueries.find(
+      (q) => q.table === schema.user && q.projectionKeys.includes('method'),
+    );
+    expect(authMethodQuery?.hasGroupBy).toBe(true);
+    expect(authMethodQuery?.hasOrderBy).toBe(true);
+    const methodExprIdx =
+      authMethodQuery?.projectionKeys.indexOf('method') ?? -1;
+    const compiledMethodExpr = compileSql(
+      authMethodQuery?.projectionValues[methodExprIdx] as SQL | undefined,
+    );
+    expect(compiledMethodExpr.sql).toBe(
+      `upper(coalesce(nullif(trim("user"."last_login_method"), ''), 'email'))`,
+    );
+    const compiledGroupExpr = compileSql(
+      authMethodQuery?.groupByArgs[0] as SQL | undefined,
+    );
+    expect(compiledGroupExpr.sql).toBe(compiledMethodExpr.sql);
+    const compiledOrderExpr = compileSql(
+      authMethodQuery?.orderByArgs[0] as SQL | undefined,
+    );
+    expect(compiledOrderExpr.sql).toBe('count(*) desc');
+
+    const oauthAggregateQuery = capturedQueries.find(
+      (q) =>
+        q.table === schema.oauthClient &&
+        q.projectionKeys.includes('pkceCount'),
+    );
+    const pkceExprIdx =
+      oauthAggregateQuery?.projectionKeys.indexOf('pkceCount') ?? -1;
+    const compiledPkceExpr = compileSql(
+      oauthAggregateQuery?.projectionValues[pkceExprIdx] as SQL | undefined,
+    );
+    expect(compiledPkceExpr.sql).toBe(
+      `count(*) filter (where coalesce("oauth_client"."require_pkce", true) = true)`,
+    );
+  });
+
+  test('normalizes_blank_auth_methods_and_counts_null_pkce_as_enabled', async () => {
+    const since24h = new Date('2026-11-26T16:00:00.000Z');
+    const since14d = new Date('2026-11-14T00:00:00.000Z');
+
+    const { dbMock } = createOverviewDbMock({
+      authMethodRows: [
+        { method: '', total: 4 },
+        { method: 'GITHUB', total: 2 },
+      ],
+      oauthClientCounts: [{ total: 1, active: 1, pkceCount: 1 }],
+      recentOAuthClients: [
+        {
+          id: 'oa_legacy',
+          clientId: 'legacy_client',
+          name: 'Legacy Client',
+          disabled: null,
+          requirePKCE: null,
+          redirectUris: [],
+          tokenEndpointAuthMethod: null,
+          metadata: null,
+          createdAt: new Date('2026-11-26T00:00:00.000Z'),
+        },
+      ],
+    });
+
+    const repo = new PortalTenantOverviewRepository(dbMock as never);
+    const result = await repo.getTenantAggregates(
+      'ten_edge',
+      since24h,
+      since14d,
+    );
+
+    expect(result.users.authMethodDistribution).toEqual([
+      { method: 'EMAIL', count: 4 },
+      { method: 'GITHUB', count: 2 },
+    ]);
+    expect(result.oauthClients.pkceCount).toBe(1);
+    expect(result.oauthClients.recent[0]?.pkceRequired).toBe(true);
   });
 
   test('handles_empty_tenant_and_nullable_columns_gracefully', async () => {

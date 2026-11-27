@@ -110,7 +110,7 @@ export class PortalTenantOverviewRepository implements IPortalTenantOverviewRepo
     since14d: Date,
   ): Promise<TenantOverviewDbAggregates> {
     const now = new Date();
-    const authMethodExpr = sql<string>`upper(coalesce(${schema.user.lastLoginMethod}, 'email'))`;
+    const authMethodExpr = sql<string>`upper(coalesce(nullif(trim(${schema.user.lastLoginMethod}), ''), 'email'))`;
 
     const [
       userCountRows,
@@ -150,7 +150,8 @@ export class PortalTenantOverviewRepository implements IPortalTenantOverviewRepo
         })
         .from(schema.user)
         .where(eq(schema.user.tenantId, tenantId))
-        .groupBy(authMethodExpr),
+        .groupBy(authMethodExpr)
+        .orderBy(desc(count())),
       this.db
         .select({
           id: schema.user.id,
@@ -222,7 +223,7 @@ export class PortalTenantOverviewRepository implements IPortalTenantOverviewRepo
         .select({
           total: count(),
           active: sql<number>`count(*) filter (where coalesce(${schema.oauthClient.disabled}, false) = false)`,
-          pkceCount: sql<number>`count(*) filter (where ${schema.oauthClient.requirePKCE} = true)`,
+          pkceCount: sql<number>`count(*) filter (where coalesce(${schema.oauthClient.requirePKCE}, true) = true)`,
         })
         .from(schema.oauthClient)
         .where(eq(schema.oauthClient.tenantId, tenantId)),
