@@ -1,5 +1,6 @@
 export * from './rbac.module';
 export * from './services/organization-role.service';
+export * from './services/organization-role-template.service';
 export * from './services/rbac-permission.service';
 export * from './services/permission-scope.service';
 export * from './services/permission-scope-cache.service';

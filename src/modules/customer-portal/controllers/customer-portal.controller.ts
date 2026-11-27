@@ -44,9 +44,11 @@ import {
   PortalTenantUserResponseDto,
   UpdatePortalTenantDto,
 } from '../dto/customer-portal.dto';
+import { PortalTenantOverviewResponse } from '../dto/portal-tenant-overview.dto';
 import { TenantOwnerGuard } from '../guards/tenant-owner.guard';
 import { CustomerPortalService } from '../services/customer-portal.service';
 import { PortalTenantOrgsService } from '../services/portal-tenant-orgs.service';
+import { PortalTenantOverviewService } from '../services/portal-tenant-overview.service';
 import { PortalTenantUsersService } from '../services/portal-tenant-users.service';
 import { PortalTenantApiKeysService } from '../services/portal-tenant-api-keys.service';
 
@@ -69,6 +71,7 @@ export class CustomerPortalController {
     private readonly portalTenantOrgsService: PortalTenantOrgsService,
     private readonly tenantFeatureConfigService: TenantFeatureConfigService,
     private readonly portalTenantApiKeysService: PortalTenantApiKeysService,
+    private readonly portalTenantOverviewService: PortalTenantOverviewService,
   ) {}
 
   private extractUserId(session: PortalSessionContext | null): string {
@@ -114,6 +117,16 @@ export class CustomerPortalController {
   ): Promise<TenantResponseDto> {
     const tenant = await this.portalService.getTenant(tenantId);
     return TenantResponseDto.fromEntity(tenant);
+  }
+
+  @Get(':tenantId/overview')
+  @ApiOperation({
+    summary: 'Ringkasan metrik, kesiapan setup, fitur, dan aktivitas tenant',
+  })
+  async getTenantOverview(
+    @Param('tenantId') tenantId: string,
+  ): Promise<PortalTenantOverviewResponse> {
+    return this.portalTenantOverviewService.getOverview(tenantId);
   }
 
   @Patch(':tenantId')

@@ -6,6 +6,8 @@ import {
   ListPortalTenantUsersQueryDto,
   PortalTenantUserResponseDto,
 } from '../dto/customer-portal.dto';
+import { PortalTenantOverviewResponse } from '../dto/portal-tenant-overview.dto';
+import { PortalTenantOverviewService } from '../services/portal-tenant-overview.service';
 import { PortalTenantUsersService } from '../services/portal-tenant-users.service';
 
 @ApiTags('Operator / Tenants')
@@ -15,7 +17,19 @@ export class OperatorTenantUsersController {
   constructor(
     private readonly tenantService: TenantService,
     private readonly portalTenantUsersService: PortalTenantUsersService,
+    private readonly portalTenantOverviewService: PortalTenantOverviewService,
   ) {}
+
+  @Get(':tenantId/overview')
+  @RequirePlatformPermission('tenant:read')
+  @ApiOperation({
+    summary: 'Ringkasan metrik dan kesiapan tenant untuk operator platform',
+  })
+  async getTenantOverview(
+    @Param('tenantId') tenantId: string,
+  ): Promise<PortalTenantOverviewResponse> {
+    return this.portalTenantOverviewService.getOverview(tenantId);
+  }
 
   @Get(':tenantId/users')
   @RequirePlatformPermission('user:read')
