@@ -28,6 +28,8 @@ import {
 } from '@/modules/feature-tier';
 import { TenantResponseDto } from '@/modules/tenant';
 import {
+  ChangePortalTenantPlanDto,
+  ChangePortalTenantPlanResponseDto,
   CreatePortalOAuthClientDto,
   CreatePortalTenantDto,
   ListPortalBillingQueryDto,
@@ -246,6 +248,30 @@ export class CustomerPortalController {
       total: billing.total,
       page: billing.page,
       pageSize: billing.pageSize,
+    };
+  }
+
+  @Post(':tenantId/billing/change-plan')
+  @ApiOperation({
+    summary:
+      'Ajukan perubahan paket tier tenant (langsung aktif atau permintaan Enterprise)',
+  })
+  async changeTenantPlan(
+    @Param('tenantId') tenantId: string,
+    @Session() session: PortalSessionContext | null,
+    @Body() body: ChangePortalTenantPlanDto,
+  ): Promise<ChangePortalTenantPlanResponseDto> {
+    const userId = this.extractUserId(session);
+    const result = await this.portalService.changeTenantPlan(
+      tenantId,
+      userId,
+      body,
+    );
+
+    return {
+      mode: result.mode,
+      tenant: TenantResponseDto.fromEntity(result.tenant),
+      billingRecord: BillingRecordResponseDto.fromEntity(result.billingRecord),
     };
   }
 

@@ -9,6 +9,7 @@ import {
   IsOptional,
   IsString,
   Max,
+  MaxLength,
   Min,
   MinLength,
   registerDecorator,
@@ -21,6 +22,7 @@ import type {
   TenantStatus,
 } from '@/database/schema';
 import { BillingRecordResponseDto } from '@/modules/billing';
+import { TenantResponseDto } from '@/modules/tenant';
 import type { PortalOAuthClientType } from '../interfaces/portal-oauth-client-repository.interface';
 import type { PortalTenantUserRow } from '../interfaces/portal-tenant-user-repository.interface';
 
@@ -488,7 +490,9 @@ export class ListPortalTenantApiKeysQueryDto {
   @Max(100)
   pageSize?: number = 10;
 
-  @ApiPropertyOptional({ description: 'Cari berdasarkan nama, prefix, atau email' })
+  @ApiPropertyOptional({
+    description: 'Cari berdasarkan nama, prefix, atau email',
+  })
   @IsOptional()
   @IsString()
   search?: string;
@@ -575,4 +579,34 @@ export class PortalTenantApiKeyResponseDto {
     description: 'Plaintext API key; hanya dikembalikan sekali saat POST.',
   })
   plainApiKey?: string;
+}
+
+export class ChangePortalTenantPlanDto {
+  @ApiProperty({ example: 'tier_business' })
+  @Transform(trimString)
+  @IsString()
+  @MinLength(1)
+  tierId!: string;
+
+  @ApiProperty({ enum: ['monthly', 'yearly'], example: 'monthly' })
+  @IsIn(['monthly', 'yearly'])
+  billingCycle!: 'monthly' | 'yearly';
+
+  @ApiPropertyOptional({ maxLength: 300 })
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @MaxLength(300)
+  note?: string;
+}
+
+export class ChangePortalTenantPlanResponseDto {
+  @ApiProperty({ enum: ['switched', 'contact_sales'] })
+  mode!: 'switched' | 'contact_sales';
+
+  @ApiProperty({ type: () => TenantResponseDto })
+  tenant!: TenantResponseDto;
+
+  @ApiProperty({ type: () => BillingRecordResponseDto })
+  billingRecord!: BillingRecordResponseDto;
 }

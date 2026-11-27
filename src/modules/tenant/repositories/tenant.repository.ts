@@ -20,11 +20,21 @@ export class TenantRepository implements ITenantRepository {
 
   async findById(id: string): Promise<TenantRow | null> {
     const [found] = await this.db
-      .select()
+      .select({
+        tenant: schema.tenant,
+        ownerName: schema.user.name,
+        ownerEmail: schema.user.email,
+      })
       .from(schema.tenant)
+      .leftJoin(schema.user, eq(schema.tenant.ownerUserId, schema.user.id))
       .where(eq(schema.tenant.id, id))
       .limit(1);
-    return found ?? null;
+    if (!found) return null;
+    return {
+      ...found.tenant,
+      ownerName: found.ownerName ?? null,
+      ownerEmail: found.ownerEmail ?? null,
+    };
   }
 
   async findBySlug(slug: string): Promise<TenantRow | null> {
@@ -70,10 +80,15 @@ export class TenantRepository implements ITenantRepository {
       query.pageSize,
     );
 
-    const [items, countRows] = await Promise.all([
+    const [rows, countRows] = await Promise.all([
       this.db
-        .select()
+        .select({
+          tenant: schema.tenant,
+          ownerName: schema.user.name,
+          ownerEmail: schema.user.email,
+        })
         .from(schema.tenant)
+        .leftJoin(schema.user, eq(schema.tenant.ownerUserId, schema.user.id))
         .where(whereClause)
         .orderBy(desc(schema.tenant.createdAt))
         .limit(pageSize)
@@ -82,7 +97,11 @@ export class TenantRepository implements ITenantRepository {
     ]);
 
     return {
-      items,
+      items: rows.map((row) => ({
+        ...row.tenant,
+        ownerName: row.ownerName ?? null,
+        ownerEmail: row.ownerEmail ?? null,
+      })),
       total: Number(countRows[0]?.total ?? 0),
     };
   }

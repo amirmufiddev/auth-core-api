@@ -5,6 +5,7 @@ import { DatabaseModule } from '@/database/database.module';
 import { RbacModule } from '@/modules/rbac';
 import { TenantModule } from '@/modules/tenant';
 import { OperatorFeatureTierController } from './controllers/operator-feature-tier.controller';
+import { PublicPricingController } from './controllers/public-pricing.controller';
 import { FEATURE_TIER_REPOSITORY_TOKEN } from './interfaces/feature-tier-repository.interface';
 import { FeatureTierRepository } from './repositories/feature-tier.repository';
 import { FeatureCatalogService } from './services/feature-catalog.service';
@@ -19,7 +20,7 @@ import { TenantFeatureConfigService } from './services/tenant-feature-config.ser
     TenantModule,
     RbacModule,
   ],
-  controllers: [OperatorFeatureTierController],
+  controllers: [OperatorFeatureTierController, PublicPricingController],
   providers: [
     {
       provide: FEATURE_TIER_REPOSITORY_TOKEN,

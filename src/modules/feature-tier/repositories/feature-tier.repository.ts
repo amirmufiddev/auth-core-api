@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { asc, eq, and, sql } from 'drizzle-orm';
+import { asc, eq, and, ne, sql } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DRIZZLE } from '@/database/database.constants';
 import * as schema from '@/database/schema';
@@ -13,6 +13,7 @@ import type {
 import type {
   IFeatureTierRepository,
   TierWithFeatures,
+  UpdateTierPricingRepoInput,
   UpsertTenantFeatureConfigInput,
 } from '../interfaces/feature-tier-repository.interface';
 
@@ -108,6 +109,46 @@ export class FeatureTierRepository implements IFeatureTierRepository {
       .where(eq(schema.authTiers.id, tierId))
       .limit(1);
     return row ?? null;
+  }
+
+  async updateTierPricing(
+    tierId: string,
+    input: UpdateTierPricingRepoInput,
+  ): Promise<AuthTier | null> {
+    return this.db.transaction(async (tx) => {
+      if (input.isPopular === true) {
+        await tx
+          .update(schema.authTiers)
+          .set({ isPopular: false, updatedAt: new Date() })
+          .where(ne(schema.authTiers.id, tierId));
+      }
+
+      const patch: Partial<typeof schema.authTiers.$inferInsert> = {
+        updatedAt: new Date(),
+      };
+      if (input.name !== undefined) patch.name = input.name;
+      if (input.description !== undefined)
+        patch.description = input.description;
+      if (input.monthlyPrice !== undefined)
+        patch.monthlyPrice = input.monthlyPrice;
+      if (input.yearlyPrice !== undefined)
+        patch.yearlyPrice = input.yearlyPrice;
+      if (input.currency !== undefined) patch.currency = input.currency;
+      if (input.isPopular !== undefined) patch.isPopular = input.isPopular;
+      if (input.isCustomPrice !== undefined)
+        patch.isCustomPrice = input.isCustomPrice;
+      if (input.maxOAuthClients !== undefined)
+        patch.maxOAuthClients = input.maxOAuthClients;
+      if (input.ctaLabel !== undefined) patch.ctaLabel = input.ctaLabel;
+
+      const [updated] = await tx
+        .update(schema.authTiers)
+        .set(patch)
+        .where(eq(schema.authTiers.id, tierId))
+        .returning();
+
+      return updated ?? null;
+    });
   }
 
   async getTierFeatureIds(tierId: string): Promise<string[]> {

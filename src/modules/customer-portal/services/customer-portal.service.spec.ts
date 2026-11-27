@@ -575,6 +575,15 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
             makeTenantRow({ ...tenantRow, name: input.name ?? tenantRow.name }),
           );
         }),
+        changeTier: mock((_id, tierId: string) =>
+          Promise.resolve(
+            makeTenantRow({
+              ...tenantRow,
+              tierId,
+              configVersion: tenantRow.configVersion + 1,
+            }),
+          ),
+        ),
       } as any;
 
       const billingService = {
@@ -586,6 +595,76 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
             pageSize: 10,
           }),
         ),
+        recordBilling: mock((input, recordedBy?: string) =>
+          Promise.resolve(
+            makeBillingRecord({
+              tenantId: input.tenantId,
+              tierId: input.tierId,
+              status: input.status,
+              amount: input.amount,
+              currency: input.currency ?? 'IDR',
+              note: input.note ?? null,
+              recordedBy: recordedBy ?? null,
+            }),
+          ),
+        ),
+      } as any;
+
+      const tierMap: Record<string, any> = {
+        tier_free: {
+          id: 'tier_free',
+          code: 'free',
+          name: 'Free',
+          monthlyPrice: 0,
+          yearlyPrice: 0,
+          currency: 'IDR',
+          isPopular: false,
+          isCustomPrice: false,
+          maxOAuthClients: 1,
+        },
+        tier_basic: {
+          id: 'tier_basic',
+          code: 'basic',
+          name: 'Basic',
+          monthlyPrice: 199000,
+          yearlyPrice: 1910000,
+          currency: 'IDR',
+          isPopular: false,
+          isCustomPrice: false,
+          maxOAuthClients: null,
+        },
+        tier_business: {
+          id: 'tier_business',
+          code: 'business',
+          name: 'Business',
+          monthlyPrice: 499000,
+          yearlyPrice: 4790000,
+          currency: 'IDR',
+          isPopular: true,
+          isCustomPrice: false,
+          maxOAuthClients: null,
+        },
+        tier_enterprise: {
+          id: 'tier_enterprise',
+          code: 'enterprise',
+          name: 'Enterprise',
+          monthlyPrice: 0,
+          yearlyPrice: 0,
+          currency: 'IDR',
+          isPopular: false,
+          isCustomPrice: true,
+          maxOAuthClients: null,
+        },
+      };
+
+      const featureCatalogService = {
+        getTierById: mock((tierId: string) => {
+          const found = tierMap[tierId];
+          if (!found) {
+            return Promise.reject(BusinessError.notFound('Tier', tierId));
+          }
+          return Promise.resolve(found);
+        }),
       } as any;
 
       const oauthRepo: IPortalOAuthClientRepository = {
@@ -621,6 +700,7 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
         tenantService,
         billingService,
         oauthRepo,
+        featureCatalogService,
       );
 
       return {
@@ -628,6 +708,7 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
         tenantService,
         billingService,
         oauthRepo,
+        featureCatalogService,
         createdClients,
       };
     };
@@ -895,6 +976,111 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
         pageSize: 100,
         search: 'my',
       });
+    });
+
+    it('should switch Free -> Business yearly plan, call changeTier, and record manual_invoice billing', async () => {
+      const { service, tenantService, billingService } = createServiceMocks({
+        tierId: 'tier_free',
+        billingStatus: 'active',
+      });
+
+      const result = await service.changeTenantPlan('ten_1', 'usr_owner', {
+        tierId: 'tier_business',
+        billingCycle: 'yearly',
+      });
+
+      expect(result.mode).toBe('switched');
+      expect(result.tenant.tierId).toBe('tier_business');
+      expect(tenantService.changeTier).toHaveBeenCalledWith(
+        'ten_1',
+        'tier_business',
+      );
+      expect(billingService.recordBilling).toHaveBeenCalledWith(
+        expect.objectContaining({
+          tenantId: 'ten_1',
+          tierId: 'tier_business',
+          status: 'manual_invoice',
+          amount: 4790000,
+          currency: 'IDR',
+          tenantBillingStatus: 'manual_invoice',
+        }),
+        'usr_owner',
+      );
+    });
+
+    it('should reject downgrading to Free when OAuth client count exceeds maxOAuthClients', async () => {
+      const { service, oauthRepo, tenantService } = createServiceMocks({
+        tierId: 'tier_business',
+      });
+      (
+        oauthRepo.listByTenantPaginated as ReturnType<typeof mock>
+      ).mockResolvedValue({
+        items: [makeOAuthClientRow()],
+        total: 3,
+      });
+
+      let caught: unknown;
+      try {
+        await service.changeTenantPlan('ten_1', 'usr_owner', {
+          tierId: 'tier_free',
+          billingCycle: 'monthly',
+        });
+      } catch (err) {
+        caught = err;
+      }
+
+      expect(caught).toBeInstanceOf(BusinessError);
+      expect((caught as BusinessError).httpStatus).toBe(400);
+      expect((caught as BusinessError).code).toBe(
+        'OAUTH_CLIENT_QUOTA_EXCEEDED',
+      );
+      expect(tenantService.changeTier).not.toHaveBeenCalled();
+    });
+
+    it('should record Enterprise contact_sales request without switching tierId or disrupting active billingStatus', async () => {
+      const { service, tenantService, billingService } = createServiceMocks({
+        tierId: 'tier_business',
+        billingStatus: 'active',
+      });
+
+      const result = await service.changeTenantPlan('ten_1', 'usr_owner', {
+        tierId: 'tier_enterprise',
+        billingCycle: 'yearly',
+        note: 'Butuh SAML SSO untuk 500 user',
+      });
+
+      expect(result.mode).toBe('contact_sales');
+      expect(result.tenant.tierId).toBe('tier_business');
+      expect(tenantService.changeTier).not.toHaveBeenCalled();
+      expect(billingService.recordBilling).toHaveBeenCalledWith(
+        expect.objectContaining({
+          tenantId: 'ten_1',
+          tierId: 'tier_enterprise',
+          status: 'manual_invoice',
+          amount: 0,
+          note: 'Butuh SAML SSO untuk 500 user',
+          tenantBillingStatus: 'active',
+        }),
+        'usr_owner',
+      );
+    });
+
+    it('should reject changing to the same active tier with 400 SAME_TIER', async () => {
+      const { service } = createServiceMocks({ tierId: 'tier_basic' });
+
+      let caught: unknown;
+      try {
+        await service.changeTenantPlan('ten_1', 'usr_owner', {
+          tierId: 'tier_basic',
+          billingCycle: 'monthly',
+        });
+      } catch (err) {
+        caught = err;
+      }
+
+      expect(caught).toBeInstanceOf(BusinessError);
+      expect((caught as BusinessError).httpStatus).toBe(400);
+      expect((caught as BusinessError).code).toBe('SAME_TIER');
     });
   });
 });

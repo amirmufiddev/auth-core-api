@@ -1,5 +1,5 @@
 import * as crypto from 'node:crypto';
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import { clampZeroBasedPagination } from '@/common/dto/pagination.helper';
 import { BusinessError } from '@/common/errors/business-error';
 import type {
@@ -8,6 +8,7 @@ import type {
   TenantStatus,
 } from '@/database/schema';
 import { BillingService, type BillingRecordRow } from '@/modules/billing';
+import { FeatureCatalogService } from '@/modules/feature-tier';
 import { TenantService, type TenantRow } from '@/modules/tenant';
 import {
   PORTAL_OAUTH_CLIENT_REPOSITORY_TOKEN,
@@ -40,6 +41,8 @@ export class CustomerPortalService {
     private readonly billingService: BillingService,
     @Inject(PORTAL_OAUTH_CLIENT_REPOSITORY_TOKEN)
     private readonly oauthRepo: IPortalOAuthClientRepository,
+    @Optional()
+    private readonly featureCatalogService?: FeatureCatalogService,
   ) {}
 
   private mapOAuthClient(
@@ -265,6 +268,124 @@ export class CustomerPortalService {
       total: records.total,
       page: records.page,
       pageSize: records.pageSize,
+    };
+  }
+
+  async changeTenantPlan(
+    tenantId: string,
+    actorUserId: string,
+    input: {
+      tierId: string;
+      billingCycle: 'monthly' | 'yearly';
+      note?: string;
+    },
+  ): Promise<{
+    mode: 'switched' | 'contact_sales';
+    tenant: TenantRow;
+    billingRecord: BillingRecordRow;
+  }> {
+    if (!this.featureCatalogService) {
+      throw BusinessError.badRequest(
+        'Layanan katalog tier belum tersedia.',
+        'FEATURE_CATALOG_UNAVAILABLE',
+      );
+    }
+
+    const [tenant, targetTier] = await Promise.all([
+      this.tenantService.getTenantById(tenantId),
+      this.featureCatalogService.getTierById(input.tierId),
+    ]);
+
+    if (tenant.tierId === targetTier.id) {
+      throw BusinessError.badRequest(
+        'Tenant sudah berada pada paket ini.',
+        'SAME_TIER',
+        { tierId: targetTier.id },
+      );
+    }
+
+    const periodStart = new Date();
+    const durationDays = input.billingCycle === 'yearly' ? 365 : 30;
+    const periodEnd = new Date(periodStart.getTime() + durationDays * 86400000);
+    const trimmedNote = input.note?.trim();
+
+    if (targetTier.isCustomPrice) {
+      const billingRecord = await this.billingService.recordBilling(
+        {
+          tenantId,
+          tierId: targetTier.id,
+          status: 'manual_invoice',
+          amount: 0,
+          currency: targetTier.currency || 'IDR',
+          periodStart,
+          periodEnd,
+          note: trimmedNote || `Permintaan penawaran paket ${targetTier.name}`,
+          tenantBillingStatus: tenant.billingStatus,
+        },
+        actorUserId,
+      );
+      return {
+        mode: 'contact_sales',
+        tenant,
+        billingRecord,
+      };
+    }
+
+    if (
+      targetTier.maxOAuthClients !== null &&
+      targetTier.maxOAuthClients !== undefined
+    ) {
+      const { total } = await this.oauthRepo.listByTenantPaginated({
+        tenantId,
+        page: 0,
+        pageSize: 1,
+      });
+      if (total > targetTier.maxOAuthClients) {
+        throw BusinessError.badRequest(
+          `Paket ${targetTier.name} maksimal mengizinkan ${targetTier.maxOAuthClients} OAuth client. Hapus kelebihan OAuth client terlebih dahulu.`,
+          'OAUTH_CLIENT_QUOTA_EXCEEDED',
+          {
+            currentClients: total,
+            maxOAuthClients: targetTier.maxOAuthClients,
+            tierId: targetTier.id,
+          },
+        );
+      }
+    }
+
+    const amount =
+      input.billingCycle === 'yearly'
+        ? targetTier.yearlyPrice
+        : targetTier.monthlyPrice;
+    const nextBillingStatus: TenantBillingStatus =
+      amount === 0 ? 'active' : 'manual_invoice';
+
+    const updatedTenant = await this.tenantService.changeTier(
+      tenantId,
+      targetTier.id,
+    );
+
+    const billingRecord = await this.billingService.recordBilling(
+      {
+        tenantId,
+        tierId: targetTier.id,
+        status: amount === 0 ? 'active' : 'manual_invoice',
+        amount,
+        currency: targetTier.currency || 'IDR',
+        periodStart,
+        periodEnd,
+        note:
+          trimmedNote ||
+          `Perubahan paket ke ${targetTier.name} (${input.billingCycle === 'yearly' ? 'Tahunan' : 'Bulanan'})`,
+        tenantBillingStatus: nextBillingStatus,
+      },
+      actorUserId,
+    );
+
+    return {
+      mode: 'switched',
+      tenant: updatedTenant,
+      billingRecord,
     };
   }
 }

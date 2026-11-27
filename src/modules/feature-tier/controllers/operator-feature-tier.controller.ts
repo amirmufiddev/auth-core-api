@@ -12,6 +12,7 @@ import { RequirePlatformPermission } from '@/modules/rbac';
 import {
   UpdateFeatureStatusDto,
   UpdateTierFeaturesDto,
+  UpdateTierPricingDto,
 } from '../dto/feature-tier.dto';
 import { FeatureCatalogService } from '../services/feature-catalog.service';
 
@@ -59,5 +60,18 @@ export class OperatorFeatureTierController {
     @Body() body: UpdateTierFeaturesDto,
   ) {
     return this.catalogService.updateTierFeatures(tierId, body.features);
+  }
+
+  @Patch('tiers/:tierId/pricing')
+  @RequirePlatformPermission('tier:update')
+  @ApiOperation({
+    summary:
+      'Perbarui harga bulanan/tahunan, badge populer, kuota OAuth, dan label CTA tier',
+  })
+  async updateTierPricing(
+    @Param('tierId') tierId: string,
+    @Body() body: UpdateTierPricingDto,
+  ) {
+    return this.catalogService.updateTierPricing(tierId, body);
   }
 }

@@ -16,6 +16,18 @@ export interface TierWithFeatures extends AuthTier {
   featureCodes: string[];
 }
 
+export interface UpdateTierPricingRepoInput {
+  name?: string;
+  description?: string | null;
+  monthlyPrice?: number;
+  yearlyPrice?: number;
+  currency?: string;
+  isPopular?: boolean;
+  isCustomPrice?: boolean;
+  maxOAuthClients?: number | null;
+  ctaLabel?: string | null;
+}
+
 export interface UpsertTenantFeatureConfigInput {
   tenantId: string;
   featureId: string;
@@ -35,6 +47,10 @@ export interface IFeatureTierRepository {
 
   listTiersWithFeatures(): Promise<TierWithFeatures[]>;
   findTierById(tierId: string): Promise<AuthTier | null>;
+  updateTierPricing(
+    tierId: string,
+    input: UpdateTierPricingRepoInput,
+  ): Promise<AuthTier | null>;
   getTierFeatureIds(tierId: string): Promise<string[]>;
   replaceTierFeatures(tierId: string, featureIds: string[]): Promise<void>;
 

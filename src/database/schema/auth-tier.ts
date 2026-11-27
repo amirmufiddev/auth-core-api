@@ -17,6 +17,13 @@ export const authTiers = pgTable('auth_tiers', {
   description: text('description'),
   sortOrder: integer('sort_order').default(0).notNull(),
   isDefault: boolean('is_default').default(false).notNull(),
+  monthlyPrice: integer('monthly_price').default(0).notNull(),
+  yearlyPrice: integer('yearly_price').default(0).notNull(),
+  currency: text('currency').default('IDR').notNull(),
+  isPopular: boolean('is_popular').default(false).notNull(),
+  isCustomPrice: boolean('is_custom_price').default(false).notNull(),
+  maxOAuthClients: integer('max_oauth_clients'),
+  ctaLabel: text('cta_label'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
     .defaultNow()

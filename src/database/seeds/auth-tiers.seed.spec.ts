@@ -30,6 +30,12 @@ describe('Auth Tiers Seeder', () => {
     ]);
     expect(tiers.some((t) => t.name.toLowerCase() === 'pro')).toBe(false);
     expect(tiers.find((t) => t.id === 'tier_free')?.isDefault).toBe(true);
+    expect(tiers.find((t) => t.id === 'tier_free')?.monthlyPrice).toBe(0);
+    expect(tiers.find((t) => t.id === 'tier_free')?.maxOAuthClients).toBe(1);
+    expect(tiers.find((t) => t.id === 'tier_business')?.isPopular).toBe(true);
+    expect(tiers.find((t) => t.id === 'tier_enterprise')?.isCustomPrice).toBe(
+      true,
+    );
     expect(
       tiers.filter((t) => t.id !== 'tier_free').every((t) => !t.isDefault),
     ).toBe(true);

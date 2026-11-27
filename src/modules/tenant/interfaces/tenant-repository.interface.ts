@@ -5,7 +5,10 @@ import type {
   TenantStatus,
 } from '@/database/schema';
 
-export type TenantRow = Tenant;
+export type TenantRow = Tenant & {
+  ownerName?: string | null;
+  ownerEmail?: string | null;
+};
 export type NewTenantRow = NewTenant;
 
 export interface ListTenantsQuery {

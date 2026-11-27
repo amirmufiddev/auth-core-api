@@ -1,6 +1,7 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import { BillingRecordResponseDto, BillingService } from '@/modules/billing';
 import {
+  FeatureCatalogService,
   TenantFeatureConfigService,
   type TenantFeatureConfigView,
 } from '@/modules/feature-tier';
@@ -134,6 +135,8 @@ export class PortalTenantOverviewService {
     private readonly billingService: BillingService,
     private readonly templateService: OrganizationRoleTemplateService,
     private readonly permissionService: RbacPermissionService,
+    @Optional()
+    private readonly featureCatalogService?: FeatureCatalogService,
   ) {}
 
   async getOverview(tenantId: string): Promise<PortalTenantOverviewResponse> {
@@ -150,6 +153,7 @@ export class PortalTenantOverviewService {
       billing,
       roleTemplates,
       permissionCatalog,
+      tierRecord,
     ] = await Promise.all([
       this.overviewRepo.getTenantAggregates(tenantId, since24h, since14d),
       this.featureConfigService.getTenantFeatureConfigs(tenantId),
@@ -160,19 +164,26 @@ export class PortalTenantOverviewService {
       }),
       this.templateService.list(tenantId),
       this.permissionService.getCatalog(tenantId),
+      this.featureCatalogService
+        ? this.featureCatalogService
+            .getTierById(tenant.tierId)
+            .catch(() => null)
+        : Promise.resolve(null),
     ]);
 
     const apiKeyFeature = featureConfigs.find(
       (feature) => feature.featureCode === 'apiKey',
     );
+    const maxOAuthClients = tierRecord
+      ? (tierRecord.maxOAuthClients ?? null)
+      : tenant.tierId === DEFAULT_TIER_ID
+        ? FREE_TIER_MAX_OAUTH_CLIENTS
+        : null;
 
     return {
       tenant: TenantResponseDto.fromEntity(tenant),
       quotas: {
-        maxOAuthClients:
-          tenant.tierId === DEFAULT_TIER_ID
-            ? FREE_TIER_MAX_OAUTH_CLIENTS
-            : null,
+        maxOAuthClients,
         apiKeyAllowed: apiKeyFeature?.allowedInTier ?? false,
         apiKeyEnabled: apiKeyFeature?.enabled ?? false,
       },

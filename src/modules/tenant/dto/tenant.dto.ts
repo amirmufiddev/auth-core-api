@@ -154,7 +154,18 @@ export class TenantResponseDto {
   @ApiProperty()
   updatedAt!: string;
 
-  static fromEntity(entity: Tenant): TenantResponseDto {
+  @ApiPropertyOptional({ nullable: true })
+  ownerName?: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  ownerEmail?: string | null;
+
+  static fromEntity(
+    entity: Tenant & {
+      ownerName?: string | null;
+      ownerEmail?: string | null;
+    },
+  ): TenantResponseDto {
     const dto = new TenantResponseDto();
     dto.id = entity.id;
     dto.name = entity.name;
@@ -166,6 +177,12 @@ export class TenantResponseDto {
     dto.configVersion = entity.configVersion;
     dto.createdAt = entity.createdAt.toISOString();
     dto.updatedAt = entity.updatedAt.toISOString();
+    if (entity.ownerName !== undefined) {
+      dto.ownerName = entity.ownerName;
+    }
+    if (entity.ownerEmail !== undefined) {
+      dto.ownerEmail = entity.ownerEmail;
+    }
     return dto;
   }
 }
