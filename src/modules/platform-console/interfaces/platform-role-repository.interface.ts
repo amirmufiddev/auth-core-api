@@ -1,19 +1,19 @@
-import type { AuthCoreRoleRow } from '@/database/schema';
+import type { TenAuthRoleRow } from '@/database/schema';
 
 export const PLATFORM_ROLE_REPOSITORY_TOKEN = Symbol(
   'PLATFORM_ROLE_REPOSITORY_TOKEN',
 );
 
 export interface IPlatformRoleRepository {
-  listAll(): Promise<AuthCoreRoleRow[]>;
-  findById(id: string): Promise<AuthCoreRoleRow | null>;
-  findBySlug(slug: string): Promise<AuthCoreRoleRow | null>;
+  listAll(): Promise<TenAuthRoleRow[]>;
+  findById(id: string): Promise<TenAuthRoleRow | null>;
+  findBySlug(slug: string): Promise<TenAuthRoleRow | null>;
   create(input: {
     id: string;
     name: string;
     slug: string;
     description: string;
-  }): Promise<AuthCoreRoleRow>;
+  }): Promise<TenAuthRoleRow>;
   update(
     id: string,
     patch: {
@@ -21,6 +21,6 @@ export interface IPlatformRoleRepository {
       description: string;
       permissions: Record<string, string[]>;
     },
-  ): Promise<AuthCoreRoleRow>;
+  ): Promise<TenAuthRoleRow>;
   deleteById(id: string): Promise<void>;
 }

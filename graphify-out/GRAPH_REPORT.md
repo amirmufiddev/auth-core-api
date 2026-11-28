@@ -46,7 +46,7 @@
 - [[_COMMUNITY_portal-tenant-api-keys.service.ts|portal-tenant-api-keys.service.ts]]
 - [[_COMMUNITY_rbac-permission.service.ts|rbac-permission.service.ts]]
 - [[_COMMUNITY_PlatformConsoleController|PlatformConsoleController]]
-- [[_COMMUNITY_AuthCoreRoleRow|AuthCoreRoleRow]]
+- [[_COMMUNITY_TenAuthRoleRow|TenAuthRoleRow]]
 - [[_COMMUNITY_AuthRuntimeRegistry|AuthRuntimeRegistry]]
 - [[_COMMUNITY_IFeatureTierRepository|IFeatureTierRepository]]
 - [[_COMMUNITY_portal-organization-rbac.controller.ts|portal-organization-rbac.controller.ts]]
@@ -341,10 +341,10 @@ Nodes (7): NewOrganizationPermission, OrganizationPermission, CreateRbacPermissi
 Cohesion: 0.22
 Nodes (4): OrganizationRolesController, TenantOrganizationRolesController, OrganizationRoleResponseDto, UpsertOrganizationRoleDto
 
-### Community 27 - "AuthCoreRoleRow"
+### Community 27 - "TenAuthRoleRow"
 
 Cohesion: 0.08
-Nodes (10): AuthCoreRoleRow, ActorPermissionsController, AuthSessionContext, CreateConsoleRoleDto, IPlatformRoleRepository, PlatformConsoleModule, PlatformRoleRepository, ActorRolePermissions (+2 more)
+Nodes (10): TenAuthRoleRow, ActorPermissionsController, AuthSessionContext, CreateConsoleRoleDto, IPlatformRoleRepository, PlatformConsoleModule, PlatformRoleRepository, ActorRolePermissions (+2 more)
 
 ### Community 28 - "AuthRuntimeRegistry"
 
@@ -684,7 +684,7 @@ Nodes (3): HttpMetricsInterceptor, httpDurationHistogramProvider, MetricsModule
 ### Community 101 - "DrizzleSocialBridgeRepository"
 
 Cohesion: 0.50
-Nodes (3): authCoreRole, NewAuthCoreRoleRow, RolePermissionMatrix
+Nodes (3): authCoreRole, NewTenAuthRoleRow, RolePermissionMatrix
 
 ### Community 102 - "Logging & Observability Anti-Patterns"
 

@@ -182,7 +182,7 @@ describe('AuthFeatureConfigService', () => {
           },
         },
       },
-      'admin@authcore.io',
+      'admin@tenauth.io',
     );
 
     expect(updated.scim.enabled).toBe(true);

@@ -31,7 +31,7 @@ export type {
   AuthRuntimeRegistryInitOptions,
 } from './auth-runtime.types';
 
-export const CATALOG_VERSION_REDIS_KEY = 'authcore:catalog:version';
+export const CATALOG_VERSION_REDIS_KEY = 'tenauth:catalog:version';
 export const DEFAULT_AUTH_RUNTIME_LRU_MAX = 200;
 
 export const CATALOG_VERSION_CACHE_TTL_MS = 10_000;

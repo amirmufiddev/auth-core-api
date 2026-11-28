@@ -1,20 +1,20 @@
-# AuthCore — Product Description & Technical Specification
+# TenAuth — Product Description & Technical Specification
 
-> Dokumen ini merangkum deskripsi produk, arsitektur, layanan, klien, _tech stack_, daftar fitur, serta tangkapan layar (_screenshots_) unggulan dari platform **AuthCore**.
+> Dokumen ini merangkum deskripsi produk, arsitektur, layanan, klien, _tech stack_, daftar fitur, serta tangkapan layar (_screenshots_) unggulan dari platform **TenAuth**.
 
 ---
 
 ## 1. Description
 
-**AuthCore** adalah platform **Centralized Identity & Access Management (IAM)** dan layanan autentikasi multi-tenant yang dirancang sebagai pusat kendali identitas bagi berbagai aplikasi pelanggan (_client applications_).
+**TenAuth** adalah platform **Centralized Identity & Access Management (IAM)** dan layanan autentikasi multi-tenant yang dirancang sebagai pusat kendali identitas bagi berbagai aplikasi pelanggan (_client applications_).
 
-Dengan AuthCore, pemilik produk (_customer_) cukup mendaftar, membuat _tenant_ terisolasi untuk produknya, lalu menghubungkan aplikasi mereka melalui **OAuth 2.1 / OIDC** maupun **Tenant API Key**. Seluruh siklus hidup identitas—mulai dari registrasi & login pengguna akhir (_hosted auth pages_), manajemen sesi, otentikasi multi-faktor, manajemen _organization_ (workspace) dan undangan anggota, hingga kontrol akses berbasis peran (**RBAC**) dan jejak audit keamanan—dikelola secara terpusat di AuthCore tanpa perlu memasang library autentikasi atau menyimpan tabel pengguna dan peran di setiap aplikasi klien.
+Dengan TenAuth, pemilik produk (_customer_) cukup mendaftar, membuat _tenant_ terisolasi untuk produknya, lalu menghubungkan aplikasi mereka melalui **OAuth 2.1 / OIDC** maupun **Tenant API Key**. Seluruh siklus hidup identitas—mulai dari registrasi & login pengguna akhir (_hosted auth pages_), manajemen sesi, otentikasi multi-faktor, manajemen _organization_ (workspace) dan undangan anggota, hingga kontrol akses berbasis peran (**RBAC**) dan jejak audit keamanan—dikelola secara terpusat di TenAuth tanpa perlu memasang library autentikasi atau menyimpan tabel pengguna dan peran di setiap aplikasi klien.
 
 ---
 
 ## 2. Overview
 
-AuthCore memisahkan tanggung jawab secara tegas antara **Platform Operator**, **Customer (Pemilik Tenant)**, dan **Tenant End-User / Organization Member** dalam satu deployment _modular monolith_ yang terisolasi di level data maupun request.
+TenAuth memisahkan tanggung jawab secara tegas antara **Platform Operator**, **Customer (Pemilik Tenant)**, dan **Tenant End-User / Organization Member** dalam satu deployment _modular monolith_ yang terisolasi di level data maupun request.
 
 ### Model Aktor & Isolasi Multi-Tenant
 
@@ -30,10 +30,10 @@ AuthCore memisahkan tanggung jawab secara tegas antara **Platform Operator**, **
 flowchart TB
   subgraph Clients ["Aplikasi Klien & Pengguna"]
     POS["Aplikasi Pelanggan (contoh: POS Amir Demo)"]
-    Console["AuthCore Console (React 19 SPA)"]
+    Console["TenAuth Console (React 19 SPA)"]
   end
 
-  subgraph Edge ["AuthCore API Edge (NestJS 11 + Fastify)"]
+  subgraph Edge ["TenAuth API Edge (NestJS 11 + Fastify)"]
     Resolver["Tenant Resolver (Subdomain / /t/:slug)"]
     Guards["AuthGuard + TenantApiOrBearerGuard + RBAC"]
     RLS["RlsInterceptor (AsyncLocalStorage)"]
@@ -73,9 +73,9 @@ flowchart TB
 
 ## 3. Client
 
-Ekosistem sisi klien **AuthCore** terdiri dari konsol web terpadu (`auth-core-console`) dan aplikasi klien referensi (`pos-amir-demo`), ditambah pustaka komponen Auth UI mandiri.
+Ekosistem sisi klien **TenAuth** terdiri dari konsol web terpadu (`auth-core-console`) dan aplikasi klien referensi (`pos-amir-demo`), ditambah pustaka komponen Auth UI mandiri.
 
-### A. AuthCore Console (`auth-core-console`)
+### A. TenAuth Console (`auth-core-console`)
 
 Single-Page Application (SPA) berbasis React 19 + Vite yang menyediakan tiga permukaan antarmuka dalam satu aplikasi:
 
@@ -102,7 +102,7 @@ Single-Page Application (SPA) berbasis React 19 + Vite yang menyediakan tiga per
 
 ### B. Aplikasi Klien Referensi (`pos-amir-demo`)
 
-Aplikasi demonstrasi (_POS Amir_) yang berjalan terpisah di atas Bun HTTP Server (`localhost:3100`) untuk membuktikan integrasi nyata aplikasi eksternal dengan AuthCore tanpa menginstal Better Auth di sisi klien:
+Aplikasi demonstrasi (_POS Amir_) yang berjalan terpisah di atas Bun HTTP Server (`localhost:3100`) untuk membuktikan integrasi nyata aplikasi eksternal dengan TenAuth tanpa menginstal Better Auth di sisi klien:
 
 - **OAuth 2.1 Authorization Code + PKCE**: Mengarahkan end-user ke `/t/pos-amir/login` dan `/t/pos-amir/consent`, menerima `authorization_code` di `/callback`, menukarnya menjadi JWT, dan membedah _decoded JWT claims_ (`tenant_id`, `active_organization_id`, `org_role`, `org_permissions`).
 - **Real-Time Context Verification**: Memanggil `/api/context/session` dan `/api/context/organizations` menggunakan `Authorization: Bearer <JWT>` maupun server-to-server `x-api-key`.
@@ -113,7 +113,7 @@ Aplikasi demonstrasi (_POS Amir_) yang berjalan terpisah di atas Bun HTTP Server
 
 ## 4. Service (`auth-core-api`)
 
-Backend **AuthCore** dibangun sebagai **Modular Monolith** idiomatik NestJS 11 di atas Fastify dengan penegakan prinsip SOLID serta aturan batas modul via ESLint (`modular-monolith/no-cross-module-import`).
+Backend **TenAuth** dibangun sebagai **Modular Monolith** idiomatik NestJS 11 di atas Fastify dengan penegakan prinsip SOLID serta aturan batas modul via ESLint (`modular-monolith/no-cross-module-import`).
 
 ### Daftar Modul & Layanan Utama
 
@@ -127,7 +127,7 @@ Backend **AuthCore** dibangun sebagai **Modular Monolith** idiomatik NestJS 11 d
 | **`rbac`**                      | `/rbac/*`, `@RequirePlatformPermission`   | Pengelolaan role platform (`auth_core_role`), katalog permission organisasi dinamis (`organization_permission`), template role (`organization_role_template`), role kustom organisasi (`organization_role` + `permissionScopes`), serta `RlsInterceptor` / `RlsContext`.                                                             |
 | **`member`**                    | `/admin/members/*`                        | Pengelolaan keanggotaan organisasi aktif, undangan anggota, serta `MemberAcceptedBridge` saat undangan diterima.                                                                                                                                                                                                                     |
 | **`billing`**                   | `/api/admin/billing/*`                    | Ledger pencatatan transaksi tagihan tenant dan sinkronisasi `tenant.billingStatus`.                                                                                                                                                                                                                                                  |
-| **`platform-console`**          | `/api/authcore/*`, `/api/auth-config`     | Endpoint konsol operator (metrik KPI, direktori user lintas/platform, staf, role, sesi aktif, audit trail, serta pembaruan konfigurasi fitur global).                                                                                                                                                                                |
+| **`platform-console`**          | `/api/tenauth/*`, `/api/auth-config`      | Endpoint konsol operator (metrik KPI, direktori user lintas/platform, staf, role, sesi aktif, audit trail, serta pembaruan konfigurasi fitur global).                                                                                                                                                                                |
 | **`email`, `upload`, `health`** | `/uploads/*`, `/health/*`, `/docs`        | Pengiriman email HTML (verifikasi, reset password, undangan organisasi), unggah berkas ke S3/MinIO via `IObjectStorageService`, Terminus readiness/liveness probe (PostgreSQL & Redis), serta dokumentasi OpenAPI/Scalar (mode development).                                                                                         |
 
 ---
@@ -173,20 +173,20 @@ Seluruh fitur dikelola melalui katalog terpusat dan dapat diaktifkan/dinonaktifk
 
 - **Isolasi Tenant Berlapis**: Pemisahan _user pool_ (`(tenant_id, email)` unik per tenant), sesi, kode verifikasi, API key, OAuth client, dan organization antar tenant. Sesi dari tenant A otomatis ditolak (`403`) di host tenant B.
 - **4-Tier Feature Gating & Encrypted Tenant Secrets**: Matriks `Free`, `Basic`, `Business`, dan `Enterprise` mengunci ketersediaan fitur IAM per tenant. Setiap _secret_ (misalnya `clientSecret` Google/GitHub per tenant) dienkripsi menggunakan **AES-256-GCM** dan tidak pernah bocor dalam plaintext pada respons API.
-- **Dual-Layer RBAC**: Pemisahan penuh antara **Platform RBAC** (izin staf operator AuthCore) dan **Organization RBAC** (izin bisnis untuk setiap toko/workspace di dalam tenant, yang dapat dibaca aplikasi klien via JWT claims atau `/api/context/session`).
-- **Two-Mode Tenant Resolution**: Mendukung mode _subdomain_ (`pos-amir.authcore.local`) maupun mode _path_ (`/t/pos-amir`) langsung dari Fastify `rewriteUrl`.
+- **Dual-Layer RBAC**: Pemisahan penuh antara **Platform RBAC** (izin staf operator TenAuth) dan **Organization RBAC** (izin bisnis untuk setiap toko/workspace di dalam tenant, yang dapat dibaca aplikasi klien via JWT claims atau `/api/context/session`).
+- **Two-Mode Tenant Resolution**: Mendukung mode _subdomain_ (`pos-amir.tenauth.local`) maupun mode _path_ (`/t/pos-amir`) langsung dari Fastify `rewriteUrl`.
 
 ---
 
 ## 7. Screenshots (11 Tangkapan Layar Unggulan)
 
-Berikut adalah tangkapan layar unggulan yang diambil langsung dari aplikasi AuthCore (`auth-core-console`, `auth-core-api`, dan `pos-amir-demo`) yang berjalan pada environment lokal:
+Berikut adalah tangkapan layar unggulan yang diambil langsung dari aplikasi TenAuth (`auth-core-console`, `auth-core-api`, dan `pos-amir-demo`) yang berjalan pada environment lokal:
 
 ### 1. Platform Split Login & 3D Shield Mascot (`/login`)
 
 Halaman autentikasi dua panel dengan latar kanvas _silk-ribbon_ animatif, maskot 3D _shield_, pemilihan palet warna tema, mode _Password / OTP / Magic Link_, tombol _Demo Super Admin_, dan _Social OAuth_ yang menyesuaikan modul aktif secara reaktif.
 
-![AuthCore Platform Split Login](./screenshots/10-platform-login-split.png)
+![TenAuth Platform Split Login](./screenshots/10-platform-login-split.png)
 
 ### 2. Hosted Tenant Authentication Page (`/t/pos-amir/login`)
 
@@ -244,6 +244,6 @@ Aplikasi klien nyata (**POS Amir**) yang terhubung ke tenant `pos-amir` mengguna
 
 ### 11. OpenAPI 3.1.1 / Scalar API Reference (`http://localhost:2001/docs`)
 
-Dokumentasi interaktif seluruh endpoint REST API dan Better Auth pada **AuthCore API** yang dihasilkan secara otomatis menggunakan OpenAPI 3.1.1 dan Scalar UI.
+Dokumentasi interaktif seluruh endpoint REST API dan Better Auth pada **TenAuth API** yang dihasilkan secara otomatis menggunakan OpenAPI 3.1.1 dan Scalar UI.
 
 ![Scalar OpenAPI Reference](./screenshots/09-api-scalar-docs.png)

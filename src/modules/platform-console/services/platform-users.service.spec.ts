@@ -13,7 +13,7 @@ import { PlatformUsersService } from './platform-users.service';
 describe('PlatformUsersService', () => {
   const actor = {
     id: 'usr_admin',
-    email: 'admin@authcore.io',
+    email: 'admin@tenauth.io',
     role: 'super_admin',
   };
 
@@ -22,7 +22,7 @@ describe('PlatformUsersService', () => {
       id: 'usr_1',
       tenantId: null,
       name: 'Platform Admin',
-      email: 'platform@authcore.io',
+      email: 'platform@tenauth.io',
       emailVerified: true,
       image: null,
       createdAt: new Date('2026-01-01T00:00:00Z'),
@@ -142,7 +142,7 @@ describe('PlatformUsersService', () => {
     const platformUser = makeUserRow({
       id: 'usr_plat_1',
       tenantId: null,
-      email: 'plat@authcore.io',
+      email: 'plat@tenauth.io',
     });
 
     (mocks.userRepo.listPaginated as ReturnType<typeof mock>).mockResolvedValue(
@@ -195,7 +195,7 @@ describe('PlatformUsersService', () => {
     expect(result.items).toHaveLength(1);
     expect(result.items[0]).toMatchObject({
       id: 'usr_plat_1',
-      email: 'plat@authcore.io',
+      email: 'plat@tenauth.io',
       passkeyCount: 2,
       organizationName: 'Ten Auth HQ',
     });
@@ -303,7 +303,7 @@ describe('PlatformUsersService', () => {
       service.createUser(
         {
           name: 'Dup',
-          email: 'platform@authcore.io',
+          email: 'platform@tenauth.io',
           role: 'user',
           emailVerified: true,
           twoFactorEnabled: false,

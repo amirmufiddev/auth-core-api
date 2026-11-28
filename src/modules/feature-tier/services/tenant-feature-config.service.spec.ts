@@ -297,11 +297,9 @@ describe('TenantFeatureConfigService (Review Focus #2)', () => {
     );
 
     expect(updated.allowedInTier).toBe(true);
+    expect(redisClient.del).toHaveBeenCalledWith('tenauth:tenant:config:ten_1');
     expect(redisClient.del).toHaveBeenCalledWith(
-      'authcore:tenant:config:ten_1',
-    );
-    expect(redisClient.del).toHaveBeenCalledWith(
-      'authcore:tenant:slug:pos-amir',
+      'tenauth:tenant:slug:pos-amir',
     );
 
     expect(savedInput.secrets.clientSecret).toEqual(existingCiphertext);

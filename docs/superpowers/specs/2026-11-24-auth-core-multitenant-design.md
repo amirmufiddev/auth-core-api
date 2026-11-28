@@ -36,8 +36,8 @@ Berdasarkan PRD dan kesepakatan desain `/grill-me`, berikut 9 keputusan arsitekt
 ```mermaid
 flowchart LR
   subgraph Clients
-    OP["Operator / Pelanggan<br/>console.authcore.id"]
-    ENDUSER["User Tenant (Asep / Budi)<br/>pos-amir.authcore.id atau /t/pos-amir"]
+    OP["Operator / Pelanggan<br/>console.tenauth.id"]
+    ENDUSER["User Tenant (Asep / Budi)<br/>pos-amir.tenauth.id atau /t/pos-amir"]
     POS["Aplikasi Pelanggan (POS)<br/>OAuth Client / Tenant API Key"]
   end
 
@@ -51,7 +51,7 @@ flowchart LR
   end
 
   subgraph DataLayer["Data & Cache"]
-    REDIS[("Redis<br/>- authcore:tenant:slug:*<br/>- authcore:tenant:config:*<br/>- authcore:catalog:version<br/>- authcore:social:exchange:*<br/>- Pub/Sub invalidation")]
+    REDIS[("Redis<br/>- tenauth:tenant:slug:*<br/>- tenauth:tenant:config:*<br/>- tenauth:catalog:version<br/>- tenauth:social:exchange:*<br/>- Pub/Sub invalidation")]
     PG[("PostgreSQL (Drizzle)<br/>tenant, auth_features, auth_tiers,<br/>tenant_auth_feature_config, user,<br/>session, organization, oauth_client, ...")]
   end
 
@@ -78,13 +78,13 @@ flowchart LR
 2. **Tahap 2 — `fastify.addHook('onRequest', (req, reply, done) => ...)` (Callback-Style, Bukan `async`):**
    - **Host Check (Subdomain aktif di Fase 5; Platform Bypass aktif sejak Fase 2):** Ambil header `host` (atau `x-forwarded-host` karena `trustProxy: true`), normalisasi hostname tanpa port. Jika hostname cocok dengan `PLATFORM_HOSTS` atau tepat sama dengan `TENANT_BASE_DOMAIN` / `auth.<TENANT_BASE_DOMAIN>` / `console.<TENANT_BASE_DOMAIN>`, resolusi host dianggap **Platform**. Jika berakhiran `.<TENANT_BASE_DOMAIN>` dan bukan reserved host, ekstrak `hostSlug`.
    - **Mismatch Check:** Jika `hostSlug` dan `req.raw.__tenantPathSlug` keduanya ada dan berbeda, balas `400 TENANT_MISMATCH`.
-   - **Lookup & Status Validation:** Untuk `slug = hostSlug ?? req.raw.__tenantPathSlug`, ambil metadata ringkas `{ id, slug, status, tierId, configVersion }` dari Redis (`authcore:tenant:slug:<slug>`) dengan fallback PostgreSQL. Jika tidak ditemukan → `404 TENANT_NOT_FOUND`. Jika `status === 'suspended'` → `403 TENANT_SUSPENDED`.
+   - **Lookup & Status Validation:** Untuk `slug = hostSlug ?? req.raw.__tenantPathSlug`, ambil metadata ringkas `{ id, slug, status, tierId, configVersion }` dari Redis (`tenauth:tenant:slug:<slug>`) dengan fallback PostgreSQL. Jika tidak ditemukan → `404 TENANT_NOT_FOUND`. Jika `status === 'suspended'` → `403 TENANT_SUSPENDED`.
    - **Pengikatan ALS:** Di dalam callback `.then(...)`, panggil `TenantContextStorage.run(resolvedContext, () => done())` (dan lampirkan `req.tenantContext = resolvedContext`) sehingga konteks ALS hidup sepanjang seluruh lifecycle request Fastify dan raw handler Better Auth.
 3. **Reserved Slugs & Slug Immutability:**
    - Daftar `RESERVED_TENANT_SLUGS` yang ditolak saat pembuatan tenant dan tidak pernah dianggap subdomain tenant: `auth`, `console`, `api`, `admin`, `www`, `t`, `app`, `docs`, `mail`, `status`, `oauth`, `sso`, `scim`, `billing`, `static`.
    - **`tenant.slug` bersifat immutable** setelah tenant dibuat. Upaya mengubah `slug` via `PATCH` ditolak dengan `400 TENANT_SLUG_IMMUTABLE`.
 4. **Isolasi Cookie di Mode Path (`/t/:slug`) vs Subdomain:**
-   - Karena semua tenant di mode path `/t/:slug` berbagi origin host yang sama, setiap instance Better Auth tenant di mode path wajib mengonfigurasi `advanced.cookiePrefix` unik per slug (`ac_t_${slug}`) dan atribut cookie `path: '/t/' + slug`, sementara instance Platform memakai `cookiePrefix: 'ac_platform'` dengan `path: '/'`. Pada mode subdomain, cookie tetap bersifat _host-only_ (`Domain` tidak disetel ke wildcard `.authcore.id`) dengan prefix `ac_t_${slug}` agar sesi tenant A tidak pernah terbaca oleh tenant B maupun Console Platform.
+   - Karena semua tenant di mode path `/t/:slug` berbagi origin host yang sama, setiap instance Better Auth tenant di mode path wajib mengonfigurasi `advanced.cookiePrefix` unik per slug (`ac_t_${slug}`) dan atribut cookie `path: '/t/' + slug`, sementara instance Platform memakai `cookiePrefix: 'ac_platform'` dengan `path: '/'`. Pada mode subdomain, cookie tetap bersifat _host-only_ (`Domain` tidak disetel ke wildcard `.tenauth.id`) dengan prefix `ac_t_${slug}` agar sesi tenant A tidak pernah terbaca oleh tenant B maupun Console Platform.
 
 ### 2.2 Per-Tenant Better Auth Runtime (`AuthRuntimeRegistry`)
 
@@ -96,15 +96,15 @@ Menggantikan `AuthRuntimeHolder` tunggal menjadi `AuthRuntimeRegistry` yang teta
   - Dibangun dari `auth_feature_config` + fallback env platform (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `CAPTCHA_SECRET_KEY`, dll.).
   - Tidak mengizinkan login user yang memiliki `user.tenant_id IS NOT NULL` (isolasi akun platform vs user tenant).
 - **Konteks Tenant (`tenantId = string`):**
-  - Mengambil resolved config dari Redis (`authcore:tenant:config:<tenantId>`) atau menyusunnya dari DB (`auth_features` + `auth_tier_features` + `tenant_auth_feature_config`).
+  - Mengambil resolved config dari Redis (`tenauth:tenant:config:<tenantId>`) atau menyusunnya dari DB (`auth_features` + `auth_tier_features` + `tenant_auth_feature_config`).
   - **Keamanan Redis Cache:** Redis hanya menyimpan ciphertext `secrets` (bukan plaintext). Dekripsi AES-256-GCM terjadi hanya di memori proses Node/Bun sesaat sebelum membangun instance `betterAuth(...)`.
   - **Tanpa Fallback Env untuk Secret Tenant:** Jika tenant belum mengonfigurasi secret (mis. `socialGoogle.clientSecret`), provider tersebut **tidak aktif** untuk tenant itu — tidak boleh jatuh ke `process.env.GOOGLE_CLIENT_SECRET`.
-  - **Kebijakan WebAuthn Passkey `rpID`:** Default `rpID` tenant dikunci ke registrable base domain `TENANT_BASE_DOMAIN` (mis. `authcore.id`, atau `localhost` saat dev) sehingga kredensial Passkey yang didaftarkan user di mode `/t/:slug` tetap valid saat tenant beralih ke subdomain `<slug>.authcore.id`, sementara validasi `origin` tetap ketat terhadap origin tenant aktif.
+  - **Kebijakan WebAuthn Passkey `rpID`:** Default `rpID` tenant dikunci ke registrable base domain `TENANT_BASE_DOMAIN` (mis. `tenauth.id`, atau `localhost` saat dev) sehingga kredensial Passkey yang didaftarkan user di mode `/t/:slug` tetap valid saat tenant beralih ke subdomain `<slug>.tenauth.id`, sementara validasi `origin` tetap ketat terhadap origin tenant aktif.
   - **Isolasi Plugin Multi-Tenant:** Menggunakan `better-auth-multi-tenant` dengan `identity: "tenant"` (tanpa `getOrganizationId`) untuk mengikat `session.tenantId`, menolak session silang tenant, dan menolak user platform di host tenant.
 - **LRU Cache & Invalidasi O(1):**
-  - Redis memelihara counter global `authcore:catalog:version` (`catalogVersion`). Perubahan pada `auth_features.status` atau `auth_tier_features` cukup melakukan `INCR authcore:catalog:version` secara **O(1)** (tanpa bulk `UPDATE` ke seluruh baris tabel `tenant`).
-  - Perubahan konfigurasi pada satu tenant menaikkan `tenant.config_version` dan menghapus `authcore:tenant:config:<tenantId>`.
-  - Key in-memory LRU cache (`max = 200`, configurable via `AUTH_RUNTIME_LRU_MAX`) adalah **`${tenantId}:${source}:${tenant.configVersion}:${catalogVersion}`** (`source: 'subdomain' | 'path'`), sehingga instance mode `path` (`Path=/t/<slug>`, `baseURL` ber-prefix `/t/<slug>`) dan mode `subdomain` (`Path=/`, `baseURL` subdomain) terisolasi sempurna meski pada tenant yang sama. Perubahan disinkronkan lintas replika melalui Redis Pub/Sub `authcore:config:invalidated`.
+  - Redis memelihara counter global `tenauth:catalog:version` (`catalogVersion`). Perubahan pada `auth_features.status` atau `auth_tier_features` cukup melakukan `INCR tenauth:catalog:version` secara **O(1)** (tanpa bulk `UPDATE` ke seluruh baris tabel `tenant`).
+  - Perubahan konfigurasi pada satu tenant menaikkan `tenant.config_version` dan menghapus `tenauth:tenant:config:<tenantId>`.
+  - Key in-memory LRU cache (`max = 200`, configurable via `AUTH_RUNTIME_LRU_MAX`) adalah **`${tenantId}:${source}:${tenant.configVersion}:${catalogVersion}`** (`source: 'subdomain' | 'path'`), sehingga instance mode `path` (`Path=/t/<slug>`, `baseURL` ber-prefix `/t/<slug>`) dan mode `subdomain` (`Path=/`, `baseURL` subdomain) terisolasi sempurna meski pada tenant yang sama. Perubahan disinkronkan lintas replika melalui Redis Pub/Sub `tenauth:config:invalidated`.
 
 ### 2.3 Central OAuth Social Callback dengan One-Time Exchange Code (PRD §15)
 
@@ -112,11 +112,11 @@ Untuk social provider yang tidak mendukung wildcard subdomain redirect URI (mis.
 
 - `redirectURI` resmi didaftarkan pada host tunggal platform: `https://auth.<TENANT_BASE_DOMAIN>/api/social-bridge/callback/:provider` (atau env `SOCIAL_CALLBACK_BASE_URL`).
 - **Larangan Penerbitan Cookie Lintas Host & Anti Open Redirect:**
-  - Host pusat `auth.*` **tidak boleh** menerbitkan `Set-Cookie` sesi tenant secara langsung maupun memakai wildcard cookie domain `.authcore.id`.
+  - Host pusat `auth.*` **tidak boleh** menerbitkan `Set-Cookie` sesi tenant secara langsung maupun memakai wildcard cookie domain `.tenauth.id`.
   - `createSignedState` **wajib membentuk `returnOrigin` secara murni di sisi server** berdasarkan `tenantSlug`, `mode` (`'subdomain' | 'path'`), dan konfigurasi domain tepercaya (`TENANT_BASE_DOMAIN` / `BETTER_AUTH_URL`) — dilarang menerima `returnOrigin` mentah dari parameter client agar `oneTimeCode` tidak bisa dicuri lewat Open Redirect. Selain itu, field `returnTo` pada `SocialExchangePayload` wajib divalidasi hanya menerima _relative path_ aman (diawali `/` dan bukan `//`, pola `/^\/(?!\/)/`) sehingga URL absolut maupun protocol-relative (`//evil.com`) ditolak `400`.
 - **Alur 2-Langkah yang Aman:**
-  1. Saat user di `pos-amir.authcore.id` (atau `/t/pos-amir`) memulai social login, bridge menandatangani state token (HMAC SHA-256 memakai `BETTER_AUTH_SECRET`) berisi `{ tenantId, tenantSlug, returnOrigin, mode, provider, nonce, returnTo }`.
-  2. Setelah provider memanggil callback host tunggal, bridge memverifikasi signature state, mengeksekusi penukaran OAuth code memakai kredensial social terdekripsi milik `tenantId` terkait, lalu menyimpan **one-time exchange code** berumur sangat pendek di Redis (`authcore:social:exchange:<sha256(code)>`, TTL **45 detik**, single-use `GETDEL`) berisi payload identitas/session bootstrap tenant tersebut.
+  1. Saat user di `pos-amir.tenauth.id` (atau `/t/pos-amir`) memulai social login, bridge menandatangani state token (HMAC SHA-256 memakai `BETTER_AUTH_SECRET`) berisi `{ tenantId, tenantSlug, returnOrigin, mode, provider, nonce, returnTo }`.
+  2. Setelah provider memanggil callback host tunggal, bridge memverifikasi signature state, mengeksekusi penukaran OAuth code memakai kredensial social terdekripsi milik `tenantId` terkait, lalu menyimpan **one-time exchange code** berumur sangat pendek di Redis (`tenauth:social:exchange:<sha256(code)>`, TTL **45 detik**, single-use `GETDEL`) berisi payload identitas/session bootstrap tenant tersebut.
   3. Host pusat me-redirect browser ke endpoint di luar wildcard `/api/auth/*` Better Auth agar tidak dicegat `@thallesp/nestjs-better-auth`:
      - `mode === 'subdomain'` → `${returnOrigin}/api/social-bridge/exchange?code=<oneTimeCode>`
      - `mode === 'path'` → `${returnOrigin}/t/${tenantSlug}/api/social-bridge/exchange?code=<oneTimeCode>` (cookie `Path=/t/${tenantSlug}` tetap mencakup endpoint ini secara penuh).
@@ -252,7 +252,7 @@ Satu aplikasi TanStack Router dengan 3 konteks route yang terdeteksi dari lokasi
    - Halaman: Daftar & Buat Tenant, Detail Tenant (`slug` immutable), **OAuth Clients** (copy `clientSecret` sekali saat pembuatan), **Tenant Users**, **Tenant Organizations**, **Tenant IAM Features** (menampilkan fitur terkunci di luar tier dengan CTA upgrade, input secret aman tanpa menampilkan nilai lama), serta **Tier & Billing Status** (read-only).
 3. **Hosted Tenant Auth Pages**:
    - Mendukung URL path `/t/$tenantSlug/login`, `/t/$tenantSlug/register`, `/t/$tenantSlug/verify-2fa`, `/t/$tenantSlug/consent`, `/t/$tenantSlug/accept-invitation`.
-   - Mendukung hostname subdomain (`pos-amir.authcore.id/login`, `/register`, `/consent`, `/accept-invitation`) via `resolveTenantContextFromLocation()`.
+   - Mendukung hostname subdomain (`pos-amir.tenauth.id/login`, `/register`, `/consent`, `/accept-invitation`) via `resolveTenantContextFromLocation()`.
    - Mengambil kapabilitas fitur dari `GET /t/:slug/api/auth-config` (atau `/api/auth-config` pada subdomain) sehingga halaman login tenant Amir tidak terpengaruh konfigurasi Google/Passkey tenant Bima ataupun Console Platform.
 
 ---

@@ -19,5 +19,5 @@ export const authCoreRole = pgTable('auth_core_role', {
     .notNull(),
 });
 
-export type AuthCoreRoleRow = typeof authCoreRole.$inferSelect;
-export type NewAuthCoreRoleRow = typeof authCoreRole.$inferInsert;
+export type TenAuthRoleRow = typeof authCoreRole.$inferSelect;
+export type NewTenAuthRoleRow = typeof authCoreRole.$inferInsert;

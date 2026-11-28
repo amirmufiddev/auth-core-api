@@ -31,9 +31,9 @@ const baseEnv = {
   BETTER_AUTH_INVITE_PATH: '/accept-invite',
   AUTH_CONFIG_ENCRYPTION_KEY: '',
   AUTH_CONFIG_ENCRYPTION_KEY_PREV: '',
-  TENANT_BASE_DOMAIN: 'authcore.local',
+  TENANT_BASE_DOMAIN: 'tenauth.local',
   PLATFORM_HOSTS:
-    'localhost,127.0.0.1,auth.authcore.local,console.authcore.local',
+    'localhost,127.0.0.1,auth.tenauth.local,console.tenauth.local',
   SOCIAL_CALLBACK_BASE_URL: '',
   AUTH_RUNTIME_LRU_MAX: 200,
   EMAIL_ENABLED: false,

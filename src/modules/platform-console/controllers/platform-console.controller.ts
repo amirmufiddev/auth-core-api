@@ -55,7 +55,7 @@ interface AuthSessionContext {
 
 @ApiTags('Ten Auth Console')
 @ApiBearerAuth()
-@Controller({ path: 'api/authcore', version: VERSION_NEUTRAL })
+@Controller({ path: 'api/tenauth', version: VERSION_NEUTRAL })
 export class PlatformConsoleController {
   constructor(
     private readonly usersService: PlatformUsersService,

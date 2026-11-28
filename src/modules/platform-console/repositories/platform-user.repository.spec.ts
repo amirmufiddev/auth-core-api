@@ -30,7 +30,7 @@ describe('PlatformUserRepository', () => {
                             id: 'usr_1',
                             tenantId: null,
                             name: 'Admin',
-                            email: 'admin@authcore.io',
+                            email: 'admin@tenauth.io',
                           },
                         ]);
                       }),

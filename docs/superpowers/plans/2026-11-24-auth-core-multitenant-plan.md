@@ -64,8 +64,8 @@
   - `BETTER_AUTH_PATH`: default `'/api/auth'`
   - `AUTH_CONFIG_ENCRYPTION_KEY`: `string` (optional at boot, default `''`)
   - `AUTH_CONFIG_ENCRYPTION_KEY_PREV`: `string` (optional at boot, default `''`)
-  - `TENANT_BASE_DOMAIN`: `string` (default `'authcore.local'`)
-  - `PLATFORM_HOSTS`: `string` (default `'localhost,127.0.0.1,auth.authcore.local,console.authcore.local'`)
+  - `TENANT_BASE_DOMAIN`: `string` (default `'tenauth.local'`)
+  - `PLATFORM_HOSTS`: `string` (default `'localhost,127.0.0.1,auth.tenauth.local,console.tenauth.local'`)
   - `SOCIAL_CALLBACK_BASE_URL`: `string` (optional, default `''`)
   - `AUTH_RUNTIME_LRU_MAX`: `number` (default `200`)
 
@@ -78,13 +78,13 @@ import { validate } from './env.validation';
 describe('envSchema multi-tenant defaults', () => {
   it('defaults BETTER_AUTH_PATH to /api/auth and exposes multi-tenant env keys', () => {
     const parsed = validate({
-      DATABASE_URL: 'postgresql://postgres:pass@localhost:5432/authcore',
+      DATABASE_URL: 'postgresql://postgres:pass@localhost:5432/tenauth',
       BETTER_AUTH_URL: 'http://localhost:2001',
       BETTER_AUTH_SECRET: 'a'.repeat(32),
       BETTER_AUTH_CLIENT_URL: 'http://localhost:2000',
     });
     expect(parsed.BETTER_AUTH_PATH).toBe('/api/auth');
-    expect(parsed.TENANT_BASE_DOMAIN).toBe('authcore.local');
+    expect(parsed.TENANT_BASE_DOMAIN).toBe('tenauth.local');
     expect(parsed.AUTH_CONFIG_ENCRYPTION_KEY).toBe('');
     expect(parsed.AUTH_CONFIG_ENCRYPTION_KEY_PREV).toBe('');
     expect(parsed.AUTH_RUNTIME_LRU_MAX).toBe(200);
@@ -365,7 +365,7 @@ Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `platform-console` SOLID module**
 
-Pecah seluruh endpoint `/api/authcore/*` dari `AuthConsoleService` ke service terpisah (masing-masing ≤300 baris) + repository Drizzle memakai `LIMIT`/`OFFSET` dan `WHERE` SQL (`isNull(schema.user.tenantId)` untuk user platform — langsung compile clean karena Task 3 sudah berjalan). Delegasikan pembuatan API key ke plugin `@better-auth/api-key`, pasang `@RequirePlatformPermission(...)`, lalu ganti `AuthConsoleModule` di `AppModule` dengan `PlatformConsoleModule`.
+Pecah seluruh endpoint `/api/tenauth/*` dari `AuthConsoleService` ke service terpisah (masing-masing ≤300 baris) + repository Drizzle memakai `LIMIT`/`OFFSET` dan `WHERE` SQL (`isNull(schema.user.tenantId)` untuk user platform — langsung compile clean karena Task 3 sudah berjalan). Delegasikan pembuatan API key ke plugin `@better-auth/api-key`, pasang `@RequirePlatformPermission(...)`, lalu ganti `AuthConsoleModule` di `AppModule` dengan `PlatformConsoleModule`.
 
 - [ ] **Step 4: Run tests, lint, and build to verify pass**
 
@@ -453,7 +453,7 @@ Tambahkan unit test di `tenant.service.spec.ts`:
 
 - Menolak pembuatan tenant dengan 15 reserved slugs (`auth`, `console`, `api`, `admin`, `www`, `t`, `app`, `docs`, `mail`, `status`, `oauth`, `sso`, `scim`, `billing`, `static`) dengan `400 INVALID_TENANT_SLUG` **(Review Focus #5)**.
 - Upaya mengubah `slug` pada `updateTenant` ditolak `400 TENANT_SLUG_IMMUTABLE` **(Review Focus #5)**.
-- Mengubah tier atau status `suspended` memperbarui Redis cache `authcore:tenant:slug:<slug>` dan menaikkan `configVersion`.
+- Mengubah tier atau status `suspended` memperbarui Redis cache `tenauth:tenant:slug:<slug>` dan menaikkan `configVersion`.
 
 - [ ] **Step 2: Run test to verify it fails**
 
@@ -685,9 +685,9 @@ Tulis `auth-runtime.registry.spec.ts` **(Review Focus #2)**:
 
 - `getForContext` untuk `tenantId = null` mengembalikan `platformInstance`.
 - Key LRU menggunakan **`${tenantId}:${source}:${configVersion}:${catalogVersion}`** (`source: 'subdomain' | 'path'`); mengakses tenant yang sama melalui `source: 'path'` dan `source: 'subdomain'` menghasilkan 2 instance terpisah dengan konfigurasi cookie `Path` & `baseURL` masing-masing.
-- Saat `invalidateCatalog()` melakukan `INCR authcore:catalog:version` di Redis (O(1) tanpa menyentuh tabel `tenant`), lookup berikutnya membangun ulang instance tenant secara lazy.
+- Saat `invalidateCatalog()` melakukan `INCR tenauth:catalog:version` di Redis (O(1) tanpa menyentuh tabel `tenant`), lookup berikutnya membangun ulang instance tenant secara lazy.
 - Memverifikasi seluruh instance di LRU memakai referensi `getSharedPool()` dan `BETTER_AUTH_REDIS_CLIENT` yang sama (tidak ada koneksi/pool baru per tenant).
-- Default Passkey `rpID` untuk tenant mengacu ke `TENANT_BASE_DOMAIN` (`authcore.local` / `authcore.id`).
+- Default Passkey `rpID` untuk tenant mengacu ke `TENANT_BASE_DOMAIN` (`tenauth.local` / `tenauth.id`).
 - Eviction LRU menghormati batas `AUTH_RUNTIME_LRU_MAX`.
 
 - [ ] **Step 2: Run test to verify it fails**
@@ -697,7 +697,7 @@ Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `AuthRuntimeRegistry` & Redis Pub/Sub invalidation**
 
-Implementasikan `AuthRuntimeRegistry` (pengganti `AuthRuntimeHolder` tunggal) dengan key `${tenantId}:${source}:${configVersion}:${catalogVersion}`, sambungkan ke Redis Pub/Sub channel `authcore:config:invalidated` memakai client Redis terdedikasi untuk subscriber, dan pasangkan `createContextAwareProxy()` ke `BetterAuthModule.forRootAsync` di `auth.module.ts`.
+Implementasikan `AuthRuntimeRegistry` (pengganti `AuthRuntimeHolder` tunggal) dengan key `${tenantId}:${source}:${configVersion}:${catalogVersion}`, sambungkan ke Redis Pub/Sub channel `tenauth:config:invalidated` memakai client Redis terdedikasi untuk subscriber, dan pasangkan `createContextAwareProxy()` ke `BetterAuthModule.forRootAsync` di `auth.module.ts`.
 
 - [ ] **Step 4: Run tests to verify pass**
 
@@ -1011,7 +1011,7 @@ git commit -m "feat(seed): add feature-tier seeder with 54 features and PRD tier
   - `resolveForTenant` **tidak** mewarisi `process.env.GOOGLE_CLIENT_SECRET` saat ciphertext tenant kosong.
 - **Review Focus #3 (`feature-resolution.service.spec.ts`):**
   - Menyalakan fitur di luar `tierId` atau fitur berstatus `disabled`/`coming_soon` ditolak `403 FEATURE_TIER_LOCKED` / `400 FEATURE_UNAVAILABLE`.
-  - Mutasi status fitur / tier matrix memanggil `AuthRuntimeRegistry.invalidateCatalog()` (`INCR authcore:catalog:version`) tanpa bulk update baris tabel `tenant`.
+  - Mutasi status fitur / tier matrix memanggil `AuthRuntimeRegistry.invalidateCatalog()` (`INCR tenauth:catalog:version`) tanpa bulk update baris tabel `tenant`.
   - Setelah tenant downgrade dari `Business` ke `Free` atau Operator menonaktifkan fitur, `resolveForTenant` menghasilkan `enabled: false` (fail-closed) sementara baris & `secrets` di `tenant_auth_feature_config` tidak terhapus dan aktif kembali saat upgrade.
 
 - [ ] **Step 2: Run tests to verify they fail**
@@ -1021,7 +1021,7 @@ Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `FeatureTierModule` & wire to `auth.ts` + `AuthRuntimeRegistry`**
 
-Implementasikan repository, 3 service ≤300 baris, controller operator (`/api/admin/features`, `/api/admin/tiers`), dan endpoint portal (`/api/portal/tenants/:tenantId/features`, `GET/PUT`). Sambungkan `FeatureResolutionService` dengan Redis cache (`authcore:tenant:config:<tenantId>`, menyimpan ciphertext bukan plaintext) serta `AuthRuntimeRegistry.invalidateTenant(...)` / `invalidateCatalog()`. Perbarui `buildSocialProvidersConfig` & `buildPluginsConfig` di `auth.ts` agar membaca `decryptedSecrets` milik tenant tanpa fallback env platform.
+Implementasikan repository, 3 service ≤300 baris, controller operator (`/api/admin/features`, `/api/admin/tiers`), dan endpoint portal (`/api/portal/tenants/:tenantId/features`, `GET/PUT`). Sambungkan `FeatureResolutionService` dengan Redis cache (`tenauth:tenant:config:<tenantId>`, menyimpan ciphertext bukan plaintext) serta `AuthRuntimeRegistry.invalidateTenant(...)` / `invalidateCatalog()`. Perbarui `buildSocialProvidersConfig` & `buildPluginsConfig` di `auth.ts` agar membaca `decryptedSecrets` milik tenant tanpa fallback env platform.
 
 - [ ] **Step 4: Run tests to verify pass**
 
@@ -1127,7 +1127,7 @@ git commit -m "feat(console): add operator feature-tier matrix and tenant IAM se
 
 - [ ] **Step 1: Write the failing tests**
 
-- Update `register-tenant-resolver.hook.spec.ts`: subdomain `pos-amir.authcore.local` me-resolve `ten_pos`; reserved host `auth.authcore.local` & `console.authcore.local` di-bypass ke Platform; gabungan `pos-amir.authcore.local/t/bima/...` ditolak `400 TENANT_MISMATCH`.
+- Update `register-tenant-resolver.hook.spec.ts`: subdomain `pos-amir.tenauth.local` me-resolve `ten_pos`; reserved host `auth.tenauth.local` & `console.tenauth.local` di-bypass ke Platform; gabungan `pos-amir.tenauth.local/t/bima/...` ditolak `400 TENANT_MISMATCH`.
 - Tulis `social-bridge.service.spec.ts` **(Review Focus #2)**:
   - `createSignedState` membentuk `returnOrigin` secara murni di server dari `tenantSlug`, `mode`, dan `TENANT_BASE_DOMAIN` / `BETTER_AUTH_URL` (tidak menerima `returnOrigin` dari input client), serta memvalidasi `returnTo` wajib berupa _relative path_ aman (`/^\//` dan bukan `//` — menolak `https://evil.com` dan `//evil.com` dengan `400 INVALID_RETURN_TO`).
   - `handleCentralCallback` di host pusat menukar code memakai secret tenant, menyimpan one-time exchange code di Redis (`TTL = 45s`), dan me-redirect ke `${returnOrigin}/api/social-bridge/exchange?code=...` (mode `subdomain`) atau `${returnOrigin}/t/${tenantSlug}/api/social-bridge/exchange?code=...` (mode `path`) di luar wildcard `/api/auth/*` Better Auth **tanpa** menerbitkan `Set-Cookie` sesi di host pusat.

@@ -11,7 +11,7 @@ import { PlatformOrganizationsService } from './platform-organizations.service';
 describe('PlatformOrganizationsService', () => {
   const actor = {
     id: 'usr_1',
-    email: 'admin@authcore.io',
+    email: 'admin@tenauth.io',
     role: 'super_admin',
   };
 

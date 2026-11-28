@@ -63,7 +63,7 @@ export function buildServerReturnOrigin(
   const baseDomain = (
     configService.get<string>('TENANT_BASE_DOMAIN', { infer: true }) ??
     process.env.TENANT_BASE_DOMAIN ??
-    'authcore.local'
+    'tenauth.local'
   )
     .trim()
     .toLowerCase();

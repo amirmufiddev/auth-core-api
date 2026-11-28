@@ -72,7 +72,7 @@ export function resolveCorsOriginPolicy(
   const tenantBaseDomain =
     config.get<string>('TENANT_BASE_DOMAIN', { infer: true }) ??
     process.env.TENANT_BASE_DOMAIN ??
-    'authcore.local';
+    'tenauth.local';
 
   return {
     wildcardAll: false,

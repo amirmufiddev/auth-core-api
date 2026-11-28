@@ -18,7 +18,7 @@ import { PlatformRolesService } from './platform-roles.service';
 describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesService', () => {
   const actor = {
     id: 'usr_1',
-    email: 'admin@authcore.io',
+    email: 'admin@tenauth.io',
     role: 'super_admin',
   };
 
@@ -56,7 +56,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
       findPlatformByEmail: mock(() =>
         Promise.resolve({
           id: 'usr_owner',
-          email: 'owner@authcore.io',
+          email: 'owner@tenauth.io',
         }),
       ),
     } as unknown as IPlatformUserRepository;
@@ -95,7 +95,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
       {
         name: 'CI Key',
         prefix: 'ak_',
-        ownerEmail: 'owner@authcore.io',
+        ownerEmail: 'owner@tenauth.io',
         scopes: ['user:read', 'role:create'],
         rateLimitMax: 200,
       },
@@ -115,7 +115,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
       },
     });
     expect(res.plainSecret).toBe('ak_1234secretvalue');
-    expect(res.record.ownerEmail).toBe('owner@authcore.io');
+    expect(res.record.ownerEmail).toBe('owner@tenauth.io');
     expect(auditService.recordAudit).toHaveBeenCalledTimes(1);
   });
 
@@ -125,7 +125,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
     } as unknown as IPlatformUserRepository;
     const foundUserRepo = {
       findPlatformByEmail: mock(() =>
-        Promise.resolve({ id: 'usr_owner', email: 'owner@authcore.io' }),
+        Promise.resolve({ id: 'usr_owner', email: 'owner@tenauth.io' }),
       ),
     } as unknown as IPlatformUserRepository;
 
@@ -159,7 +159,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
         {
           name: 'Orphan Key',
           prefix: 'ak_',
-          ownerEmail: 'missing@authcore.io',
+          ownerEmail: 'missing@tenauth.io',
           scopes: ['user:read'],
           rateLimitMax: 100,
         },
@@ -172,7 +172,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
         {
           name: 'Bad Date Key',
           prefix: 'ak_',
-          ownerEmail: 'owner@authcore.io',
+          ownerEmail: 'owner@tenauth.io',
           scopes: ['user:read'],
           rateLimitMax: 100,
           expiresAt: 'not-a-date',
@@ -186,7 +186,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
         {
           name: 'Past Date Key',
           prefix: 'ak_',
-          ownerEmail: 'owner@authcore.io',
+          ownerEmail: 'owner@tenauth.io',
           scopes: ['user:read'],
           rateLimitMax: 100,
           expiresAt: '2020-01-01T00:00:00.000Z',
@@ -201,7 +201,7 @@ describe('PlatformApiKeysService & PlatformOAuthSsoService & PlatformRolesServic
       {
         name: 'Short TTL Key',
         prefix: 'ak_',
-        ownerEmail: 'owner@authcore.io',
+        ownerEmail: 'owner@tenauth.io',
         scopes: ['user:read'],
         rateLimitMax: 100,
         expiresAt: twoHoursLater,

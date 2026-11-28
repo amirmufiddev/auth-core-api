@@ -258,7 +258,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     available: true,
     defaultEnabled: false,
     defaultSettings: {
-      emailDomainName: 'guest.authcore.local',
+      emailDomainName: 'guest.tenauth.local',
       disableDeleteAnonymousUser: false,
     },
   },
@@ -283,7 +283,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     available: true,
     defaultEnabled: false,
     defaultSettings: {
-      domain: 'authcore.local',
+      domain: 'tenauth.local',
       anonymous: true,
     },
   },
@@ -599,7 +599,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     available: true,
     defaultEnabled: true,
     defaultSettings: {
-      cookieName: 'authcore.last_used_login_method',
+      cookieName: 'tenauth.last_used_login_method',
       maxAge: 2592000,
     },
   },
@@ -623,7 +623,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     defaultEnabled: false,
     defaultSettings: {
       currentURL: '',
-      productionURL: 'https://auth.authcore.io',
+      productionURL: 'https://auth.tenauth.io',
     },
   },
   {

@@ -324,7 +324,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
 
     registerTenantResolverHook(app, lookupSpy, [
       'localhost',
-      'console.authcore.local',
+      'console.tenauth.local',
     ]);
     await app.init();
 
@@ -396,7 +396,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     const platformRes = await fastify.inject({
       method: 'GET',
       url: '/api/auth/als-probe',
-      headers: { host: 'console.authcore.local' },
+      headers: { host: 'console.tenauth.local' },
     });
     expect(platformRes.statusCode).toBe(200);
     expect(lookupSpy).not.toHaveBeenCalled();
@@ -437,7 +437,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     await app.close();
   });
 
-  it('should read tenant summary from literal Redis key authcore:tenant:slug:<slug> with DB fallback', async () => {
+  it('should read tenant summary from literal Redis key tenauth:tenant:slug:<slug> with DB fallback', async () => {
     const cachedSummary: TenantSummaryCache = {
       id: 'ten_pos',
       slug: 'pos-amir',
@@ -449,7 +449,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     const redisClient = {
       get: mock((key: string) =>
         Promise.resolve(
-          key === 'authcore:tenant:slug:pos-amir'
+          key === 'tenauth:tenant:slug:pos-amir'
             ? JSON.stringify(cachedSummary)
             : null,
         ),
@@ -517,7 +517,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     });
     expect(hitRes.statusCode).toBe(200);
     expect(redisClient.get).toHaveBeenCalledWith(
-      'authcore:tenant:slug:pos-amir',
+      'tenauth:tenant:slug:pos-amir',
     );
     expect(tenantRepo.findBySlug).not.toHaveBeenCalled();
     expect(hitRes.json().context).toEqual({
@@ -534,12 +534,10 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
       url: '/t/db-only/api/context/session',
     });
     expect(missRes.statusCode).toBe(200);
-    expect(redisClient.get).toHaveBeenCalledWith(
-      'authcore:tenant:slug:db-only',
-    );
+    expect(redisClient.get).toHaveBeenCalledWith('tenauth:tenant:slug:db-only');
     expect(tenantRepo.findBySlug).toHaveBeenCalledWith('db-only');
     expect(redisClient.set).toHaveBeenCalledWith(
-      'authcore:tenant:slug:db-only',
+      'tenauth:tenant:slug:db-only',
       JSON.stringify({
         id: 'ten_db',
         slug: 'db-only',
@@ -623,8 +621,8 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     registerTenantResolverHook(
       app,
       (slug) => Promise.resolve(tenantMap[slug] ?? null),
-      ['localhost', 'console.authcore.local'],
-      { tenantBaseDomain: 'authcore.local' },
+      ['localhost', 'console.tenauth.local'],
+      { tenantBaseDomain: 'tenauth.local' },
     );
     await app.init();
 
@@ -633,7 +631,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
       method: 'GET',
       url: '/t/amir/api/context/session',
       headers: {
-        'x-forwarded-host': 'bima.authcore.local:443',
+        'x-forwarded-host': 'bima.tenauth.local:443',
       },
     });
     expect(mismatchRes.statusCode).toBe(400);
@@ -642,7 +640,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     await app.close();
   });
 
-  it('should resolve wildcard subdomain pos-amir.authcore.local to ten_pos, bypass reserved hosts auth/console.authcore.local to platform, and reject pos-amir.authcore.local/t/bima with 400 TENANT_MISMATCH', async () => {
+  it('should resolve wildcard subdomain pos-amir.tenauth.local to ten_pos, bypass reserved hosts auth/console.tenauth.local to platform, and reject pos-amir.tenauth.local/t/bima with 400 TENANT_MISMATCH', async () => {
     const lookupSpy = mock((slug: string) =>
       Promise.resolve(tenantMap[slug] ?? null),
     );
@@ -660,18 +658,18 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     registerTenantResolverHook(
       app,
       lookupSpy,
-      ['localhost', 'auth.authcore.local', 'console.authcore.local'],
-      { tenantBaseDomain: 'authcore.local' },
+      ['localhost', 'auth.tenauth.local', 'console.tenauth.local'],
+      { tenantBaseDomain: 'tenauth.local' },
     );
     await app.init();
 
     const fastify = app.getHttpAdapter().getInstance();
 
-    // 1. Wildcard subdomain pos-amir.authcore.local resolves ten_pos with source: 'subdomain'
+    // 1. Wildcard subdomain pos-amir.tenauth.local resolves ten_pos with source: 'subdomain'
     const subRes = await fastify.inject({
       method: 'GET',
       url: '/api/context/session',
-      headers: { host: 'pos-amir.authcore.local' },
+      headers: { host: 'pos-amir.tenauth.local' },
     });
     expect(subRes.statusCode).toBe(200);
     expect(subRes.json().context).toEqual({
@@ -682,10 +680,10 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
       source: 'subdomain',
     });
 
-    // 2. Reserved platform hosts auth.authcore.local & console.authcore.local bypass to Platform
+    // 2. Reserved platform hosts auth.tenauth.local & console.tenauth.local bypass to Platform
     for (const platformHost of [
-      'auth.authcore.local',
-      'console.authcore.local',
+      'auth.tenauth.local',
+      'console.tenauth.local',
     ]) {
       lookupSpy.mockClear();
       const platformRes = await fastify.inject({
@@ -704,11 +702,11 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
       });
     }
 
-    // 3. Combined pos-amir.authcore.local/t/bima/... rejected with 400 TENANT_MISMATCH
+    // 3. Combined pos-amir.tenauth.local/t/bima/... rejected with 400 TENANT_MISMATCH
     const mismatchRes = await fastify.inject({
       method: 'GET',
       url: '/t/bima/api/context/session',
-      headers: { host: 'pos-amir.authcore.local' },
+      headers: { host: 'pos-amir.tenauth.local' },
     });
     expect(mismatchRes.statusCode).toBe(400);
     expect(mismatchRes.json().code).toBe('TENANT_MISMATCH');
@@ -734,8 +732,8 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
     registerTenantResolverHook(
       app,
       lookupSpy,
-      ['localhost', 'auth.authcore.local'],
-      { tenantBaseDomain: 'authcore.local' },
+      ['localhost', 'auth.tenauth.local'],
+      { tenantBaseDomain: 'tenauth.local' },
     );
     await app.init();
 
@@ -744,8 +742,8 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
       method: 'GET',
       url: '/api/context/session',
       headers: {
-        host: 'auth.authcore.local',
-        'x-forwarded-host': 'pos-amir.authcore.local',
+        host: 'auth.tenauth.local',
+        'x-forwarded-host': 'pos-amir.tenauth.local',
       },
     });
     expect(res.statusCode).toBe(200);

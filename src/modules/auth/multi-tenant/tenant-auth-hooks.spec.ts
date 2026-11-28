@@ -27,7 +27,7 @@ describe('tenant-auth-hooks & multi-tenant Better Auth isolation', () => {
       get: mock((key: string) => {
         if (key === 'app') {
           return {
-            appName: 'AuthCore',
+            appName: 'TenAuth',
             appVersion: '1.0.0',
             baseUrl: 'http://localhost:2001',
             corsOrigins: ['http://localhost:3000', 'http://localhost:2001'],
@@ -864,7 +864,10 @@ describe('admin plugin cross-tenant guard', () => {
   });
 
   it('should reject a platform admin on a tenant auth instance', async () => {
-    const hook = adminHook(tenantStore('ten_a'), { id: 'usr_p', tenantId: null });
+    const hook = adminHook(tenantStore('ten_a'), {
+      id: 'usr_p',
+      tenantId: null,
+    });
     await expectApiCode(
       hook.handler({
         path: '/admin/ban-user',
@@ -876,7 +879,10 @@ describe('admin plugin cross-tenant guard', () => {
   });
 
   it('should allow a tenant admin on that tenant auth instance', async () => {
-    const hook = adminHook(tenantStore('ten_a'), { id: 'usr_t', tenantId: 'ten_a' });
+    const hook = adminHook(tenantStore('ten_a'), {
+      id: 'usr_t',
+      tenantId: 'ten_a',
+    });
     await expect(
       hook.handler({
         path: '/admin/list-users',

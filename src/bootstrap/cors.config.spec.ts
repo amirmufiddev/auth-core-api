@@ -74,7 +74,7 @@ describe('CORS Configuration & Validation', () => {
           if (key === 'app.corsOrigins') {
             return 'http://localhost:5173, https://admin.example.com';
           }
-          if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+          if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
           if (key === 'app.nodeEnv') return 'production';
           return undefined;
         }),
@@ -109,10 +109,10 @@ describe('CORS Configuration & Validation', () => {
       expect(checkOrigin(undefined)).toBe(true);
       expect(checkOrigin('http://localhost:5173')).toBe(true);
       expect(checkOrigin('https://admin.example.com')).toBe(true);
-      expect(checkOrigin('https://pos-amir.authcore.local')).toBe(true);
-      expect(checkOrigin('https://auth.authcore.local')).toBe(false);
-      expect(checkOrigin('https://console.authcore.local')).toBe(false);
-      expect(checkOrigin('https://nested.pos.authcore.local')).toBe(false);
+      expect(checkOrigin('https://pos-amir.tenauth.local')).toBe(true);
+      expect(checkOrigin('https://auth.tenauth.local')).toBe(false);
+      expect(checkOrigin('https://console.tenauth.local')).toBe(false);
+      expect(checkOrigin('https://nested.pos.tenauth.local')).toBe(false);
       expect(checkOrigin('https://evil.com')).toBe(false);
     });
 
@@ -120,7 +120,7 @@ describe('CORS Configuration & Validation', () => {
       mockConfigService = {
         get: jest.fn((key: string) => {
           if (key === 'app.corsOrigins') return ['http://localhost:3000'];
-          if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+          if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
           if (key === 'app.nodeEnv') return 'development';
           return undefined;
         }),
@@ -145,8 +145,8 @@ describe('CORS Configuration & Validation', () => {
       enableCorsSpy.mockClear();
       mockConfigService = {
         get: jest.fn((key: string) => {
-          if (key === 'app.corsOrigins') return ['https://app.authcore.local'];
-          if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+          if (key === 'app.corsOrigins') return ['https://app.tenauth.local'];
+          if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
           if (key === 'app.nodeEnv') return 'production';
           return undefined;
         }),
@@ -191,7 +191,7 @@ describe('CORS Configuration & Validation', () => {
       mockConfigService = {
         get: jest.fn((key: string) => {
           if (key === 'app.nodeEnv') return 'production';
-          if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+          if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
           return undefined;
         }),
       };
@@ -267,7 +267,7 @@ describe('CORS Configuration & Validation', () => {
       const cfg = {
         get: jest.fn((key: string) => {
           if (key === 'app.corsOrigins') return 'http://localhost:2000';
-          if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+          if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
           if (key === 'app.nodeEnv') return 'development';
           return undefined;
         }),
@@ -276,7 +276,7 @@ describe('CORS Configuration & Validation', () => {
 
       for (const origin of [
         'http://localhost:2000',
-        'https://pos-amir.authcore.local',
+        'https://pos-amir.tenauth.local',
       ]) {
         const { res, headers, isEnded } = createMockRes();
         const next = jest.fn();
@@ -308,7 +308,7 @@ describe('CORS Configuration & Validation', () => {
       const cfg = {
         get: jest.fn((key: string) => {
           if (key === 'app.corsOrigins') return 'http://localhost:2000';
-          if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+          if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
           if (key === 'app.nodeEnv') return 'production';
           return undefined;
         }),

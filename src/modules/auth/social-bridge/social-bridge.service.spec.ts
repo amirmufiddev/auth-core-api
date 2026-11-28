@@ -45,9 +45,9 @@ function createInMemoryRedisMock() {
 function createConfigMock(overrides: Record<string, string> = {}) {
   const values: Record<string, string> = {
     BETTER_AUTH_SECRET: 'test-secret-min-32-chars-here-for-testing-only',
-    BETTER_AUTH_URL: 'https://auth.authcore.local',
-    TENANT_BASE_DOMAIN: 'authcore.local',
-    SOCIAL_CALLBACK_BASE_URL: 'https://auth.authcore.local',
+    BETTER_AUTH_URL: 'https://auth.tenauth.local',
+    TENANT_BASE_DOMAIN: 'tenauth.local',
+    SOCIAL_CALLBACK_BASE_URL: 'https://auth.tenauth.local',
     ...overrides,
   };
   return {
@@ -165,7 +165,7 @@ describe('SocialBridgeService & SocialBridgeController', () => {
       >),
     });
     const decodedSub = service.verifySignedState(stateSub, 'google');
-    expect(decodedSub.returnOrigin).toBe('https://pos-amir.authcore.local');
+    expect(decodedSub.returnOrigin).toBe('https://pos-amir.tenauth.local');
     expect(decodedSub.returnTo).toBe('/dashboard?tab=overview');
 
     const statePath = service.createSignedState({
@@ -176,7 +176,7 @@ describe('SocialBridgeService & SocialBridgeController', () => {
       returnTo: '/app',
     });
     const decodedPath = service.verifySignedState(statePath, 'google');
-    expect(decodedPath.returnOrigin).toBe('https://auth.authcore.local');
+    expect(decodedPath.returnOrigin).toBe('https://auth.tenauth.local');
     expect(decodedPath.returnTo).toBe('/app');
   });
 
@@ -206,13 +206,13 @@ describe('SocialBridgeService & SocialBridgeController', () => {
       }),
     );
     expect(subResult.redirectUrl).toMatch(
-      /^https:\/\/pos-amir\.authcore\.local\/api\/social-bridge\/exchange\?code=[a-f0-9]+$/,
+      /^https:\/\/pos-amir\.tenauth\.local\/api\/social-bridge\/exchange\?code=[a-f0-9]+$/,
     );
     expect(subResult.redirectUrl).not.toContain('/api/auth/');
 
     // Verify Redis TTL = 45s
     expect(redis.set).toHaveBeenCalledWith(
-      expect.stringMatching(/^authcore:social-bridge:code:/),
+      expect.stringMatching(/^tenauth:social-bridge:code:/),
       expect.any(String),
       'EX',
       45,
@@ -232,7 +232,7 @@ describe('SocialBridgeService & SocialBridgeController', () => {
       state: pathState,
     });
     expect(pathResult.redirectUrl).toMatch(
-      /^https:\/\/auth\.authcore\.local\/t\/pos-amir\/api\/social-bridge\/exchange\?code=[a-f0-9]+$/,
+      /^https:\/\/auth\.tenauth\.local\/t\/pos-amir\/api\/social-bridge\/exchange\?code=[a-f0-9]+$/,
     );
   });
 
@@ -378,8 +378,8 @@ describe('SocialBridgeService & SocialBridgeController', () => {
     registerTenantResolverHook(
       app,
       (slug) => Promise.resolve(tenantMap[slug] ?? null),
-      ['localhost', 'auth.authcore.local'],
-      { tenantBaseDomain: 'authcore.local' },
+      ['localhost', 'auth.tenauth.local'],
+      { tenantBaseDomain: 'tenauth.local' },
     );
     await app.init();
 
@@ -393,25 +393,25 @@ describe('SocialBridgeService & SocialBridgeController', () => {
       returnTo: '/dashboard',
     });
 
-    // 1. Central callback on auth.authcore.local -> 302 redirect, NO Set-Cookie
+    // 1. Central callback on auth.tenauth.local -> 302 redirect, NO Set-Cookie
     const cbRes = await fastify.inject({
       method: 'GET',
       url: `/api/social-bridge/callback/google?code=oauth-1&state=${encodeURIComponent(state)}`,
-      headers: { host: 'auth.authcore.local' },
+      headers: { host: 'auth.tenauth.local' },
     });
     expect(cbRes.statusCode).toBe(302);
     expect(cbRes.headers['set-cookie']).toBeUndefined();
     const location = cbRes.headers.location as string;
     expect(location).toMatch(
-      /^https:\/\/pos-amir\.authcore\.local\/api\/social-bridge\/exchange\?code=/,
+      /^https:\/\/pos-amir\.tenauth\.local\/api\/social-bridge\/exchange\?code=/,
     );
 
-    // 2. Exchange on tenant host pos-amir.authcore.local -> 302 to /dashboard + host-only Set-Cookie
+    // 2. Exchange on tenant host pos-amir.tenauth.local -> 302 to /dashboard + host-only Set-Cookie
     const exchangeCode = new URL(location).searchParams.get('code')!;
     const exRes = await fastify.inject({
       method: 'GET',
       url: `/api/social-bridge/exchange?code=${encodeURIComponent(exchangeCode)}`,
-      headers: { host: 'pos-amir.authcore.local' },
+      headers: { host: 'pos-amir.tenauth.local' },
     });
     expect(exRes.statusCode).toBe(302);
     expect(exRes.headers.location).toBe('/dashboard');
@@ -462,7 +462,7 @@ describe('SocialBridgeService & SocialBridgeController', () => {
       get: mock((key: string) => {
         if (key === 'app') {
           return {
-            appName: 'AuthCore',
+            appName: 'TenAuth',
             appVersion: '1.0.0',
             baseUrl: 'http://localhost:2001',
             corsOrigins: ['http://localhost:3000'],
@@ -758,7 +758,7 @@ describe('SocialBridgeService & SocialBridgeController', () => {
         clientId: 'gh-id',
         clientSecret: 'gh-secret',
         redirectUri:
-          'https://auth.authcore.local/api/social-bridge/callback/github',
+          'https://auth.tenauth.local/api/social-bridge/callback/github',
       });
 
       expect(profile).toEqual({

@@ -696,7 +696,7 @@ const buildPaymentPlugins = (deps: AuthDependencies): unknown[] => {
       const Chargebee = require('chargebee');
       const site =
         (deps.tenantContext?.tenantId ? '' : process.env.CHARGEBEE_SITE) ||
-        String(getSetting(fc, 'chargebee', 'site', 'authcore-test'));
+        String(getSetting(fc, 'chargebee', 'site', 'tenauth-test'));
       const cbClient = new Chargebee({
         site,
         apiKey: chargebeeApiKey,
@@ -885,7 +885,7 @@ const buildPluginsConfig = (
         deps.tenantBaseDomain ||
         deps.configService.get<string>('TENANT_BASE_DOMAIN', { infer: true }) ||
         process.env.TENANT_BASE_DOMAIN ||
-        'authcore.local'
+        'tenauth.local'
       )
         .trim()
         .toLowerCase();
@@ -961,12 +961,7 @@ const buildPluginsConfig = (
     pluginsList.push(
       anonymous({
         emailDomainName: String(
-          getSetting(
-            fc,
-            'anonymous',
-            'emailDomainName',
-            'guest.authcore.local',
-          ),
+          getSetting(fc, 'anonymous', 'emailDomainName', 'guest.tenauth.local'),
         ),
         disableDeleteAnonymousUser: Boolean(
           getSetting(fc, 'anonymous', 'disableDeleteAnonymousUser', false),
@@ -999,7 +994,7 @@ const buildPluginsConfig = (
   if (fc && isEnabled(fc, 'siwe', false)) {
     pluginsList.push(
       siwe({
-        domain: String(getSetting(fc, 'siwe', 'domain', 'authcore.local')),
+        domain: String(getSetting(fc, 'siwe', 'domain', 'tenauth.local')),
         anonymous: Boolean(getSetting(fc, 'siwe', 'anonymous', true)),
         getNonce: () => Promise.resolve(crypto.randomBytes(16).toString('hex')),
         verifyMessage: () => Promise.resolve(false),
@@ -1280,7 +1275,7 @@ const buildPluginsConfig = (
               infer: true,
             }) ||
             process.env.TENANT_BASE_DOMAIN ||
-            'authcore.local';
+            'tenauth.local';
           const effectiveBaseUrl = resolveTenantBaseUrl(
             baseUrl,
             deps.tenantContext,
@@ -1430,7 +1425,7 @@ const buildPluginsConfig = (
     deps.tenantBaseDomain ||
       deps.configService.get<string>('TENANT_BASE_DOMAIN', { infer: true }) ||
       process.env.TENANT_BASE_DOMAIN ||
-      'authcore.local',
+      'tenauth.local',
   );
 
   // @better-auth/mcp wraps oauthProvider internally and forbids duplicate registration.
@@ -1585,7 +1580,7 @@ const buildPluginsConfig = (
     const hashSecret =
       secret && secret.length >= 32
         ? secret
-        : 'authcore-scim-hmac-secret-minimum-32-chars';
+        : 'tenauth-scim-hmac-secret-minimum-32-chars';
     pluginsList.push(
       scim({
         connections: [],
@@ -1649,7 +1644,7 @@ const buildPluginsConfig = (
             fc,
             'lastLoginMethod',
             'cookieName',
-            'authcore.last_used_login_method',
+            'tenauth.last_used_login_method',
           ),
         ),
         maxAge: Number(getSetting(fc, 'lastLoginMethod', 'maxAge', 2592000)),
@@ -1743,7 +1738,7 @@ export function resolveTenantBaseUrl(
     return baseUrl;
   }
 
-  const domain = (tenantBaseDomain || 'authcore.local').trim().toLowerCase();
+  const domain = (tenantBaseDomain || 'tenauth.local').trim().toLowerCase();
   try {
     const parsed = new URL(baseUrl);
     const portSuffix = parsed.port ? `:${parsed.port}` : '';
@@ -1773,7 +1768,7 @@ export const createAuthInstance = (deps: AuthDependencies) => {
     deps.tenantBaseDomain ||
     deps.configService.get<string>('TENANT_BASE_DOMAIN', { infer: true }) ||
     process.env.TENANT_BASE_DOMAIN ||
-    'authcore.local';
+    'tenauth.local';
   const resolvedBaseUrl = resolveTenantBaseUrl(
     url,
     deps.tenantContext,

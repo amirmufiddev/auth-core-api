@@ -31,13 +31,13 @@ describe('buildInvitationLink', () => {
       buildInvitationLink({
         invitationId: 'inv-4',
         inviteURL: 'http://localhost:3000/accept-invitation',
-        baseUrl: 'https://pos-amir.authcore.local',
+        baseUrl: 'https://pos-amir.tenauth.local',
         tenantContext: {
           tenantId: 'ten_pos',
           slug: 'pos-amir',
           source: 'subdomain',
         },
       }),
-    ).toBe('https://pos-amir.authcore.local/auth/accept-invitation?id=inv-4');
+    ).toBe('https://pos-amir.tenauth.local/auth/accept-invitation?id=inv-4');
   });
 });

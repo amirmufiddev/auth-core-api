@@ -153,7 +153,7 @@ describe('TenantService', () => {
 
     expect(created.slug).toBe('acme-corp');
     expect(mocks.redisClient.set).toHaveBeenCalledWith(
-      'authcore:tenant:slug:acme-corp',
+      'tenauth:tenant:slug:acme-corp',
       JSON.stringify({
         id: created.id,
         slug: 'acme-corp',
@@ -358,7 +358,7 @@ describe('TenantService', () => {
     expect(updated.configVersion).toBe(2);
     expect(updated.tierId).toBe('tier_business');
     expect(mocks.redisClient.set).toHaveBeenCalledWith(
-      'authcore:tenant:slug:acme',
+      'tenauth:tenant:slug:acme',
       JSON.stringify({
         id: 'ten_1',
         slug: 'acme',
@@ -370,7 +370,7 @@ describe('TenantService', () => {
       300,
     );
     expect(mocks.redisClient.publish).toHaveBeenCalledWith(
-      'authcore:config:invalidated',
+      'tenauth:config:invalidated',
       JSON.stringify({
         scope: 'tenant',
         tenantId: 'ten_1',
@@ -409,7 +409,7 @@ describe('TenantService', () => {
     expect(updated.status).toBe('suspended');
     expect(updated.configVersion).toBe(2);
     expect(mocks.redisClient.set).toHaveBeenCalledWith(
-      'authcore:tenant:slug:acme',
+      'tenauth:tenant:slug:acme',
       JSON.stringify({
         id: 'ten_1',
         slug: 'acme',
@@ -465,7 +465,7 @@ describe('TenantService', () => {
     const summary = await service.resolveSlugSummary(' ACME ');
     expect(summary).toEqual(cached);
     expect(mocks.redisClient.get).toHaveBeenCalledWith(
-      'authcore:tenant:slug:acme',
+      'tenauth:tenant:slug:acme',
     );
     expect(mocks.tenantRepo.findBySlug).not.toHaveBeenCalled();
   });
@@ -490,7 +490,7 @@ describe('TenantService', () => {
       configVersion: 4,
     });
     expect(mocks.redisClient.set).toHaveBeenCalledWith(
-      'authcore:tenant:slug:acme',
+      'tenauth:tenant:slug:acme',
       JSON.stringify({
         id: 'ten_1',
         slug: 'acme',

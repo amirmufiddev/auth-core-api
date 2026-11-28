@@ -71,12 +71,10 @@ export const envSchema = z
     /** Multi-Tenant IAM Configuration **/
     AUTH_CONFIG_ENCRYPTION_KEY: z.string().optional().default(''),
     AUTH_CONFIG_ENCRYPTION_KEY_PREV: z.string().optional().default(''),
-    TENANT_BASE_DOMAIN: z.string().default('authcore.local'),
+    TENANT_BASE_DOMAIN: z.string().default('tenauth.local'),
     PLATFORM_HOSTS: z
       .string()
-      .default(
-        'localhost,127.0.0.1,auth.authcore.local,console.authcore.local',
-      ),
+      .default('localhost,127.0.0.1,auth.tenauth.local,console.tenauth.local'),
     SOCIAL_CALLBACK_BASE_URL: z.string().optional().default(''),
     AUTH_RUNTIME_LRU_MAX: z.coerce.number().int().positive().default(200),
 

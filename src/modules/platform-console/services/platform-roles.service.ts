@@ -6,7 +6,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import type { AuthCoreRoleRow } from '@/database/schema';
+import type { TenAuthRoleRow } from '@/database/schema';
 import { AuthFeatureConfigService } from '@/modules/auth';
 import type {
   CreateConsoleRoleDto,
@@ -33,7 +33,7 @@ export class PlatformRolesService {
     private readonly auditService: PlatformAuditService,
   ) {}
 
-  private mapRole(role: AuthCoreRoleRow, userCount: number) {
+  private mapRole(role: TenAuthRoleRow, userCount: number) {
     return {
       id: role.id,
       name: role.name,

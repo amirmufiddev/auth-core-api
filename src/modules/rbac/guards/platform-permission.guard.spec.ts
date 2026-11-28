@@ -152,13 +152,16 @@ describe('PlatformPermissionGuard', () => {
     } as any;
 
     const guard = new PlatformPermissionGuard(new Reflector(), db);
-    const ctx = createExecutionContext(DummyController.prototype.listAuditLogs, {
-      user: {
-        id: 'usr_tenant_admin',
-        role: 'admin',
-        tenantId: null,
+    const ctx = createExecutionContext(
+      DummyController.prototype.listAuditLogs,
+      {
+        user: {
+          id: 'usr_tenant_admin',
+          role: 'admin',
+          tenantId: null,
+        },
       },
-    });
+    );
 
     await expect(guard.canActivate(ctx)).rejects.toThrow(ForbiddenException);
     expect(queried).toContain(schema.user);
@@ -190,7 +193,7 @@ describe('PlatformPermissionGuard', () => {
       {
         user: {
           id: 'usr_auditor',
-          email: 'auditor@authcore.io',
+          email: 'auditor@tenauth.io',
           role: 'auditor',
           tenantId: null,
         },
@@ -223,7 +226,7 @@ describe('PlatformPermissionGuard', () => {
     const ctx = createExecutionContext(DummyController.prototype.deleteUser, {
       user: {
         id: 'usr_auditor',
-        email: 'auditor@authcore.io',
+        email: 'auditor@tenauth.io',
         role: 'auditor',
         tenantId: null,
       },

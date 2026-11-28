@@ -59,7 +59,7 @@ export class PlatformUsersService {
       actorRole: input.actor.role,
       target: input.target,
       ipAddress: '127.0.0.1',
-      userAgent: 'AuthCoreAPI',
+      userAgent: 'TenAuthAPI',
       action: input.event,
       entityType: 'admin',
       entityId: input.target,

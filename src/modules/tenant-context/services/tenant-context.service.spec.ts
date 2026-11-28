@@ -640,7 +640,7 @@ describe('TenantContextService & POS Integration', () => {
       get: (key: string) => {
         if (key === 'app') {
           return {
-            appName: 'AuthCore',
+            appName: 'TenAuth',
             appVersion: '1.0.0',
             baseUrl: 'http://localhost:2001',
             corsOrigins: ['http://localhost:3000'],

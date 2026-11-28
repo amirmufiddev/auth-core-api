@@ -257,7 +257,7 @@ describe('auth factory', () => {
     const mockConfig = createMockConfig();
     const instance = createAuthInstance({
       configService: mockConfig,
-      tenantBaseDomain: 'authcore.local',
+      tenantBaseDomain: 'tenauth.local',
       tenantContext: {
         tenantId: 'ten_pos',
         slug: 'pos-amir',
@@ -284,10 +284,10 @@ describe('auth factory', () => {
     expect(
       trustedFn(
         new Request('http://localhost:2001/api/auth/sign-in', {
-          headers: { origin: 'https://pos-amir.authcore.local' },
+          headers: { origin: 'https://pos-amir.tenauth.local' },
         }),
       ),
-    ).toContain('https://pos-amir.authcore.local');
+    ).toContain('https://pos-amir.tenauth.local');
 
     expect(
       trustedFn(
@@ -300,10 +300,10 @@ describe('auth factory', () => {
     expect(
       trustedFn(
         new Request('http://localhost:2001/api/auth/sign-in', {
-          headers: { origin: 'https://auth.authcore.local' },
+          headers: { origin: 'https://auth.tenauth.local' },
         }),
       ),
-    ).not.toContain('https://auth.authcore.local');
+    ).not.toContain('https://auth.tenauth.local');
 
     expect(
       trustedFn(

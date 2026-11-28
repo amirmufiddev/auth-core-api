@@ -124,7 +124,7 @@ export class AuthRuntimeCoreModule {}
         const tenantBaseDomain =
           configService.get<string>('TENANT_BASE_DOMAIN', { infer: true }) ??
           process.env.TENANT_BASE_DOMAIN ??
-          'authcore.local';
+          'tenauth.local';
 
         const buildAuth = (
           fc: typeof currentFeatureConfig,

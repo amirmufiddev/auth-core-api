@@ -15,7 +15,7 @@ import { PlatformSessionsService } from './platform-sessions.service';
 describe('PlatformSessionsService, PlatformAuditService, PlatformMetricsService & Controller Permissions', () => {
   const actor = {
     id: 'usr_1',
-    email: 'admin@authcore.io',
+    email: 'admin@tenauth.io',
     role: 'super_admin',
   };
 
@@ -28,7 +28,7 @@ describe('PlatformSessionsService, PlatformAuditService, PlatformMetricsService 
               id: 'ses_1',
               userId: 'usr_1',
               userName: 'Admin',
-              userEmail: 'admin@authcore.io',
+              userEmail: 'admin@tenauth.io',
               token: 'tok_1234567890abcdef',
               ipAddress: '10.0.0.1',
               userAgent: 'Mozilla/5.0',
@@ -84,11 +84,11 @@ describe('PlatformSessionsService, PlatformAuditService, PlatformMetricsService 
               actorId: 'usr_1',
               category: 'admin',
               severity: 'info',
-              actorEmail: 'admin@authcore.io',
+              actorEmail: 'admin@tenauth.io',
               actorRole: 'super_admin',
               target: 'user/a@b.com',
               ipAddress: '127.0.0.1',
-              userAgent: 'AuthCoreAPI',
+              userAgent: 'TenAuthAPI',
               action: 'admin.user_created',
               entityType: 'admin',
               entityId: 'user/a@b.com',

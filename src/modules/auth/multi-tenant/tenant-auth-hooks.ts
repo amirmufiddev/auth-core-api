@@ -319,7 +319,10 @@ const USER_TENANT_MATCH_MODELS = new Set([
   'ssoProvider',
 ]);
 
-const ORG_TENANT_MATCH_FIELD: Record<string, 'organizationId' | 'activeOrganizationId'> = {
+const ORG_TENANT_MATCH_FIELD: Record<
+  string,
+  'organizationId' | 'activeOrganizationId'
+> = {
   member: 'organizationId',
   invitation: 'organizationId',
   organizationRole: 'organizationId',
@@ -423,7 +426,11 @@ function wrapTenantScopedAdapter(
               await assertPayloadTenantMatch(lookupAdapter, args.model, data);
               nextArgs = { ...args, data };
             } else {
-              await assertPayloadTenantMatch(lookupAdapter, args.model, args.data);
+              await assertPayloadTenantMatch(
+                lookupAdapter,
+                args.model,
+                args.data,
+              );
             }
             return (value as AdapterMethod).call(target, nextArgs, ...rest);
           };
@@ -435,7 +442,11 @@ function wrapTenantScopedAdapter(
               return (value as AdapterMethod).call(target, args, ...rest);
             }
             if (args.data) {
-              await assertPayloadTenantMatch(lookupAdapter, args.model, args.data);
+              await assertPayloadTenantMatch(
+                lookupAdapter,
+                args.model,
+                args.data,
+              );
             }
             const tenantId = getEffectiveTenantContext(staticCtx).tenantId;
             const shouldFilter =
@@ -622,7 +633,7 @@ export function buildTenantIsolationPlugin(
   let unscopedAdapter: GenericAdapter = {};
 
   return {
-    id: 'authcore-tenant-isolation',
+    id: 'tenauth-tenant-isolation',
     schema: buildDynamicTenantSchema(options.enabledPlugins),
     init(ctx: { adapter: GenericAdapter }) {
       unscopedAdapter = ctx.adapter;
@@ -791,8 +802,7 @@ export function buildTenantIsolationPlugin(
             ctx.path === '/admin' || Boolean(ctx.path?.startsWith('/admin/')),
           handler: createAuthMiddleware(async (ctx) => {
             const contextSession = ctx.context?.session as
-              | { user?: { id?: string } }
-              | undefined;
+              { user?: { id?: string } } | undefined;
             const userId = contextSession?.user?.id;
             if (!userId) {
               return;

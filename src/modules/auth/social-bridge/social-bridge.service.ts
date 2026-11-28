@@ -59,7 +59,7 @@ export interface SocialBridgeRedisClient {
 
 const EXCHANGE_CODE_TTL_SECONDS = 45;
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const EXCHANGE_REDIS_PREFIX = 'authcore:social-bridge:code:';
+const EXCHANGE_REDIS_PREFIX = 'tenauth:social-bridge:code:';
 
 @Injectable()
 export class SocialBridgeService {

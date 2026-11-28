@@ -218,9 +218,9 @@ function createInMemoryRedis() {
       subscribe: mock(() => Promise.resolve(1)),
       on: mock((event: string, cb: (ch: string, msg: string) => void) => {
         if (event === 'message') {
-          const list = channels.get('authcore:config:invalidated') ?? [];
+          const list = channels.get('tenauth:config:invalidated') ?? [];
           list.push(cb);
-          channels.set('authcore:config:invalidated', list);
+          channels.set('tenauth:config:invalidated', list);
         }
       }),
       unsubscribe: mock(() => Promise.resolve(0)),
@@ -325,7 +325,7 @@ describe('Multi-Tenant E2E Acceptance Suite (PRD §16 & §19)', () => {
     get: mock((key: string) => {
       if (key === 'app') {
         return {
-          appName: 'AuthCore',
+          appName: 'TenAuth',
           appVersion: '1.0.0',
           baseUrl: 'http://localhost:2001',
           corsOrigins: ['http://localhost:3000', 'http://localhost:2001'],
@@ -351,7 +351,7 @@ describe('Multi-Tenant E2E Acceptance Suite (PRD §16 & §19)', () => {
           inviteURL: 'http://localhost:3000/invite',
         };
       }
-      if (key === 'TENANT_BASE_DOMAIN') return 'authcore.local';
+      if (key === 'TENANT_BASE_DOMAIN') return 'tenauth.local';
       if (key === 'BETTER_AUTH_URL') return 'http://localhost:2001';
       if (key === 'BETTER_AUTH_SECRET') {
         return 'test-secret-min-32-chars-here-for-testing-only';
@@ -1189,8 +1189,8 @@ describe('Multi-Tenant E2E Acceptance Suite (PRD §16 & §19)', () => {
     registerTenantResolverHook(
       app,
       (slug) => tenantService.resolveSlugSummary(slug),
-      ['localhost', '127.0.0.1', 'auth.authcore.local'],
-      { tenantBaseDomain: 'authcore.local' },
+      ['localhost', '127.0.0.1', 'auth.tenauth.local'],
+      { tenantBaseDomain: 'tenauth.local' },
     );
 
     const fastifyInstance = app.getHttpAdapter().getInstance();

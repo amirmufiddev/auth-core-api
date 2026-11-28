@@ -26,7 +26,7 @@
   "24": "portal-tenant-api-keys.service.ts",
   "25": "rbac-permission.service.ts",
   "26": "PlatformConsoleController",
-  "27": "AuthCoreRoleRow",
+  "27": "TenAuthRoleRow",
   "28": "AuthRuntimeRegistry",
   "29": "IFeatureTierRepository",
   "30": "portal-organization-rbac.controller.ts",

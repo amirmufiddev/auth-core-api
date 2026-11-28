@@ -158,7 +158,7 @@ describe('PlatformConsole Repositories tenant_id IS NULL isolation', () => {
       actorId: 'usr_1',
       category: 'config',
       severity: 'info',
-      actorEmail: 'admin@authcore.io',
+      actorEmail: 'admin@tenauth.io',
       actorRole: 'super_admin',
       target: 'auth-config',
       ipAddress: '127.0.0.1',

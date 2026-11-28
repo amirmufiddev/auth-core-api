@@ -79,9 +79,7 @@ function serviceWith(opts: {
   const roleRepo = {
     findBySlug: mock((slug: string) =>
       Promise.resolve(
-        opts.roles[slug]
-          ? { slug, permissions: opts.roles[slug] }
-          : null,
+        opts.roles[slug] ? { slug, permissions: opts.roles[slug] } : null,
       ),
     ),
   };
@@ -366,7 +364,7 @@ EOF
 Buat `src/lib/console-shell.test.ts` dengan `bun:test`. Kasus yang wajib ada:
 
 ```typescript
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from 'bun:test';
 import {
   canPlatform,
   filterNav,
@@ -374,65 +372,186 @@ import {
   redirectLegacyPath,
   resolveConsoleHome,
   resolveTenantMode,
-} from "./console-shell";
+} from './console-shell';
 
-const platform = { role: "super_admin", tenantId: null };
-const owner = { role: "user", tenantId: null };
+const platform = { role: 'super_admin', tenantId: null };
+const owner = { role: 'user', tenantId: null };
 const blank = { role: null, tenantId: null };
-const endUser = { role: null, tenantId: "ten_1" };
+const endUser = { role: null, tenantId: 'ten_1' };
 
-describe("console shell", () => {
-  it("treats a non-user platform slug as a platform actor", () => {
+describe('console shell', () => {
+  it('treats a non-user platform slug as a platform actor', () => {
     expect(isPlatformActor(platform)).toBe(true);
-    expect(isPlatformActor({ role: "user,security_admin", tenantId: null })).toBe(true);
+    expect(
+      isPlatformActor({ role: 'user,security_admin', tenantId: null }),
+    ).toBe(true);
     expect(isPlatformActor(owner)).toBe(false);
     expect(isPlatformActor(blank)).toBe(false);
     expect(isPlatformActor(endUser)).toBe(false);
   });
 
-  it("matches PlatformPermissionGuard wildcards", () => {
-    expect(canPlatform([{ slug: "a", permissions: { organization: ["read"] } }], "organization", "read")).toBe(true);
-    expect(canPlatform([{ slug: "a", permissions: { organization: ["*"] } }], "organization", "update")).toBe(true);
-    expect(canPlatform([{ slug: "a", permissions: { "*": ["read"] } }], "auditLog", "read")).toBe(true);
-    expect(canPlatform([{ slug: "a", permissions: { user: ["read"] } }], "organization", "read")).toBe(false);
+  it('matches PlatformPermissionGuard wildcards', () => {
+    expect(
+      canPlatform(
+        [{ slug: 'a', permissions: { organization: ['read'] } }],
+        'organization',
+        'read',
+      ),
+    ).toBe(true);
+    expect(
+      canPlatform(
+        [{ slug: 'a', permissions: { organization: ['*'] } }],
+        'organization',
+        'update',
+      ),
+    ).toBe(true);
+    expect(
+      canPlatform(
+        [{ slug: 'a', permissions: { '*': ['read'] } }],
+        'auditLog',
+        'read',
+      ),
+    ).toBe(true);
+    expect(
+      canPlatform(
+        [{ slug: 'a', permissions: { user: ['read'] } }],
+        'organization',
+        'read',
+      ),
+    ).toBe(false);
   });
 
-  it("resolves the login home", () => {
-    expect(resolveConsoleHome({ actor: platform, ownedTenantIds: [] })).toBe("/platform");
-    expect(resolveConsoleHome({ actor: owner, ownedTenantIds: ["ten_1"] })).toBe("/tenants/ten_1");
-    expect(resolveConsoleHome({ actor: owner, ownedTenantIds: ["ten_1", "ten_2"] })).toBe("/tenants");
-    expect(resolveConsoleHome({ actor: blank, ownedTenantIds: [] })).toBe("/tenants");
+  it('resolves the login home', () => {
+    expect(resolveConsoleHome({ actor: platform, ownedTenantIds: [] })).toBe(
+      '/platform',
+    );
+    expect(
+      resolveConsoleHome({ actor: owner, ownedTenantIds: ['ten_1'] }),
+    ).toBe('/tenants/ten_1');
+    expect(
+      resolveConsoleHome({ actor: owner, ownedTenantIds: ['ten_1', 'ten_2'] }),
+    ).toBe('/tenants');
+    expect(resolveConsoleHome({ actor: blank, ownedTenantIds: [] })).toBe(
+      '/tenants',
+    );
   });
 
-  it("never gives a platform actor owner write mode", () => {
-    expect(resolveTenantMode({ isPlatform: true, portalStatus: "owner", canReadTenants: true })).toBe("support");
-    expect(resolveTenantMode({ isPlatform: true, portalStatus: "forbidden", canReadTenants: false })).toBe("denied");
-    expect(resolveTenantMode({ isPlatform: true, portalStatus: "not_found", canReadTenants: true })).toBe("not_found");
-    expect(resolveTenantMode({ isPlatform: false, portalStatus: "owner", canReadTenants: false })).toBe("owner");
-    expect(resolveTenantMode({ isPlatform: false, portalStatus: "forbidden", canReadTenants: false })).toBe("denied");
+  it('never gives a platform actor owner write mode', () => {
+    expect(
+      resolveTenantMode({
+        isPlatform: true,
+        portalStatus: 'owner',
+        canReadTenants: true,
+      }),
+    ).toBe('support');
+    expect(
+      resolveTenantMode({
+        isPlatform: true,
+        portalStatus: 'forbidden',
+        canReadTenants: false,
+      }),
+    ).toBe('denied');
+    expect(
+      resolveTenantMode({
+        isPlatform: true,
+        portalStatus: 'not_found',
+        canReadTenants: true,
+      }),
+    ).toBe('not_found');
+    expect(
+      resolveTenantMode({
+        isPlatform: false,
+        portalStatus: 'owner',
+        canReadTenants: false,
+      }),
+    ).toBe('owner');
+    expect(
+      resolveTenantMode({
+        isPlatform: false,
+        portalStatus: 'forbidden',
+        canReadTenants: false,
+      }),
+    ).toBe('denied');
   });
 
-  it("filters menu items by read permission and keeps overview", () => {
+  it('filters menu items by read permission and keeps overview', () => {
     const items = [
-      { title: "Overview", href: "/platform" },
-      { title: "Tenants", href: "/platform/tenants", permission: { resource: "organization", action: "read" } },
-      { title: "Staf", href: "/platform/staff", permission: { resource: "user", action: "read" } },
+      { title: 'Overview', href: '/platform' },
+      {
+        title: 'Tenants',
+        href: '/platform/tenants',
+        permission: { resource: 'organization', action: 'read' },
+      },
+      {
+        title: 'Staf',
+        href: '/platform/staff',
+        permission: { resource: 'user', action: 'read' },
+      },
     ];
-    expect(filterNav(items, (resource) => resource === "user").map((item) => item.href)).toEqual([
-      "/platform",
-      "/platform/staff",
-    ]);
+    expect(
+      filterNav(items, (resource) => resource === 'user').map(
+        (item) => item.href,
+      ),
+    ).toEqual(['/platform', '/platform/staff']);
   });
 
-  it("redirects legacy paths from the spec table", () => {
-    expect(redirectLegacyPath({ path: "/users", actor: platform, ownedTenantIds: [] })).toBe("/platform/staff");
-    expect(redirectLegacyPath({ path: "/tenants", actor: platform, ownedTenantIds: [] })).toBe("/platform/tenants");
-    expect(redirectLegacyPath({ path: "/tenants/ten_9", actor: platform, ownedTenantIds: [] })).toBe("/tenants/ten_9");
-    expect(redirectLegacyPath({ path: "/api-keys", actor: platform, ownedTenantIds: [] })).toBe("/platform");
-    expect(redirectLegacyPath({ path: "/users", actor: owner, ownedTenantIds: ["ten_1"] })).toBe("/tenants/ten_1/users");
-    expect(redirectLegacyPath({ path: "/roles", actor: owner, ownedTenantIds: ["ten_1", "ten_2"] })).toBe("/tenants");
-    expect(redirectLegacyPath({ path: "/account", actor: owner, ownedTenantIds: [] })).toBe("/tenants");
-    expect(redirectLegacyPath({ path: "/account", actor: owner, ownedTenantIds: ["ten_1"] })).toBe("/tenants/ten_1/account");
+  it('redirects legacy paths from the spec table', () => {
+    expect(
+      redirectLegacyPath({
+        path: '/users',
+        actor: platform,
+        ownedTenantIds: [],
+      }),
+    ).toBe('/platform/staff');
+    expect(
+      redirectLegacyPath({
+        path: '/tenants',
+        actor: platform,
+        ownedTenantIds: [],
+      }),
+    ).toBe('/platform/tenants');
+    expect(
+      redirectLegacyPath({
+        path: '/tenants/ten_9',
+        actor: platform,
+        ownedTenantIds: [],
+      }),
+    ).toBe('/tenants/ten_9');
+    expect(
+      redirectLegacyPath({
+        path: '/api-keys',
+        actor: platform,
+        ownedTenantIds: [],
+      }),
+    ).toBe('/platform');
+    expect(
+      redirectLegacyPath({
+        path: '/users',
+        actor: owner,
+        ownedTenantIds: ['ten_1'],
+      }),
+    ).toBe('/tenants/ten_1/users');
+    expect(
+      redirectLegacyPath({
+        path: '/roles',
+        actor: owner,
+        ownedTenantIds: ['ten_1', 'ten_2'],
+      }),
+    ).toBe('/tenants');
+    expect(
+      redirectLegacyPath({
+        path: '/account',
+        actor: owner,
+        ownedTenantIds: [],
+      }),
+    ).toBe('/tenants');
+    expect(
+      redirectLegacyPath({
+        path: '/account',
+        actor: owner,
+        ownedTenantIds: ['ten_1'],
+      }),
+    ).toBe('/tenants/ten_1/account');
   });
 });
 ```
@@ -467,18 +586,18 @@ export interface ConsoleMenuItem {
   child?: ConsoleMenuItem[];
 }
 
-export type TenantShellMode = "owner" | "support" | "denied" | "not_found";
+export type TenantShellMode = 'owner' | 'support' | 'denied' | 'not_found';
 
 export function roleSlugs(role: string | null): string[] {
-  return (role ?? "")
-    .split(",")
+  return (role ?? '')
+    .split(',')
     .map((slug) => slug.trim())
     .filter(Boolean);
 }
 
 export function isPlatformActor(actor: ConsoleActor): boolean {
   if (actor.tenantId) return false;
-  return roleSlugs(actor.role).some((slug) => slug !== "user");
+  return roleSlugs(actor.role).some((slug) => slug !== 'user');
 }
 
 export function canPlatform(
@@ -489,12 +608,12 @@ export function canPlatform(
   return roles.some((role) => {
     const matrix = role.permissions ?? {};
     const resourceActions = matrix[resource];
-    const wildcardActions = matrix["*"];
+    const wildcardActions = matrix['*'];
     return (
       (Array.isArray(resourceActions) &&
-        (resourceActions.includes(action) || resourceActions.includes("*"))) ||
+        (resourceActions.includes(action) || resourceActions.includes('*'))) ||
       (Array.isArray(wildcardActions) &&
-        (wildcardActions.includes(action) || wildcardActions.includes("*")))
+        (wildcardActions.includes(action) || wildcardActions.includes('*')))
     );
   });
 }
@@ -503,39 +622,39 @@ export function resolveConsoleHome(input: {
   actor: ConsoleActor;
   ownedTenantIds: string[];
 }): string {
-  if (isPlatformActor(input.actor)) return "/platform";
+  if (isPlatformActor(input.actor)) return '/platform';
   if (input.ownedTenantIds.length === 1) {
     return `/tenants/${input.ownedTenantIds[0]}`;
   }
-  return "/tenants";
+  return '/tenants';
 }
 
 export function resolveTenantMode(input: {
   isPlatform: boolean;
-  portalStatus: "owner" | "forbidden" | "not_found";
+  portalStatus: 'owner' | 'forbidden' | 'not_found';
   canReadTenants: boolean;
 }): TenantShellMode {
-  if (input.portalStatus === "not_found") return "not_found";
+  if (input.portalStatus === 'not_found') return 'not_found';
   if (input.isPlatform) {
-    return input.canReadTenants ? "support" : "denied";
+    return input.canReadTenants ? 'support' : 'denied';
   }
-  if (input.portalStatus === "owner") return "owner";
-  return "denied";
+  if (input.portalStatus === 'owner') return 'owner';
+  return 'denied';
 }
 
 const PLATFORM_EXACT: Record<string, string> = {
-  "/dashboard": "/platform",
-  "/users": "/platform/staff",
-  "/roles": "/platform/roles",
-  "/sessions": "/platform/sessions",
-  "/audit-logs": "/platform/audit",
-  "/auth-features": "/platform/auth-features",
-  "/api-keys": "/platform",
-  "/organizations": "/platform",
-  "/admin-tenants": "/platform/tenants",
-  "/admin-tiers": "/platform/tiers",
-  "/admin-billing": "/platform/billing",
-  "/account": "/platform/account",
+  '/dashboard': '/platform',
+  '/users': '/platform/staff',
+  '/roles': '/platform/roles',
+  '/sessions': '/platform/sessions',
+  '/audit-logs': '/platform/audit',
+  '/auth-features': '/platform/auth-features',
+  '/api-keys': '/platform',
+  '/organizations': '/platform',
+  '/admin-tenants': '/platform/tenants',
+  '/admin-tiers': '/platform/tiers',
+  '/admin-billing': '/platform/billing',
+  '/account': '/platform/account',
 };
 
 export function redirectLegacyPath(input: {
@@ -543,24 +662,24 @@ export function redirectLegacyPath(input: {
   actor: ConsoleActor;
   ownedTenantIds: string[];
 }): string {
-  const path = input.path.split("?")[0] ?? input.path;
+  const path = input.path.split('?')[0] ?? input.path;
   if (isPlatformActor(input.actor)) {
-    if (path === "/tenants" || path === "/tenants/") return "/platform/tenants";
-    if (path.startsWith("/tenants/")) return path;
-    return PLATFORM_EXACT[path] ?? "/platform";
+    if (path === '/tenants' || path === '/tenants/') return '/platform/tenants';
+    if (path.startsWith('/tenants/')) return path;
+    return PLATFORM_EXACT[path] ?? '/platform';
   }
 
   const only =
     input.ownedTenantIds.length === 1 ? input.ownedTenantIds[0] : null;
-  if (path === "/users" && only) return `/tenants/${only}/users`;
-  if (path === "/api-keys" && only) return `/tenants/${only}/api-keys`;
-  if (path === "/organizations" && only) {
+  if (path === '/users' && only) return `/tenants/${only}/users`;
+  if (path === '/api-keys' && only) return `/tenants/${only}/api-keys`;
+  if (path === '/organizations' && only) {
     return `/tenants/${only}/organizations`;
   }
-  if (path === "/account") {
-    return only ? `/tenants/${only}/account` : "/tenants";
+  if (path === '/account') {
+    return only ? `/tenants/${only}/account` : '/tenants';
   }
-  if (path === "/tenants" || path.startsWith("/tenants/")) return path;
+  if (path === '/tenants' || path.startsWith('/tenants/')) return path;
   return resolveConsoleHome(input);
 }
 
@@ -569,7 +688,10 @@ export function filterNav(
   can: (resource: string, action: string) => boolean,
 ): ConsoleMenuItem[] {
   return items.flatMap((item) => {
-    if (item.permission && !can(item.permission.resource, item.permission.action)) {
+    if (
+      item.permission &&
+      !can(item.permission.resource, item.permission.action)
+    ) {
       return [];
     }
     if (item.child) {
@@ -635,16 +757,16 @@ Di `scripts/routes.test.mjs`, ganti daftar `required` pada tes menu menjadi:
 
 ```javascript
 for (const required of [
-  "/platform",
-  "/platform/tenants",
-  "/platform/tiers",
-  "/platform/billing",
-  "/platform/staff",
-  "/platform/roles",
-  "/platform/sessions",
-  "/platform/audit",
-  "/platform/auth-features",
-  "/platform/account",
+  '/platform',
+  '/platform/tenants',
+  '/platform/tiers',
+  '/platform/billing',
+  '/platform/staff',
+  '/platform/roles',
+  '/platform/sessions',
+  '/platform/audit',
+  '/platform/auth-features',
+  '/platform/account',
 ]) {
   assert.ok(
     platformHrefs.includes(required),
@@ -652,7 +774,13 @@ for (const required of [
   );
 }
 
-for (const removed of ["/users", "/organizations", "/api-keys", "/dashboard", "/admin-tenants"]) {
+for (const removed of [
+  '/users',
+  '/organizations',
+  '/api-keys',
+  '/dashboard',
+  '/admin-tenants',
+]) {
   assert.equal(
     platformHrefs.includes(removed),
     false,
@@ -664,30 +792,32 @@ for (const removed of ["/users", "/organizations", "/api-keys", "/dashboard", "/
 Tambah tes baru:
 
 ```javascript
-test("tenantNav memasang sembilan menu di bawah id tenant", () => {
-  const source = readUtf8("src/config/menus.ts");
+test('tenantNav memasang sembilan menu di bawah id tenant', () => {
+  const source = readUtf8('src/config/menus.ts');
   assert.match(source, /export function tenantNav\(tenantId: string\)/);
   for (const suffix of [
-    "",
-    "/settings",
-    "/features",
-    "/oauth-clients",
-    "/api-keys",
-    "/users",
-    "/organizations",
-    "/billing",
-    "/account",
+    '',
+    '/settings',
+    '/features',
+    '/oauth-clients',
+    '/api-keys',
+    '/users',
+    '/organizations',
+    '/billing',
+    '/account',
   ]) {
     assert.match(
       source,
-      new RegExp("`/tenants/\\$\\{tenantId\\}" + suffix.replace("/", "\\/") + "`"),
+      new RegExp(
+        '`/tenants/\\$\\{tenantId\\}' + suffix.replace('/', '\\/') + '`',
+      ),
     );
   }
 });
 
-test("matriks role platform menyembunyikan apiKey, oauthClient, dan sso", () => {
-  const source = readUtf8("src/lib/rbac.ts");
-  for (const resource of ["apiKey", "oauthClient", "sso"]) {
+test('matriks role platform menyembunyikan apiKey, oauthClient, dan sso', () => {
+  const source = readUtf8('src/lib/rbac.ts');
+  for (const resource of ['apiKey', 'oauthClient', 'sso']) {
     const block = source.slice(source.indexOf(`resource: "${resource}"`));
     assert.match(block, /shownInPlatformMatrix:\s*false/);
   }
@@ -713,18 +843,18 @@ Ganti isi navigasi `menus.ts`. Pertahankan `MenuItemProps`, icon, dan `collectMe
 
 `platformNav` item dan permission:
 
-| title | href | permission |
-| --- | --- | --- |
-| Overview | `/platform` | tidak ada |
-| Tenants | `/platform/tenants` | `organization:read` |
-| Feature & Tier Matrix | `/platform/tiers` | `authConfig:configure` |
-| Billing Ledger | `/platform/billing` | `organization:read` |
-| Staf Platform | `/platform/staff` | `user:read` |
-| Role Platform | `/platform/roles` | `role:read` |
-| Sesi Staf | `/platform/sessions` | `session:read` |
-| Audit Platform | `/platform/audit` | `auditLog:read` |
-| Auth Features | `/platform/auth-features` | tidak ada. `PlatformShell` pada Task 4 menambah item ini bila `canPlatform(roles, "authConfig", "read")` atau `canPlatform(roles, "authConfig", "configure")` |
-| Akun | `/platform/account` | tidak ada |
+| title                 | href                      | permission                                                                                                                                                    |
+| --------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overview              | `/platform`               | tidak ada                                                                                                                                                     |
+| Tenants               | `/platform/tenants`       | `organization:read`                                                                                                                                           |
+| Feature & Tier Matrix | `/platform/tiers`         | `authConfig:configure`                                                                                                                                        |
+| Billing Ledger        | `/platform/billing`       | `organization:read`                                                                                                                                           |
+| Staf Platform         | `/platform/staff`         | `user:read`                                                                                                                                                   |
+| Role Platform         | `/platform/roles`         | `role:read`                                                                                                                                                   |
+| Sesi Staf             | `/platform/sessions`      | `session:read`                                                                                                                                                |
+| Audit Platform        | `/platform/audit`         | `auditLog:read`                                                                                                                                               |
+| Auth Features         | `/platform/auth-features` | tidak ada. `PlatformShell` pada Task 4 menambah item ini bila `canPlatform(roles, "authConfig", "read")` atau `canPlatform(roles, "authConfig", "configure")` |
+| Akun                  | `/platform/account`       | tidak ada                                                                                                                                                     |
 
 `tenantNav`:
 
@@ -732,15 +862,19 @@ Ganti isi navigasi `menus.ts`. Pertahankan `MenuItemProps`, icon, dan `collectMe
 export function tenantNav(tenantId: string): MenuItemProps[] {
   const base = `/tenants/${tenantId}`;
   return [
-    { title: "Ringkasan", href: base, icon: LayoutDashboard },
-    { title: "Pengaturan", href: `${base}/settings`, icon: SlidersHorizontal },
-    { title: "IAM Features", href: `${base}/features`, icon: SlidersHorizontal },
-    { title: "OAuth 2.1 / MCP", href: `${base}/oauth-clients`, icon: KeyRound },
-    { title: "API Keys", href: `${base}/api-keys`, icon: KeyRound },
-    { title: "Users", href: `${base}/users`, icon: Users },
-    { title: "Organizations", href: `${base}/organizations`, icon: Building2 },
-    { title: "Billing", href: `${base}/billing`, icon: CreditCard },
-    { title: "Akun", href: `${base}/account`, icon: UserCog },
+    { title: 'Ringkasan', href: base, icon: LayoutDashboard },
+    { title: 'Pengaturan', href: `${base}/settings`, icon: SlidersHorizontal },
+    {
+      title: 'IAM Features',
+      href: `${base}/features`,
+      icon: SlidersHorizontal,
+    },
+    { title: 'OAuth 2.1 / MCP', href: `${base}/oauth-clients`, icon: KeyRound },
+    { title: 'API Keys', href: `${base}/api-keys`, icon: KeyRound },
+    { title: 'Users', href: `${base}/users`, icon: Users },
+    { title: 'Organizations', href: `${base}/organizations`, icon: Building2 },
+    { title: 'Billing', href: `${base}/billing`, icon: CreditCard },
+    { title: 'Akun', href: `${base}/account`, icon: UserCog },
   ];
 }
 ```
@@ -815,17 +949,17 @@ Di `scripts/routes.test.mjs`, wajibkan file ini ada:
 
 ```javascript
 const platformRoutes = [
-  "src/routes/_authenticated/platform/route.tsx",
-  "src/routes/_authenticated/platform/index.tsx",
-  "src/routes/_authenticated/platform/tenants.tsx",
-  "src/routes/_authenticated/platform/tiers.tsx",
-  "src/routes/_authenticated/platform/billing.tsx",
-  "src/routes/_authenticated/platform/staff.tsx",
-  "src/routes/_authenticated/platform/roles.tsx",
-  "src/routes/_authenticated/platform/sessions.tsx",
-  "src/routes/_authenticated/platform/audit.tsx",
-  "src/routes/_authenticated/platform/auth-features.tsx",
-  "src/routes/_authenticated/platform/account.tsx",
+  'src/routes/_authenticated/platform/route.tsx',
+  'src/routes/_authenticated/platform/index.tsx',
+  'src/routes/_authenticated/platform/tenants.tsx',
+  'src/routes/_authenticated/platform/tiers.tsx',
+  'src/routes/_authenticated/platform/billing.tsx',
+  'src/routes/_authenticated/platform/staff.tsx',
+  'src/routes/_authenticated/platform/roles.tsx',
+  'src/routes/_authenticated/platform/sessions.tsx',
+  'src/routes/_authenticated/platform/audit.tsx',
+  'src/routes/_authenticated/platform/auth-features.tsx',
+  'src/routes/_authenticated/platform/account.tsx',
 ];
 ```
 
@@ -844,11 +978,11 @@ Expected: FAIL, file platform route belum ada.
 `src/api/actor-permissions.ts`:
 
 ```typescript
-import { apiRequest } from "@/api/client";
-import type { ActorRoleGrant } from "@/lib/console-shell";
+import { apiRequest } from '@/api/client';
+import type { ActorRoleGrant } from '@/lib/console-shell';
 
 export function fetchActorPermissions(): Promise<{ roles: ActorRoleGrant[] }> {
-  return apiRequest<{ roles: ActorRoleGrant[] }>("/api/admin/me/permissions");
+  return apiRequest<{ roles: ActorRoleGrant[] }>('/api/admin/me/permissions');
 }
 ```
 
@@ -857,18 +991,21 @@ export function fetchActorPermissions(): Promise<{ roles: ActorRoleGrant[] }> {
 `platform/route.tsx`:
 
 ```tsx
-import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
-import { fetchActorPermissions } from "@/api/actor-permissions";
-import { isPlatformActor } from "@/lib/console-shell";
-import { useAuthStore } from "@/stores/useAuthStore";
-import { PlatformShell } from "@/components/layout/PlatformShell";
+import { Outlet, createFileRoute, redirect } from '@tanstack/react-router';
+import { fetchActorPermissions } from '@/api/actor-permissions';
+import { isPlatformActor } from '@/lib/console-shell';
+import { useAuthStore } from '@/stores/useAuthStore';
+import { PlatformShell } from '@/components/layout/PlatformShell';
 
-export const Route = createFileRoute("/_authenticated/platform")({
+export const Route = createFileRoute('/_authenticated/platform')({
   beforeLoad: async () => {
     const user = useAuthStore.getState().user;
-    const actor = { role: user?.role ?? null, tenantId: user?.tenantId ?? null };
+    const actor = {
+      role: user?.role ?? null,
+      tenantId: user?.tenantId ?? null,
+    };
     if (!user || !isPlatformActor(actor)) {
-      throw redirect({ to: "/tenants" });
+      throw redirect({ to: '/tenants' });
     }
     const { roles } = await fetchActorPermissions();
     return { roles };
@@ -889,16 +1026,16 @@ export const Route = createFileRoute("/_authenticated/platform")({
 Setiap halaman platform adalah file route setipis ini, contoh staff:
 
 ```tsx
-import { createFileRoute } from "@tanstack/react-router";
-import { canPlatform } from "@/lib/console-shell";
-import { UsersPage } from "@/features/users/UsersPage";
-import { UnauthorizedState } from "@/components/layout/ShellState";
-import { Route as PlatformRoute } from "./route";
+import { createFileRoute } from '@tanstack/react-router';
+import { canPlatform } from '@/lib/console-shell';
+import { UsersPage } from '@/features/users/UsersPage';
+import { UnauthorizedState } from '@/components/layout/ShellState';
+import { Route as PlatformRoute } from './route';
 
-export const Route = createFileRoute("/_authenticated/platform/staff")({
+export const Route = createFileRoute('/_authenticated/platform/staff')({
   component: function StaffRoute() {
     const { roles } = PlatformRoute.useRouteContext();
-    if (!canPlatform(roles, "user", "read")) {
+    if (!canPlatform(roles, 'user', 'read')) {
       return <UnauthorizedState homeHref="/platform" />;
     }
     return <UsersPage />;
@@ -908,18 +1045,18 @@ export const Route = createFileRoute("/_authenticated/platform/staff")({
 
 Pasangan halaman dan izin baca:
 
-| File | Komponen yang sudah ada | Izin baca |
-| --- | --- | --- |
-| `index.tsx` | `DashboardPage` | selalu |
-| `tenants.tsx` | `AdminTenantsPage` | `organization:read` |
-| `tiers.tsx` | `AdminFeatureTierMatrixPage` | `authConfig:configure` |
-| `billing.tsx` | `AdminBillingPage` | `organization:read` |
-| `staff.tsx` | `UsersPage` | `user:read` |
-| `roles.tsx` | `RolesPage` | `role:read` |
-| `sessions.tsx` | halaman sessions yang sekarang di `routes/_authenticated/sessions.tsx` | `session:read` |
-| `audit.tsx` | halaman audit yang sekarang | `auditLog:read` |
-| `auth-features.tsx` | `AuthFeaturesPage` | `authConfig:read` atau `authConfig:configure` |
-| `account.tsx` | halaman account yang sekarang | selalu |
+| File                | Komponen yang sudah ada                                                | Izin baca                                     |
+| ------------------- | ---------------------------------------------------------------------- | --------------------------------------------- |
+| `index.tsx`         | `DashboardPage`                                                        | selalu                                        |
+| `tenants.tsx`       | `AdminTenantsPage`                                                     | `organization:read`                           |
+| `tiers.tsx`         | `AdminFeatureTierMatrixPage`                                           | `authConfig:configure`                        |
+| `billing.tsx`       | `AdminBillingPage`                                                     | `organization:read`                           |
+| `staff.tsx`         | `UsersPage`                                                            | `user:read`                                   |
+| `roles.tsx`         | `RolesPage`                                                            | `role:read`                                   |
+| `sessions.tsx`      | halaman sessions yang sekarang di `routes/_authenticated/sessions.tsx` | `session:read`                                |
+| `audit.tsx`         | halaman audit yang sekarang                                            | `auditLog:read`                               |
+| `auth-features.tsx` | `AuthFeaturesPage`                                                     | `authConfig:read` atau `authConfig:configure` |
+| `account.tsx`       | halaman account yang sekarang                                          | selalu                                        |
 
 `PlatformShell` memfilter `platformNav` dengan `filterNav` dan `canPlatform`. Item Auth Features lolos bila `canPlatform(roles, "authConfig", "read") || canPlatform(roles, "authConfig", "configure")`. Jangan letakkan permission tunggal `authConfig:read` sebagai satu-satunya syarat untuk item itu: di `filterNav`, item Auth Features tidak memakai `permission`, dan `PlatformShell` menambahkannya sendiri bila salah satu izin terpenuhi. Overview dan Akun selalu ada.
 
@@ -1085,18 +1222,24 @@ EOF
 Di `scripts/routes.test.mjs`:
 
 ```javascript
-test("route lama mendelegasikan ke redirectLegacyPath", () => {
+test('route lama mendelegasikan ke redirectLegacyPath', () => {
   for (const file of [
-    "src/routes/_authenticated/dashboard.tsx",
-    "src/routes/_authenticated/users.tsx",
-    "src/routes/_authenticated/admin-tenants.tsx",
-    "src/routes/_authenticated/account.tsx",
+    'src/routes/_authenticated/dashboard.tsx',
+    'src/routes/_authenticated/users.tsx',
+    'src/routes/_authenticated/admin-tenants.tsx',
+    'src/routes/_authenticated/account.tsx',
   ]) {
     const source = readUtf8(file);
     assert.match(source, /redirectLegacyPath/);
-    assert.doesNotMatch(source, /<DashboardPage|<UsersPage|<AdminTenantsPage|<AccountView/);
+    assert.doesNotMatch(
+      source,
+      /<DashboardPage|<UsersPage|<AdminTenantsPage|<AccountView/,
+    );
   }
-  assert.match(readUtf8("src/lib/console-home.ts"), /export async function resolveAuthenticatedHome/);
+  assert.match(
+    readUtf8('src/lib/console-home.ts'),
+    /export async function resolveAuthenticatedHome/,
+  );
 });
 ```
 
@@ -1113,17 +1256,17 @@ Expected: FAIL.
 `console-home.ts`:
 
 ```typescript
-import { listMyTenants } from "@/api/tenant-service";
+import { listMyTenants } from '@/api/tenant-service';
 import {
   isPlatformActor,
   resolveConsoleHome,
   toConsoleActor,
-} from "@/lib/console-shell";
-import { useAuthStore } from "@/stores/useAuthStore";
+} from '@/lib/console-shell';
+import { useAuthStore } from '@/stores/useAuthStore';
 
 export async function resolveAuthenticatedHome(): Promise<string> {
   const actor = toConsoleActor(useAuthStore.getState().user);
-  if (isPlatformActor(actor)) return "/platform";
+  if (isPlatformActor(actor)) return '/platform';
   const page = await listMyTenants({ page: 0, pageSize: 2 });
   return resolveConsoleHome({
     actor,
@@ -1135,19 +1278,29 @@ export async function resolveAuthenticatedHome(): Promise<string> {
 Setiap route lama menjadi:
 
 ```tsx
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { isPlatformActor, redirectLegacyPath, toConsoleActor } from "@/lib/console-shell";
-import { listMyTenants } from "@/api/tenant-service";
-import { useAuthStore } from "@/stores/useAuthStore";
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import {
+  isPlatformActor,
+  redirectLegacyPath,
+  toConsoleActor,
+} from '@/lib/console-shell';
+import { listMyTenants } from '@/api/tenant-service';
+import { useAuthStore } from '@/stores/useAuthStore';
 
-export const Route = createFileRoute("/_authenticated/users")({
+export const Route = createFileRoute('/_authenticated/users')({
   beforeLoad: async () => {
     const actor = toConsoleActor(useAuthStore.getState().user);
     const owned = isPlatformActor(actor)
       ? []
-      : (await listMyTenants({ page: 0, pageSize: 2 })).items.map((tenant) => tenant.id);
+      : (await listMyTenants({ page: 0, pageSize: 2 })).items.map(
+          (tenant) => tenant.id,
+        );
     throw redirect({
-      href: redirectLegacyPath({ path: "/users", actor, ownedTenantIds: owned }),
+      href: redirectLegacyPath({
+        path: '/users',
+        actor,
+        ownedTenantIds: owned,
+      }),
     });
   },
 });
@@ -1173,14 +1326,16 @@ Saat route lama membutuhkan daftar tenant, panggil `listMyTenants` hanya bila `i
 ```typescript
 const owned = isPlatformActor(actor)
   ? []
-  : (await listMyTenants({ page: 0, pageSize: 2 })).items.map((tenant) => tenant.id);
+  : (await listMyTenants({ page: 0, pageSize: 2 })).items.map(
+      (tenant) => tenant.id,
+    );
 ```
 
 `routes/index.tsx` dan `_auth.tsx` `beforeLoad`: bila user ada, `throw redirect({ href: await resolveAuthenticatedHome() })`. Pertahankan pengecualian `/consent`, `/auth/accept-invitation`, `/t/`, dan subdomain di `_auth.tsx`.
 
 Ganti default `redirectTo = "/dashboard"` pada form login console menjadi hasil `resolveAuthenticatedHome()` setelah sesi tersimpan. Jangan ubah form di `src/features/tenant-auth/` atau `src/routes/t/`.
 
-Tambah `tenantId: string | null` pada `AuthSessionUser`. `getMe` sudah mengembalikan `tenantId: null`. Saat fallback session tanpa `/api/authcore/me`, set `tenantId: null`.
+Tambah `tenantId: string | null` pada `AuthSessionUser`. `getMe` sudah mengembalikan `tenantId: null`. Saat fallback session tanpa `/api/tenauth/me`, set `tenantId: null`.
 
 - [ ] **Step 4: Run tests**
 
@@ -1233,13 +1388,22 @@ EOF
 - [ ] **Step 1: Write the failing source test**
 
 ```javascript
-test("tombol tulis platform dan tenant memakai gerbang izin", () => {
-  assert.match(readUtf8("src/components/layout/Can.tsx"), /export function Can/);
-  assert.match(readUtf8("src/components/layout/Can.tsx"), /export function OwnerOnly/);
-  assert.match(readUtf8("src/features/users/UsersPage.tsx"), /resource="user"/);
-  assert.match(readUtf8("src/features/admin-tenants/AdminTenantsPage.tsx"), /organization/);
+test('tombol tulis platform dan tenant memakai gerbang izin', () => {
   assert.match(
-    readUtf8("src/features/portal/PortalTenantUsersTab.tsx"),
+    readUtf8('src/components/layout/Can.tsx'),
+    /export function Can/,
+  );
+  assert.match(
+    readUtf8('src/components/layout/Can.tsx'),
+    /export function OwnerOnly/,
+  );
+  assert.match(readUtf8('src/features/users/UsersPage.tsx'), /resource="user"/);
+  assert.match(
+    readUtf8('src/features/admin-tenants/AdminTenantsPage.tsx'),
+    /organization/,
+  );
+  assert.match(
+    readUtf8('src/features/portal/PortalTenantUsersTab.tsx'),
     /OwnerOnly/,
   );
 });
@@ -1259,18 +1423,18 @@ Expected: FAIL, `Can.tsx` belum ada.
 
 Bungkus tombol berikut. Jangan bungkus tombol batal, tutup dialog, atau salin secret yang hanya menampilkan data yang sudah terbuka.
 
-| Lokasi | Tombol | Gerbang |
-| --- | --- | --- |
-| `AdminTenantsPage` | buat tenant | `Can resource="organization" action="create"` |
-| `AdminTenantsPage` dan ringkasan tenant | suspend, aktifkan, ganti tier | `Can resource="organization" action="update"` |
-| `AdminBillingPage` | catat entri | `Can resource="organization" action="update"` |
-| `AdminFeatureTierMatrixPage` | simpan matriks, ubah status fitur | `Can resource="authConfig" action="configure"` |
-| `UsersPage` | buat, ubah, hapus, ban, impersonate | `Can resource="user"` dengan aksi masing-masing |
-| `RolesPage` | buat, simpan matriks, hapus | `Can resource="role"` dengan `create`, `update`, `delete` |
-| `SessionsPage` | cabut sesi | `Can resource="session" action="revoke"` |
-| `AuditLogsPage` | tidak ada tombol ekspor hari ini. Tombol `Refresh Stream` tetap tampil untuk siapa pun yang sudah lolos izin baca halaman | jangan menambah fitur ekspor |
-| `AuthFeaturesPage` | ubah plugin | `Can resource="authConfig" action="configure"` |
-| Tab tenant settings, features, oauth, api keys, users, organizations | setiap tombol yang membuat, mengubah, atau menghapus | `OwnerOnly` |
+| Lokasi                                                               | Tombol                                                                                                                    | Gerbang                                                   |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `AdminTenantsPage`                                                   | buat tenant                                                                                                               | `Can resource="organization" action="create"`             |
+| `AdminTenantsPage` dan ringkasan tenant                              | suspend, aktifkan, ganti tier                                                                                             | `Can resource="organization" action="update"`             |
+| `AdminBillingPage`                                                   | catat entri                                                                                                               | `Can resource="organization" action="update"`             |
+| `AdminFeatureTierMatrixPage`                                         | simpan matriks, ubah status fitur                                                                                         | `Can resource="authConfig" action="configure"`            |
+| `UsersPage`                                                          | buat, ubah, hapus, ban, impersonate                                                                                       | `Can resource="user"` dengan aksi masing-masing           |
+| `RolesPage`                                                          | buat, simpan matriks, hapus                                                                                               | `Can resource="role"` dengan `create`, `update`, `delete` |
+| `SessionsPage`                                                       | cabut sesi                                                                                                                | `Can resource="session" action="revoke"`                  |
+| `AuditLogsPage`                                                      | tidak ada tombol ekspor hari ini. Tombol `Refresh Stream` tetap tampil untuk siapa pun yang sudah lolos izin baca halaman | jangan menambah fitur ekspor                              |
+| `AuthFeaturesPage`                                                   | ubah plugin                                                                                                               | `Can resource="authConfig" action="configure"`            |
+| Tab tenant settings, features, oauth, api keys, users, organizations | setiap tombol yang membuat, mengubah, atau menghapus                                                                      | `OwnerOnly`                                               |
 
 `PortalTenantUsersTab` tidak menampilkan impersonate. `billing.tsx` tidak dibungkus `OwnerOnly` karena tidak ada tombol tulis.
 

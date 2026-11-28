@@ -17,7 +17,7 @@ function createMockConfigService(overrides: Record<string, unknown> = {}) {
   const appCfg = {
     nodeEnv: 'test',
     port: 3000,
-    appName: 'AuthCore',
+    appName: 'TenAuth',
     appVersion: '1.0.0',
     corsOrigins: ['http://localhost:2000'],
     fallbackLanguage: 'id',
@@ -126,7 +126,7 @@ describe('AuthRuntimeRegistry', () => {
   it('should scope LRU keys by ${tenantId}:${source}:${configVersion}:${catalogVersion} and separate path vs subdomain instances', async () => {
     const redis = createMockRedis();
     const configService = createMockConfigService({
-      TENANT_BASE_DOMAIN: 'authcore.local',
+      TENANT_BASE_DOMAIN: 'tenauth.local',
     });
     const registry = new AuthRuntimeRegistry(redis as any, configService);
 
@@ -155,7 +155,7 @@ describe('AuthRuntimeRegistry', () => {
           configService,
           secondaryStorage: sharedSecondaryStorage,
           tenantContext: ctx,
-          tenantBaseDomain: 'authcore.local',
+          tenantBaseDomain: 'tenauth.local',
           featureConfig: buildDefaultFeatureConfigFromEnv(),
         });
       },
@@ -194,7 +194,7 @@ describe('AuthRuntimeRegistry', () => {
       subdomainInstance.options.advanced?.defaultCookieAttributes?.path,
     ).toBe('/');
     expect(subdomainInstance.options.baseURL).toBe(
-      'http://acme.authcore.local:3000',
+      'http://acme.tenauth.local:3000',
     );
 
     // Verify shared pool & secondaryStorage references are identical
@@ -210,7 +210,7 @@ describe('AuthRuntimeRegistry', () => {
     expect(builtKeys).toHaveLength(2);
   });
 
-  it('should increment authcore:catalog:version in Redis on invalidateCatalog() and lazily rebuild tenant instances', async () => {
+  it('should increment tenauth:catalog:version in Redis on invalidateCatalog() and lazily rebuild tenant instances', async () => {
     const redis = createMockRedis();
     const registry = new AuthRuntimeRegistry(
       redis as any,
@@ -245,7 +245,7 @@ describe('AuthRuntimeRegistry', () => {
 
     const nextCatalogVersion = await registry.invalidateCatalog();
     expect(nextCatalogVersion).toBe(1);
-    expect(redis.incr).toHaveBeenCalledWith('authcore:catalog:version');
+    expect(redis.incr).toHaveBeenCalledWith('tenauth:catalog:version');
 
     // Next lookup lazily rebuilds with new catalogVersion
     const second = (await registry.getForContext(ctx)) as any;
@@ -256,14 +256,14 @@ describe('AuthRuntimeRegistry', () => {
 
   it('should default tenant Passkey rpID to TENANT_BASE_DOMAIN', () => {
     const configService = createMockConfigService({
-      TENANT_BASE_DOMAIN: 'authcore.id',
+      TENANT_BASE_DOMAIN: 'tenauth.id',
     });
     const fc = buildDefaultFeatureConfigFromEnv();
     fc.passkey = { enabled: true, settings: {} };
 
     const tenantAuth = createAuthInstance({
       configService,
-      tenantBaseDomain: 'authcore.id',
+      tenantBaseDomain: 'tenauth.id',
       tenantContext: {
         tenantId: 'tenant-pk',
         slug: 'gamma',
@@ -278,7 +278,7 @@ describe('AuthRuntimeRegistry', () => {
       (p: any) => p?.id === 'passkey',
     ) as any;
     expect(passkeyPlugin).toBeDefined();
-    expect(passkeyPlugin.options?.rpID).toBe('authcore.id');
+    expect(passkeyPlugin.options?.rpID).toBe('tenauth.id');
   });
 
   it('should evict least-recently-used entries when exceeding AUTH_RUNTIME_LRU_MAX', async () => {
@@ -388,7 +388,7 @@ describe('AuthRuntimeRegistry', () => {
     });
   });
 
-  it('should subscribe to authcore:config:invalidated via dedicated Redis duplicate client and handle tenant/catalog/platform invalidations', async () => {
+  it('should subscribe to tenauth:config:invalidated via dedicated Redis duplicate client and handle tenant/catalog/platform invalidations', async () => {
     const redis = createMockRedis();
     const registry = new AuthRuntimeRegistry(
       redis as any,
@@ -416,7 +416,7 @@ describe('AuthRuntimeRegistry', () => {
     await registry.onModuleInit();
     expect(redis.duplicate).toHaveBeenCalledTimes(1);
     expect(redis._subscriber.subscribe).toHaveBeenCalledWith(
-      'authcore:config:invalidated',
+      'tenauth:config:invalidated',
     );
 
     const ctx: ResolvedTenantContext = {
@@ -432,7 +432,7 @@ describe('AuthRuntimeRegistry', () => {
 
     // Tenant invalidation via Pub/Sub evicts cached tenant instance
     await redis.publish(
-      'authcore:config:invalidated',
+      'tenauth:config:invalidated',
       JSON.stringify({
         scope: 'tenant',
         tenantId: 't-pubsub',
@@ -446,7 +446,7 @@ describe('AuthRuntimeRegistry', () => {
 
     // Catalog invalidation via Pub/Sub updates catalogVersion and lazily rebuilds
     await redis.publish(
-      'authcore:config:invalidated',
+      'tenauth:config:invalidated',
       JSON.stringify({ scope: 'catalog', catalogVersion: 5 }),
     );
     await Promise.resolve();
@@ -456,7 +456,7 @@ describe('AuthRuntimeRegistry', () => {
 
     // Platform invalidation via Pub/Sub rebuilds platformInstance
     await redis.publish(
-      'authcore:config:invalidated',
+      'tenauth:config:invalidated',
       JSON.stringify({ scope: 'platform' }),
     );
     await Promise.resolve();
@@ -467,7 +467,7 @@ describe('AuthRuntimeRegistry', () => {
 
     await registry.onModuleDestroy();
     expect(redis._subscriber.unsubscribe).toHaveBeenCalledWith(
-      'authcore:config:invalidated',
+      'tenauth:config:invalidated',
     );
     expect(redis._subscriber.quit).toHaveBeenCalledTimes(1);
   });

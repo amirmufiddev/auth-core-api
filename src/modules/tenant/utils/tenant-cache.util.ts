@@ -5,9 +5,9 @@ import type {
   TenantSummaryCache,
 } from '../interfaces/tenant-repository.interface';
 
-export const TENANT_SLUG_CACHE_PREFIX = 'authcore:tenant:slug:';
+export const TENANT_SLUG_CACHE_PREFIX = 'tenauth:tenant:slug:';
 export const TENANT_SLUG_CACHE_TTL_SECONDS = 300;
-export const CONFIG_INVALIDATED_CHANNEL = 'authcore:config:invalidated';
+export const CONFIG_INVALIDATED_CHANNEL = 'tenauth:config:invalidated';
 
 export interface TenantRedisClient {
   get?: (key: string) => Promise<string | null>;

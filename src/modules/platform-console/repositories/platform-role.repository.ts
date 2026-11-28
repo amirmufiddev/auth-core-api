@@ -3,7 +3,7 @@ import { asc, eq } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DRIZZLE } from '@/database/database.constants';
 import * as schema from '@/database/schema';
-import type { AuthCoreRoleRow } from '@/database/schema';
+import type { TenAuthRoleRow } from '@/database/schema';
 import type { IPlatformRoleRepository } from '../interfaces';
 
 @Injectable()
@@ -12,14 +12,14 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
     @Inject(DRIZZLE) private readonly db: NodePgDatabase<typeof schema>,
   ) {}
 
-  async listAll(): Promise<AuthCoreRoleRow[]> {
+  async listAll(): Promise<TenAuthRoleRow[]> {
     return this.db
       .select()
       .from(schema.authCoreRole)
       .orderBy(asc(schema.authCoreRole.createdAt));
   }
 
-  async findById(id: string): Promise<AuthCoreRoleRow | null> {
+  async findById(id: string): Promise<TenAuthRoleRow | null> {
     const [found] = await this.db
       .select()
       .from(schema.authCoreRole)
@@ -28,7 +28,7 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
     return found ?? null;
   }
 
-  async findBySlug(slug: string): Promise<AuthCoreRoleRow | null> {
+  async findBySlug(slug: string): Promise<TenAuthRoleRow | null> {
     const [found] = await this.db
       .select()
       .from(schema.authCoreRole)
@@ -42,7 +42,7 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
     name: string;
     slug: string;
     description: string;
-  }): Promise<AuthCoreRoleRow> {
+  }): Promise<TenAuthRoleRow> {
     const [created] = await this.db
       .insert(schema.authCoreRole)
       .values({
@@ -64,7 +64,7 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
       description: string;
       permissions: Record<string, string[]>;
     },
-  ): Promise<AuthCoreRoleRow> {
+  ): Promise<TenAuthRoleRow> {
     const [updated] = await this.db
       .update(schema.authCoreRole)
       .set({

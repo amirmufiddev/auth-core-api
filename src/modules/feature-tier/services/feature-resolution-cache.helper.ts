@@ -3,9 +3,9 @@ import type { TenantAuthFeatureConfigRow } from '@/database/schema';
 import type { TenantService } from '@/modules/tenant';
 import type { IFeatureTierRepository } from '../interfaces/feature-tier-repository.interface';
 
-export const TENANT_FEATURE_CONFIG_CACHE_PREFIX = 'authcore:tenant:config:';
+export const TENANT_FEATURE_CONFIG_CACHE_PREFIX = 'tenauth:tenant:config:';
 export const TENANT_FEATURE_CONFIG_CACHE_TTL_SECONDS = 300;
-export const CATALOG_VERSION_KEY = 'authcore:catalog:version';
+export const CATALOG_VERSION_KEY = 'tenauth:catalog:version';
 
 export interface FeatureResolutionRedisClient {
   get?: (key: string) => Promise<string | null>;

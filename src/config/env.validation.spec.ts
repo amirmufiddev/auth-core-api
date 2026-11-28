@@ -238,15 +238,15 @@ describe('Environment Validation', () => {
   describe('envSchema multi-tenant defaults', () => {
     it('should default BETTER_AUTH_PATH to /api/auth and expose multi-tenant env keys', () => {
       const parsed = validate({
-        DATABASE_URL: 'postgresql://postgres:pass@localhost:5432/authcore',
+        DATABASE_URL: 'postgresql://postgres:pass@localhost:5432/tenauth',
         BETTER_AUTH_URL: 'http://localhost:2001',
         BETTER_AUTH_SECRET: 'a'.repeat(32),
         BETTER_AUTH_CLIENT_URL: 'http://localhost:2000',
       });
       expect(parsed.BETTER_AUTH_PATH).toBe('/api/auth');
-      expect(parsed.TENANT_BASE_DOMAIN).toBe('authcore.local');
+      expect(parsed.TENANT_BASE_DOMAIN).toBe('tenauth.local');
       expect(parsed.PLATFORM_HOSTS).toBe(
-        'localhost,127.0.0.1,auth.authcore.local,console.authcore.local',
+        'localhost,127.0.0.1,auth.tenauth.local,console.tenauth.local',
       );
       expect(parsed.AUTH_CONFIG_ENCRYPTION_KEY).toBe('');
       expect(parsed.AUTH_CONFIG_ENCRYPTION_KEY_PREV).toBe('');

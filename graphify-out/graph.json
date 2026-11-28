@@ -3429,29 +3429,29 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_authcorerole",
+      "id": "src_database_schema_auth_core_role_tenauthrole",
       "community": 101,
-      "norm_label": "authcorerole"
+      "norm_label": "tenauthrole"
     },
     {
-      "label": "AuthCoreRoleRow",
+      "label": "TenAuthRoleRow",
       "file_type": "code",
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L22",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_authcorerolerow",
+      "id": "src_database_schema_auth_core_role_tenauthrolerow",
       "community": 27,
-      "norm_label": "authcorerolerow"
+      "norm_label": "tenauthrolerow"
     },
     {
-      "label": "NewAuthCoreRoleRow",
+      "label": "NewTenAuthRoleRow",
       "file_type": "code",
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L23",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_newauthcorerolerow",
+      "id": "src_database_schema_auth_core_role_newtenauthrolerow",
       "community": 101,
-      "norm_label": "newauthcorerolerow"
+      "norm_label": "newtenauthrolerow"
     },
     {
       "label": "auth-feature-config.ts",
@@ -41428,7 +41428,7 @@
       "source_location": "L5",
       "weight": 1.0,
       "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_authcorerole",
+      "target": "src_database_schema_auth_core_role_tenauthrole",
       "confidence_score": 1.0
     },
     {
@@ -41438,7 +41438,7 @@
       "source_location": "L22",
       "weight": 1.0,
       "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41448,7 +41448,7 @@
       "source_location": "L23",
       "weight": 1.0,
       "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_newauthcorerolerow",
+      "target": "src_database_schema_auth_core_role_newtenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41480,7 +41480,7 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41491,7 +41491,7 @@
       "source_location": "L11",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_create",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41502,7 +41502,7 @@
       "source_location": "L9",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_findbyid",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41513,7 +41513,7 @@
       "source_location": "L10",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_findbyslug",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41524,7 +41524,7 @@
       "source_location": "L8",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_listall",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41535,7 +41535,7 @@
       "source_location": "L17",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_update",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41546,7 +41546,7 @@
       "source_location": "L6",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41557,7 +41557,7 @@
       "source_location": "L40",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_create",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41568,7 +41568,7 @@
       "source_location": "L22",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_findbyid",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41579,7 +41579,7 @@
       "source_location": "L31",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_findbyslug",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41590,7 +41590,7 @@
       "source_location": "L15",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_listall",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41601,7 +41601,7 @@
       "source_location": "L60",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_update",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41612,7 +41612,7 @@
       "source_location": "L9",
       "weight": 1.0,
       "source": "src_modules_platform_console_services_platform_roles_service",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41623,7 +41623,7 @@
       "source_location": "L36",
       "weight": 1.0,
       "source": "src_modules_platform_console_services_platform_roles_service_platformrolesservice_maprole",
-      "target": "src_database_schema_auth_core_role_authcorerolerow",
+      "target": "src_database_schema_auth_core_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
