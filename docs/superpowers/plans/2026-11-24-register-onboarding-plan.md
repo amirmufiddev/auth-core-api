@@ -12,32 +12,32 @@
 
 ## Global Constraints
 
-- Perubahan hanya di `auth-core-console` kecuali ditemukan regresi API yang mengharuskan penyesuaian minor.
+- Perubahan hanya di `ten-auth-console` kecuali ditemukan regresi API yang mengharuskan penyesuaian minor.
 - Halaman hosted `/t/:slug/*` tidak mengubah kontrak path; hanya parity UX register.
 - Copy UI Bahasa Indonesia.
-- Setelah file route berubah: `cd auth-core-console && bunx vite build` lalu `bun run typecheck`.
+- Setelah file route berubah: `cd ten-auth-console && bunx vite build` lalu `bun run typecheck`.
 - Auto sign-in setelah register tidak diubah kecuali redirect.
 - Onboarding wajib: tidak ada “lewati” untuk owner dengan nol tenant.
 
 ## File Structure
 
-| File | Tanggung jawab |
-| --- | --- |
-| `src/features/auth/register/schema.ts` | `buildRegisterSchema`, types |
-| `src/features/auth/register/RegisterEmailForm.tsx` | Form RHF reusable |
-| `src/features/auth/register/RegisterAlternativeMethods.tsx` | Platform vs tenant alternatif |
-| `src/features/auth/register/register-schema.test.ts` | Uji schema dinamis |
-| `src/features/onboarding/PlatformOnboardingPage.tsx` | UI wizard tenant |
-| `src/routes/_authenticated/platform/onboarding.tsx` | Route definition |
-| `src/lib/console-home.ts` | Gate onboarding di redirect |
-| `src/lib/owner-onboarding.ts` | Helper `needsOwnerOnboarding()` |
-| `src/lib/owner-onboarding.test.ts` | Uji helper |
-| `src/routes/_authenticated/platform/route.tsx` | Pengecualian guard + layout |
-| `src/routes/_authenticated.tsx` | Layout minimal untuk onboarding |
-| `src/routes/_authenticated/tenants/index.tsx` | Redirect ke onboarding |
-| `src/components/better-auth/auth/SignUpForm.tsx` | Tipis, pakai modul register |
-| `src/components/better-auth/auth/AuthView.tsx` | SIGN_UP + alternatif |
-| `src/features/tenant-auth/TenantAuthPages.tsx` | Refactor `TenantRegisterPage` |
+| File                                                        | Tanggung jawab                  |
+| ----------------------------------------------------------- | ------------------------------- |
+| `src/features/auth/register/schema.ts`                      | `buildRegisterSchema`, types    |
+| `src/features/auth/register/RegisterEmailForm.tsx`          | Form RHF reusable               |
+| `src/features/auth/register/RegisterAlternativeMethods.tsx` | Platform vs tenant alternatif   |
+| `src/features/auth/register/register-schema.test.ts`        | Uji schema dinamis              |
+| `src/features/onboarding/PlatformOnboardingPage.tsx`        | UI wizard tenant                |
+| `src/routes/_authenticated/platform/onboarding.tsx`         | Route definition                |
+| `src/lib/console-home.ts`                                   | Gate onboarding di redirect     |
+| `src/lib/owner-onboarding.ts`                               | Helper `needsOwnerOnboarding()` |
+| `src/lib/owner-onboarding.test.ts`                          | Uji helper                      |
+| `src/routes/_authenticated/platform/route.tsx`              | Pengecualian guard + layout     |
+| `src/routes/_authenticated.tsx`                             | Layout minimal untuk onboarding |
+| `src/routes/_authenticated/tenants/index.tsx`               | Redirect ke onboarding          |
+| `src/components/better-auth/auth/SignUpForm.tsx`            | Tipis, pakai modul register     |
+| `src/components/better-auth/auth/AuthView.tsx`              | SIGN_UP + alternatif            |
+| `src/features/tenant-auth/TenantAuthPages.tsx`              | Refactor `TenantRegisterPage`   |
 
 ---
 
@@ -45,11 +45,11 @@
 
 **Files:**
 
-- Create: `auth-core-console/src/features/auth/register/schema.ts`
-- Create: `auth-core-console/src/features/auth/register/register-schema.test.ts`
+- Create: `ten-auth-console/src/features/auth/register/schema.ts`
+- Create: `ten-auth-console/src/features/auth/register/register-schema.test.ts`
 
 - [ ] **Step 1:** Tulis test gagal untuk `buildRegisterSchema({ minPasswordLength: 10, maxPasswordLength: 64 })` menolak password 8 karakter.
-- [ ] **Step 2:** Jalankan `cd auth-core-console && bun test src/features/auth/register/register-schema.test.ts` — harus gagal.
+- [ ] **Step 2:** Jalankan `cd ten-auth-console && bun test src/features/auth/register/register-schema.test.ts` — harus gagal.
 - [ ] **Step 3:** Implement `buildRegisterSchema`; export `RegisterValues`.
 - [ ] **Step 4:** Jalankan test — hijau.
 
@@ -59,8 +59,8 @@
 
 **Files:**
 
-- Create: `auth-core-console/src/features/auth/register/RegisterEmailForm.tsx`
-- Modify: `auth-core-console/src/features/auth/schema.ts` — re-export atau deprecate `registerSchema` statis menuju `buildRegisterSchema` default 8/128
+- Create: `ten-auth-console/src/features/auth/register/RegisterEmailForm.tsx`
+- Modify: `ten-auth-console/src/features/auth/schema.ts` — re-export atau deprecate `registerSchema` statis menuju `buildRegisterSchema` default 8/128
 
 - [ ] **Step 1:** Ekstrak markup dari `SignUpForm.tsx` ke `RegisterEmailForm` dengan props `onSubmit`, `usernameEnabled`, `hibpEnabled`, `idPrefix`, `defaultValues`.
 - [ ] **Step 2:** Refactor `SignUpForm` memakai komponen baru + `buildRegisterSchema` dari store config platform (`emailAndPassword.settings`).
@@ -72,8 +72,8 @@
 
 **Files:**
 
-- Create: `auth-core-console/src/features/auth/register/RegisterAlternativeMethods.tsx`
-- Modify: `auth-core-console/src/components/better-auth/auth/AuthView.tsx`
+- Create: `ten-auth-console/src/features/auth/register/RegisterAlternativeMethods.tsx`
+- Modify: `ten-auth-console/src/components/better-auth/auth/AuthView.tsx`
 
 - [ ] **Step 1:** Implement mode `platform`: separator + `PasskeyButton` + `ProviderButtons` (salin kondisi `hasAlternativeProviders` dari login).
 - [ ] **Step 2:** Sisipkan di blok `SIGN_UP` setelah form email / pesan disabled.
@@ -85,7 +85,7 @@
 
 **Files:**
 
-- Modify: `auth-core-console/src/features/tenant-auth/TenantAuthPages.tsx`
+- Modify: `ten-auth-console/src/features/tenant-auth/TenantAuthPages.tsx`
 
 - [ ] **Step 1:** Ganti state mentah dengan `RegisterEmailForm` + schema dari config tenant.
 - [ ] **Step 2:** Ekstrak helper social/passkey dari login (fungsi kecil di file yang sama atau shared) → `RegisterAlternativeMethods` mode `tenant`.
@@ -97,9 +97,9 @@
 
 **Files:**
 
-- Create: `auth-core-console/src/lib/owner-onboarding.ts`
-- Create: `auth-core-console/src/lib/owner-onboarding.test.ts`
-- Modify: `auth-core-console/src/lib/console-home.ts`
+- Create: `ten-auth-console/src/lib/owner-onboarding.ts`
+- Create: `ten-auth-console/src/lib/owner-onboarding.test.ts`
+- Modify: `ten-auth-console/src/lib/console-home.ts`
 
 - [ ] **Step 1:** Test: `needsOwnerOnboarding(actor, ownedCount)` — true hanya untuk non-platform actor, `tenantId` null, count 0.
 - [ ] **Step 2:** Implement helper; mock `listMyTenants` di `resolvePostAuthRedirect` branch.
@@ -111,11 +111,11 @@
 
 **Files:**
 
-- Create: `auth-core-console/src/features/onboarding/PlatformOnboardingPage.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/onboarding.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/platform/route.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/tenants/index.tsx`
+- Create: `ten-auth-console/src/features/onboarding/PlatformOnboardingPage.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/onboarding.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/platform/route.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/tenants/index.tsx`
 
 - [ ] **Step 1:** `PlatformOnboardingPage` — card DashTail, form name/slug, `createMyTenant`, navigate `/tenants/$tenantId`.
 - [ ] **Step 2:** `onboarding.tsx` route + `beforeLoad` guard (operator → `/platform`, punya tenant → home).
@@ -130,10 +130,10 @@
 
 **Files:**
 
-- Modify: `auth-core-console/scripts/routes.test.mjs`
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
 
 - [ ] **Step 1:** Tambah `/platform/onboarding` ke daftar route platform yang wajib ada.
-- [ ] **Step 2:** `cd auth-core-console && bun run test:routes` (atau perintah yang dipakai repo).
+- [ ] **Step 2:** `cd ten-auth-console && bun run test:routes` (atau perintah yang dipakai repo).
 
 ---
 
@@ -148,8 +148,8 @@
 
 ## Risiko & mitigasi
 
-| Risiko | Mitigasi |
-| --- | --- |
-| Parent `platform/route.tsx` selalu memanggil `ensureActorPermissions` | Cabang onboarding tidak memanggil API izin operator |
-| Double fetch `listMyTenants` | Cache query key `portal-tenants` 1 item di redirect |
-| File `TenantAuthPages.tsx` besar | Hanya ekstrak blok register; jangan refactor login sekaligus |
+| Risiko                                                                | Mitigasi                                                     |
+| --------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Parent `platform/route.tsx` selalu memanggil `ensureActorPermissions` | Cabang onboarding tidak memanggil API izin operator          |
+| Double fetch `listMyTenants`                                          | Cache query key `portal-tenants` 1 item di redirect          |
+| File `TenantAuthPages.tsx` besar                                      | Hanya ekstrak blok register; jangan refactor login sekaligus |

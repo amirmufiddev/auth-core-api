@@ -653,7 +653,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     id: 'auditLogs',
     name: 'Audit Logs',
     category: 'utility',
-    packageName: 'auth-core/audit-trail',
+    packageName: 'ten-auth/audit-trail',
     available: true,
     defaultEnabled: true,
     defaultSettings: {

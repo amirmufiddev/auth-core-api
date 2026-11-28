@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Dua repo git. Task 1 commit di `auth-core-api` pada branch yang sedang berjalan. Task 2–8 commit di `auth-core-console`. Jangan mencampur file kedua repo dalam satu commit.
+- Dua repo git. Task 1 commit di `ten-auth-api` pada branch yang sedang berjalan. Task 2–8 commit di `ten-auth-console`. Jangan mencampur file kedua repo dalam satu commit.
 - Kunci izin API tetap: `organization:read`, `organization:create`, `organization:update`, `user:*`, `role:*`, `session:*`, `auditLog:*`, `authConfig:read`, `authConfig:configure`. Jangan menambah resource `tenant` atau `billing`.
 - `organization:read` membuka direktori tenant, billing ledger, dan mode dukungan. `organization:update` membuka catat entri billing, suspend, aktifkan, dan ganti tier. `authConfig:configure` membuka Feature & Tier Matrix, termasuk GET yang sudah ada.
 - Aktor platform tidak pernah mode tulis di shell tenant. Impersonate hanya di `/platform/staff` bila ada `user:impersonate`.
@@ -20,23 +20,23 @@
 - Izin `apiKey`, `oauthClient`, dan `sso` tidak membuka menu platform dan tidak ditampilkan di matriks halaman Role Platform. Data yang sudah tersimpan tidak dihapus.
 - Halaman `/t/:slug/*` tidak diubah.
 - Service baru di API tetap di bawah 300 baris. Copy UI tetap Bahasa Indonesia.
-- Setelah file route console berubah, jalankan `bunx vite build` di `auth-core-console` sebelum `bun run typecheck`, karena plugin TanStack Router menulis `src/routeTree.gen.ts` pada build Vite, sedangkan `bun run build` menjalankan `tsc -b` lebih dulu.
+- Setelah file route console berubah, jalankan `bunx vite build` di `ten-auth-console` sebelum `bun run typecheck`, karena plugin TanStack Router menulis `src/routeTree.gen.ts` pada build Vite, sedangkan `bun run build` menjalankan `tsc -b` lebih dulu.
 
 ## File Structure
 
-- `auth-core-api/src/modules/platform-console/services/platform-actor-permissions.service.ts` — memuat matriks role milik user platform. Menolak akun yang `findPlatformById` tidak temukan (termasuk akun bertenant).
-- `auth-core-api/src/modules/platform-console/services/platform-actor-permissions.service.spec.ts` — uji service.
-- `auth-core-api/src/modules/platform-console/controllers/actor-permissions.controller.ts` — `GET /api/admin/me/permissions`, tanpa `@RequirePlatformPermission`.
-- `auth-core-api/src/modules/platform-console/controllers/actor-permissions.controller.spec.ts` — uji 401 dan ketiadaan metadata izin.
-- `auth-core-console/src/lib/console-shell.ts` — fungsi murni shell, izin, rumah login, mode tenant, redirect, dan filter menu.
-- `auth-core-console/src/lib/console-shell.test.ts` — uji Bun untuk fungsi itu.
-- `auth-core-console/src/config/menus.ts` — katalog `platformNav` dan `tenantNav(tenantId)`.
-- `auth-core-console/src/lib/rbac.ts` — label matriks platform dan flag `shownInPlatformMatrix`.
-- `auth-core-console/src/components/layout/PlatformShell.tsx` — sidebar platform.
-- `auth-core-console/src/components/layout/TenantShell.tsx` — sidebar tenant, banner dukungan, switcher tenant.
-- `auth-core-console/src/components/layout/ShellState.tsx` — keadaan tidak berwenang dan tidak ditemukan.
-- `auth-core-console/src/components/layout/Can.tsx` — `Can` untuk tombol platform dan `OwnerOnly` untuk tombol tenant.
-- Route baru di `auth-core-console/src/routes/_authenticated/platform/**` dan `tenants/$tenantId/**`. Route lama menjadi redirect.
+- `ten-auth-api/src/modules/platform-console/services/platform-actor-permissions.service.ts` — memuat matriks role milik user platform. Menolak akun yang `findPlatformById` tidak temukan (termasuk akun bertenant).
+- `ten-auth-api/src/modules/platform-console/services/platform-actor-permissions.service.spec.ts` — uji service.
+- `ten-auth-api/src/modules/platform-console/controllers/actor-permissions.controller.ts` — `GET /api/admin/me/permissions`, tanpa `@RequirePlatformPermission`.
+- `ten-auth-api/src/modules/platform-console/controllers/actor-permissions.controller.spec.ts` — uji 401 dan ketiadaan metadata izin.
+- `ten-auth-console/src/lib/console-shell.ts` — fungsi murni shell, izin, rumah login, mode tenant, redirect, dan filter menu.
+- `ten-auth-console/src/lib/console-shell.test.ts` — uji Bun untuk fungsi itu.
+- `ten-auth-console/src/config/menus.ts` — katalog `platformNav` dan `tenantNav(tenantId)`.
+- `ten-auth-console/src/lib/rbac.ts` — label matriks platform dan flag `shownInPlatformMatrix`.
+- `ten-auth-console/src/components/layout/PlatformShell.tsx` — sidebar platform.
+- `ten-auth-console/src/components/layout/TenantShell.tsx` — sidebar tenant, banner dukungan, switcher tenant.
+- `ten-auth-console/src/components/layout/ShellState.tsx` — keadaan tidak berwenang dan tidak ditemukan.
+- `ten-auth-console/src/components/layout/Can.tsx` — `Can` untuk tombol platform dan `OwnerOnly` untuk tombol tenant.
+- Route baru di `ten-auth-console/src/routes/_authenticated/platform/**` dan `tenants/$tenantId/**`. Route lama menjadi redirect.
 
 ---
 
@@ -44,13 +44,13 @@
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/platform-console/services/platform-actor-permissions.service.ts`
-- Create: `auth-core-api/src/modules/platform-console/services/platform-actor-permissions.service.spec.ts`
-- Create: `auth-core-api/src/modules/platform-console/controllers/actor-permissions.controller.ts`
-- Create: `auth-core-api/src/modules/platform-console/controllers/actor-permissions.controller.spec.ts`
-- Modify: `auth-core-api/src/modules/platform-console/platform-console.module.ts`
-- Modify: `auth-core-api/src/modules/platform-console/services/platform-users.service.ts` (tambah `tenantId: null` pada hasil `getMe`)
-- Test: `auth-core-api/src/modules/platform-console/services/platform-users.service.spec.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-actor-permissions.service.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-actor-permissions.service.spec.ts`
+- Create: `ten-auth-api/src/modules/platform-console/controllers/actor-permissions.controller.ts`
+- Create: `ten-auth-api/src/modules/platform-console/controllers/actor-permissions.controller.spec.ts`
+- Modify: `ten-auth-api/src/modules/platform-console/platform-console.module.ts`
+- Modify: `ten-auth-api/src/modules/platform-console/services/platform-users.service.ts` (tambah `tenantId: null` pada hasil `getMe`)
+- Test: `ten-auth-api/src/modules/platform-console/services/platform-users.service.spec.ts`
 
 **Interfaces:**
 
@@ -135,7 +135,7 @@ describe('PlatformActorPermissionsService', () => {
 
 - [ ] **Step 2: Run the service test to verify it fails**
 
-Run dari `auth-core-api`:
+Run dari `ten-auth-api`:
 
 ```bash
 bun test src/modules/platform-console/services/platform-actor-permissions.service.spec.ts
@@ -317,7 +317,7 @@ bun test src/modules/platform-console/controllers/actor-permissions.controller.s
 
 Expected: PASS.
 
-- [ ] **Step 9: Commit di auth-core-api**
+- [ ] **Step 9: Commit di ten-auth-api**
 
 ```bash
 git add src/modules/platform-console/services/platform-actor-permissions.service.ts \
@@ -341,9 +341,9 @@ EOF
 
 **Files:**
 
-- Create: `auth-core-console/src/lib/console-shell.ts`
-- Create: `auth-core-console/src/lib/console-shell.test.ts`
-- Modify: `auth-core-console/package.json` script `test:routes`
+- Create: `ten-auth-console/src/lib/console-shell.ts`
+- Create: `ten-auth-console/src/lib/console-shell.test.ts`
+- Modify: `ten-auth-console/package.json` script `test:routes`
 
 **Interfaces:**
 
@@ -558,7 +558,7 @@ describe('console shell', () => {
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Dari `auth-core-console`:
+Dari `ten-auth-console`:
 
 ```bash
 bun test src/lib/console-shell.test.ts
@@ -718,7 +718,7 @@ bun test src/lib/console-shell.test.ts
 
 Expected: PASS, 6 tests.
 
-- [ ] **Step 5: Commit di auth-core-console**
+- [ ] **Step 5: Commit di ten-auth-console**
 
 ```bash
 git add src/lib/console-shell.ts src/lib/console-shell.test.ts package.json
@@ -736,11 +736,11 @@ EOF
 
 **Files:**
 
-- Modify: `auth-core-console/src/config/menus.ts`
-- Modify: `auth-core-console/src/lib/rbac.ts`
-- Modify: `auth-core-console/src/features/roles/RolesPage.tsx`
-- Modify: `auth-core-console/scripts/routes.test.mjs`
-- Test: `auth-core-console/scripts/routes.test.mjs`
+- Modify: `ten-auth-console/src/config/menus.ts`
+- Modify: `ten-auth-console/src/lib/rbac.ts`
+- Modify: `ten-auth-console/src/features/roles/RolesPage.tsx`
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
+- Test: `ten-auth-console/scripts/routes.test.mjs`
 
 **Interfaces:**
 
@@ -898,7 +898,7 @@ node --test scripts/routes.test.mjs
 
 Expected: PASS. Tes "setiap href memiliki file route" boleh masih gagal sampai Task 4 membuat file route. Jika tes itu gagal hanya karena file `/platform/*` belum ada, longgarkan tes itu pada step ini agar href `/platform...` dianggap sah bila file route ada **atau** href masih belum dipindah. Pada Task 4, kembalikan tes menjadi wajib: setiap href `platformNav` dan pola `tenantNav` punya file route.
 
-- [ ] **Step 5: Commit di auth-core-console**
+- [ ] **Step 5: Commit di ten-auth-console**
 
 ```bash
 git add src/config/menus.ts src/lib/rbac.ts src/features/roles/RolesPage.tsx scripts/routes.test.mjs
@@ -916,24 +916,24 @@ EOF
 
 **Files:**
 
-- Create: `auth-core-console/src/components/layout/ShellState.tsx`
-- Create: `auth-core-console/src/components/layout/PlatformShell.tsx`
-- Create: `auth-core-console/src/api/actor-permissions.ts`
-- Create: `auth-core-console/src/routes/_authenticated/platform/route.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/index.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/tenants.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/tiers.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/billing.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/staff.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/roles.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/sessions.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/audit.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/auth-features.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/platform/account.tsx`
-- Modify: `auth-core-console/src/components/layout/Header.tsx`
-- Modify: `auth-core-console/src/components/layout/AppSidebar.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated.tsx`
-- Modify: `auth-core-console/scripts/routes.test.mjs`
+- Create: `ten-auth-console/src/components/layout/ShellState.tsx`
+- Create: `ten-auth-console/src/components/layout/PlatformShell.tsx`
+- Create: `ten-auth-console/src/api/actor-permissions.ts`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/route.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/index.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/tenants.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/tiers.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/billing.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/staff.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/roles.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/sessions.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/audit.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/auth-features.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/platform/account.tsx`
+- Modify: `ten-auth-console/src/components/layout/Header.tsx`
+- Modify: `ten-auth-console/src/components/layout/AppSidebar.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated.tsx`
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
 
 **Interfaces:**
 
@@ -1074,7 +1074,7 @@ bun run typecheck
 
 Expected: tes route PASS. `typecheck` PASS. Commit `src/routeTree.gen.ts` bila Vite mengubahnya.
 
-- [ ] **Step 5: Commit di auth-core-console**
+- [ ] **Step 5: Commit di ten-auth-console**
 
 ```bash
 git add src/api/actor-permissions.ts src/components/layout src/routes/_authenticated/platform src/routes/_authenticated.tsx src/routeTree.gen.ts scripts/routes.test.mjs
@@ -1092,23 +1092,23 @@ EOF
 
 **Files:**
 
-- Create: `auth-core-console/src/lib/tenant-shell.ts`
-- Create: `auth-core-console/src/components/layout/TenantShell.tsx`
-- Create: `auth-core-console/src/components/layout/TenantSwitcher.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/route.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/index.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/settings.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/features.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/oauth-clients.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/api-keys.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/users.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/organizations.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/billing.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId/account.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/tenants/$tenantId.tsx` (hapus bila router mengizinkan `route.tsx` menggantikannya; jangan biarkan dua definisi route yang sama)
-- Modify: `auth-core-console/src/api/tenant-service.ts` (tambah `adminGetTenant`)
-- Modify: `auth-core-console/src/features/portal/PortalTenantDetailPage.tsx`
-- Modify: `auth-core-console/scripts/routes.test.mjs`
+- Create: `ten-auth-console/src/lib/tenant-shell.ts`
+- Create: `ten-auth-console/src/components/layout/TenantShell.tsx`
+- Create: `ten-auth-console/src/components/layout/TenantSwitcher.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/route.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/index.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/settings.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/features.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/oauth-clients.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/api-keys.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/users.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/organizations.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/billing.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId/account.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId.tsx` (hapus bila router mengizinkan `route.tsx` menggantikannya; jangan biarkan dua definisi route yang sama)
+- Modify: `ten-auth-console/src/api/tenant-service.ts` (tambah `adminGetTenant`)
+- Modify: `ten-auth-console/src/features/portal/PortalTenantDetailPage.tsx`
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
 
 **Interfaces:**
 
@@ -1173,7 +1173,7 @@ bun run typecheck
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit di auth-core-console**
+- [ ] **Step 5: Commit di ten-auth-console**
 
 ```bash
 git add src/lib/tenant-shell.ts src/components/layout/TenantShell.tsx src/components/layout/TenantSwitcher.tsx src/routes/_authenticated/tenants src/features/portal src/routeTree.gen.ts scripts/routes.test.mjs
@@ -1191,24 +1191,24 @@ EOF
 
 **Files:**
 
-- Create: `auth-core-console/src/lib/console-home.ts`
-- Modify: `auth-core-console/src/routes/index.tsx`
-- Modify: `auth-core-console/src/routes/_auth.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/dashboard.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/users.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/roles.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/sessions.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/audit-logs.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/auth-features.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/api-keys.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/organizations.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/admin-tenants.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/admin-tiers.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/admin-billing.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/account.tsx`
-- Modify: `auth-core-console/src/routes/_authenticated/platform/route.tsx` (`beforeLoad` aktor non-platform memakai `resolveAuthenticatedHome`, bukan selalu `/tenants`)
-- Modify: `auth-core-console/src/stores/useAuthStore.ts` (default redirect `/dashboard` menjadi hasil `resolveAuthenticatedHome`)
-- Modify: `auth-core-console/src/components/better-auth/auth/AuthView.tsx` dan form auth yang default `redirectTo = "/dashboard"`
+- Create: `ten-auth-console/src/lib/console-home.ts`
+- Modify: `ten-auth-console/src/routes/index.tsx`
+- Modify: `ten-auth-console/src/routes/_auth.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/dashboard.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/users.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/roles.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/sessions.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/audit-logs.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/auth-features.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/api-keys.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/organizations.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/admin-tenants.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/admin-tiers.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/admin-billing.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/account.tsx`
+- Modify: `ten-auth-console/src/routes/_authenticated/platform/route.tsx` (`beforeLoad` aktor non-platform memakai `resolveAuthenticatedHome`, bukan selalu `/tenants`)
+- Modify: `ten-auth-console/src/stores/useAuthStore.ts` (default redirect `/dashboard` menjadi hasil `resolveAuthenticatedHome`)
+- Modify: `ten-auth-console/src/components/better-auth/auth/AuthView.tsx` dan form auth yang default `redirectTo = "/dashboard"`
 
 **Interfaces:**
 
@@ -1348,7 +1348,7 @@ bun run typecheck
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit di auth-core-console**
+- [ ] **Step 5: Commit di ten-auth-console**
 
 ```bash
 git add src/lib/console-home.ts src/lib/console-shell.ts src/routes src/stores/useAuthStore.ts src/components/better-auth/auth src/routeTree.gen.ts scripts/routes.test.mjs
@@ -1366,17 +1366,17 @@ EOF
 
 **Files:**
 
-- Create: `auth-core-console/src/components/layout/Can.tsx`
-- Modify: `auth-core-console/src/features/admin-tenants/AdminTenantsPage.tsx`
-- Modify: `auth-core-console/src/features/admin-billing/AdminBillingPage.tsx`
-- Modify: `auth-core-console/src/features/admin-tiers/AdminFeatureTierMatrixPage.tsx`
-- Modify: `auth-core-console/src/features/users/UsersPage.tsx`
-- Modify: `auth-core-console/src/features/roles/RolesPage.tsx`
-- Modify: `auth-core-console/src/features/sessions/` (tombol cabut sesi)
-- Modify: `auth-core-console/src/features/audit-logs/` (tombol ekspor)
-- Modify: `auth-core-console/src/features/auth-features/AuthFeaturesPage.tsx`
+- Create: `ten-auth-console/src/components/layout/Can.tsx`
+- Modify: `ten-auth-console/src/features/admin-tenants/AdminTenantsPage.tsx`
+- Modify: `ten-auth-console/src/features/admin-billing/AdminBillingPage.tsx`
+- Modify: `ten-auth-console/src/features/admin-tiers/AdminFeatureTierMatrixPage.tsx`
+- Modify: `ten-auth-console/src/features/users/UsersPage.tsx`
+- Modify: `ten-auth-console/src/features/roles/RolesPage.tsx`
+- Modify: `ten-auth-console/src/features/sessions/` (tombol cabut sesi)
+- Modify: `ten-auth-console/src/features/audit-logs/` (tombol ekspor)
+- Modify: `ten-auth-console/src/features/auth-features/AuthFeaturesPage.tsx`
 - Modify: halaman tenant yang punya tombol tulis (`settings`, `features`, `oauth-clients`, `api-keys`, `users`, `organizations`)
-- Test: `auth-core-console/scripts/routes.test.mjs`
+- Test: `ten-auth-console/scripts/routes.test.mjs`
 
 **Interfaces:**
 
@@ -1448,7 +1448,7 @@ bun run typecheck
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit di auth-core-console**
+- [ ] **Step 5: Commit di ten-auth-console**
 
 ```bash
 git add src/components/layout/Can.tsx src/features scripts/routes.test.mjs
@@ -1489,13 +1489,13 @@ Ulangi perjalanan yang gagal. Commit di repo yang berubah, dengan pesan yang men
 
 - [ ] **Step 4: Run the final checks**
 
-Di `auth-core-api`:
+Di `ten-auth-api`:
 
 ```bash
 bun test src/modules/platform-console/services/platform-actor-permissions.service.spec.ts src/modules/platform-console/controllers/actor-permissions.controller.spec.ts
 ```
 
-Di `auth-core-console`:
+Di `ten-auth-console`:
 
 ```bash
 bun run test:routes

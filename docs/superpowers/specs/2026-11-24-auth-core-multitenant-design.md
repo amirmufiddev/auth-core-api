@@ -2,7 +2,7 @@
 
 - **Tanggal:** 24 November 2026
 - **Status:** Approved (Hasil Wawancara Desain `/grill-me` + Patch Teknis v1.2)
-- **PRD Acuan:** [2026-11-24-auth-core-prd.md](../../../../2026-11-24-auth-core-prd.md)
+- **PRD Acuan:** [2026-11-24-ten-auth-prd.md](../../../../2026-11-24-ten-auth-prd.md)
 - **Spec Internal Terkait:**
   - [2026-11-20-modular-solid-architecture-design.md](./2026-11-20-modular-solid-architecture-design.md)
   - [2026-11-23-database-seeder-design.md](./2026-11-23-database-seeder-design.md)
@@ -23,7 +23,7 @@ Berdasarkan PRD dan kesepakatan desain `/grill-me`, berikut 9 keputusan arsitekt
 5. **Integrasi Aplikasi Pelanggan (POS):** Menggunakan **OAuth 2.1 / OIDC Bearer Token + Tenant Context API**. JWT Access Token (TTL pendek 5–15 menit), ID Token, `/userinfo`, dan `/api/context/session` membawa `sub`/`user_id`, `tenant_id`, `active_organization_id`, `org_role`, dan `org_permissions`. Operasi organization dapat dipanggil dengan Bearer token user maupun **Tenant API Key** (server-to-server).
 6. **Katalog Fitur 4-Lapis & Kebijakan Downgrade:** Seluruh 54 fitur katalog Better Auth di-seed ke `auth_features` (fitur yang belum tersedia seperti `autumn` berstatus `coming_soon`). Saat tier tenant diturunkan atau fitur di-nonaktifkan oleh Operator, enforcement bersifat **fail-closed non-destruktif**: fitur mati saat resolusi runtime, sementara baris konfigurasi dan ciphertext secret tenant tetap tersimpan utuh di DB bila nanti di-upgrade kembali.
 7. **Pembayaran Platform:** Rilis ini menggunakan **Manual Tier & Billing Ledger** (`tenant_billing_records`): Operator menetapkan/mengubah tier serta mencatat status tagihan (`active`, `trialing`, `past_due`, `suspended`, `manual_invoice`), sementara Pelanggan melihat tier aktif dan riwayat tagihan secara read-only. Plugin payment gateway otomatis tetap opsional di sisi platform.
-8. **Frontend 3 Permukaan dalam 1 Aplikasi:** `auth-core-console` melayani 3 konteks route di TanStack Router:
+8. **Frontend 3 Permukaan dalam 1 Aplikasi:** `ten-auth-console` melayani 3 konteks route di TanStack Router:
    - **Operator Console** (dilindungi permission `ten_auth_role`),
    - **Portal Pelanggan Amir** (`/tenants/*`, untuk akun platform yang memiliki/membuat tenant),
    - **Hosted Tenant Auth Pages** (`/t/$tenantSlug/login`, `/register`, `/verify-2fa`, `/consent`, `/accept-invitation` + deteksi otomatis berbasis subdomain).
@@ -41,7 +41,7 @@ flowchart LR
     POS["Aplikasi Pelanggan (POS)<br/>OAuth Client / Tenant API Key"]
   end
 
-  subgraph NestAPI["auth-core-api (NestJS 11 + Fastify 5)"]
+  subgraph NestAPI["ten-auth-api (NestJS 11 + Fastify 5)"]
     RW["FastifyAdapter({ rewriteUrl })<br/>(Sinkron sebelum routing)<br/>Lepas /t/:slug pada /t/:slug/api/*<br/>Simpan req.__tenantPathSlug"]
     TR["registerTenantResolverHook (callback onRequest)<br/>1. Cek Subdomain vs PLATFORM_HOSTS<br/>2. Cek req.__tenantPathSlug<br/>3. Validasi status != suspended<br/>4. TenantContextStorage.run(ctx, () => done())"]
     RLS["RlsInterceptor & RlsContext<br/>{ tenantId, organizationId }"]
@@ -226,7 +226,7 @@ File `src/modules/auth/organization-access.ts` diubah agar setiap user tenant ak
   - User dengan Bearer token OAuth 2.1 yang sah dapat memanggil endpoint Better Auth / `tenant-context` untuk membuat organization, mengirim undangan, mengubah role member, menerima undangan, dan berpindah `activeOrganizationId`.
   - Server backend POS juga dapat memakai **Tenant API Key** (`apikey.tenant_id = ten_pos`) untuk membaca profil user tenant, memvalidasi keanggotaan/role organization, dan memicu pembuatan undangan atas nama tenant tersebut.
 
-### 5.3 Struktur Modul `auth-core-api` (Patuh Spec SOLID)
+### 5.3 Struktur Modul `ten-auth-api` (Patuh Spec SOLID)
 
 Seluruh modul baru dan hasil refactor `auth-console` wajib mengikuti struktur `controllers/`, `services/` (≤300 baris per file), `repositories/` (query Drizzle dengan DB-level `LIMIT`/`OFFSET` dan `WHERE` SQL, tanpa in-memory full-table scan), `interfaces/` (token DI), `dto/`, `index.ts`:
 
@@ -240,7 +240,7 @@ Seluruh modul baru dan hasil refactor `auth-console` wajib mengikuti struktur `c
 
 ---
 
-## 6. Permukaan Produk Frontend (`auth-core-console`)
+## 6. Permukaan Produk Frontend (`ten-auth-console`)
 
 Satu aplikasi TanStack Router dengan 3 konteks route yang terdeteksi dari lokasi & sesi:
 

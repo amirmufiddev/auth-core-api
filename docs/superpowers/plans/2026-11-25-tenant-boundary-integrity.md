@@ -22,7 +22,7 @@
 - `audit_trail_logs.tenant_id` tetap `ON DELETE SET NULL`.
 - File SQL hasil `drizzle-kit generate` tidak diedit manual. Perbaikan schema dilakukan di TypeScript, lalu generate ulang.
 - Migrasi tidak memperbaiki baris yang sudah menyimpang. Jika preflight menemukan baris, berhenti.
-- Perintah dijalankan dari `auth-core-api/`.
+- Perintah dijalankan dari `ten-auth-api/`.
 
 ---
 
@@ -62,27 +62,24 @@ describe('RlsContext', () => {
   });
 
   it('should return both ids inside run()', () => {
-    RlsContext.run(
-      { tenantId: 'ten_1', organizationId: 'org_1' },
-      () => {
-        expect(RlsContext.getCurrentTenantId()).toBe('ten_1');
-        expect(RlsContext.getCurrentOrganizationId()).toBe('org_1');
-      },
-    );
+    RlsContext.run({ tenantId: 'ten_1', organizationId: 'org_1' }, () => {
+      expect(RlsContext.getCurrentTenantId()).toBe('ten_1');
+      expect(RlsContext.getCurrentOrganizationId()).toBe('org_1');
+    });
   });
 
   it('should restore the outer store after a nested run()', () => {
-    RlsContext.run({ tenantId: 'ten_outer', organizationId: 'org_outer' }, () => {
-      RlsContext.run(
-        { tenantId: null, organizationId: 'org_inner' },
-        () => {
+    RlsContext.run(
+      { tenantId: 'ten_outer', organizationId: 'org_outer' },
+      () => {
+        RlsContext.run({ tenantId: null, organizationId: 'org_inner' }, () => {
           expect(RlsContext.getCurrentTenantId()).toBeNull();
           expect(RlsContext.getCurrentOrganizationId()).toBe('org_inner');
-        },
-      );
-      expect(RlsContext.getCurrentTenantId()).toBe('ten_outer');
-      expect(RlsContext.getCurrentOrganizationId()).toBe('org_outer');
-    });
+        });
+        expect(RlsContext.getCurrentTenantId()).toBe('ten_outer');
+        expect(RlsContext.getCurrentOrganizationId()).toBe('org_outer');
+      },
+    );
   });
 });
 ```
@@ -199,9 +196,7 @@ describe('buildTenantKey', () => {
 describe('buildOrganizationKey', () => {
   it('should prefix the current organization id', () => {
     jest.spyOn(RlsContext, 'hasStore').mockReturnValue(true);
-    jest
-      .spyOn(RlsContext, 'getCurrentOrganizationId')
-      .mockReturnValue('org_9');
+    jest.spyOn(RlsContext, 'getCurrentOrganizationId').mockReturnValue('org_9');
     expect(service.buildOrganizationKey('member:abc', 'app')).toBe(
       'app:org:org_9:member:abc',
     );
@@ -229,7 +224,13 @@ describe('setTenantScoped', () => {
 
   it('should write a tenant key when tenantId is set', async () => {
     mockCacheManager.set.mockResolvedValueOnce(undefined);
-    await service.setTenantScoped('ten_999', 'user:role:xyz', 'val', 'app', 3000);
+    await service.setTenantScoped(
+      'ten_999',
+      'user:role:xyz',
+      'val',
+      'app',
+      3000,
+    );
     expect(mockCacheManager.set).toHaveBeenCalledWith(
       'app:tenant:ten_999:user:role:xyz',
       'val',
@@ -241,7 +242,13 @@ describe('setTenantScoped', () => {
 describe('setOrganizationScoped', () => {
   it('should write an organization key', async () => {
     mockCacheManager.set.mockResolvedValueOnce(undefined);
-    await service.setOrganizationScoped('org_3', 'member:xyz', 'val', 'app', 3000);
+    await service.setOrganizationScoped(
+      'org_3',
+      'member:xyz',
+      'val',
+      'app',
+      3000,
+    );
     expect(mockCacheManager.set).toHaveBeenCalledWith(
       'app:org:org_3:member:xyz',
       'val',
@@ -523,14 +530,14 @@ it('should reject when the session claims tenantId null but the user row is a te
 
 Tes platform yang hari ini memakai `makeSimpleDbMock` sambil mengirim `tenantId: null` harus pindah ke `makeTableAwareDbMock`, karena guard sekarang selalu membaca `user` lebih dulu. Untuk tiap tes di bawah, `userRows` membawa role yang sama dengan klaim sesi dan `roleRows` memakai array yang tadi diberikan ke `makeSimpleDbMock`:
 
-| Tes | `userRows` | `roleRows` |
-| --- | --- | --- |
-| allow auditor `auditLog:read` | `[{ tenantId: null, role: 'auditor' }]` | satu baris auditor dengan `auditLog: ['read', 'export']` |
-| reject auditor `user:delete` | `[{ tenantId: null, role: 'auditor' }]` | baris auditor yang sama |
-| role null | `[{ tenantId: null, role: null }]` | `[]` |
-| role `unknown_role` | `[{ tenantId: null, role: 'unknown_role' }]` | `[]` |
-| comma-separated roles | `[{ tenantId: null, role: 'user, auditor' }]` | `user` permissions `{}` dan `auditor` dengan `auditLog: ['read', 'export']` |
-| `tenantId` undefined dan DB null | `[{ tenantId: null, role: 'auditor' }]` | baris auditor yang sudah ada |
+| Tes                              | `userRows`                                    | `roleRows`                                                                  |
+| -------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------- |
+| allow auditor `auditLog:read`    | `[{ tenantId: null, role: 'auditor' }]`       | satu baris auditor dengan `auditLog: ['read', 'export']`                    |
+| reject auditor `user:delete`     | `[{ tenantId: null, role: 'auditor' }]`       | baris auditor yang sama                                                     |
+| role null                        | `[{ tenantId: null, role: null }]`            | `[]`                                                                        |
+| role `unknown_role`              | `[{ tenantId: null, role: 'unknown_role' }]`  | `[]`                                                                        |
+| comma-separated roles            | `[{ tenantId: null, role: 'user, auditor' }]` | `user` permissions `{}` dan `auditor` dengan `auditLog: ['read', 'export']` |
+| `tenantId` undefined dan DB null | `[{ tenantId: null, role: 'auditor' }]`       | baris auditor yang sudah ada                                                |
 
 Tes "reject tenant users (`tenantId !== null`)" tetap memakai mock sederhana dan tetap mengharapkan `db.select` tidak dipanggil.
 
@@ -707,7 +714,10 @@ async function expectApiCode(promise: Promise<unknown>, code: string) {
   }
 }
 
-function adminHook(staticTenantContext: ResolvedTenantContext, user: { id: string; tenantId: string | null } | null) {
+function adminHook(
+  staticTenantContext: ResolvedTenantContext,
+  user: { id: string; tenantId: string | null } | null,
+) {
   const plugin = buildTenantIsolationPlugin({
     staticTenantContext,
     enabledPlugins: {
@@ -757,7 +767,10 @@ it('should reject a platform admin on a tenant auth instance', async () => {
 });
 
 it('should allow a tenant admin on that tenant auth instance', async () => {
-  const hook = adminHook(tenantStore('ten_a'), { id: 'usr_t', tenantId: 'ten_a' });
+  const hook = adminHook(tenantStore('ten_a'), {
+    id: 'usr_t',
+    tenantId: 'ten_a',
+  });
   await expect(
     hook.handler({
       path: '/admin/list-users',
@@ -1001,14 +1014,14 @@ EOF
 - Consumes: helper dan `user.tenantScope` / `organization.tenantScope` dari Task 7.
 - Produces: constraint dengan nama di tabel bawah. Setiap tabel juga mendapat `tenantScopeColumn()`, check `ck_<tabel>_tenant_id_not_blank`, dan `onDelete: 'restrict'` hanya pada FK ke `tenant.id`. FK `user.id` dan `organization.id` yang sudah `cascade` tetap `cascade`.
 
-| Tabel | User FK | Organization FK |
-| --- | --- | --- |
-| `session` | `fk_session_user_tenant_scope` pada `(userId, tenantScope)` | `fk_session_active_org_tenant_scope` pada `(activeOrganizationId, tenantScope)` |
-| `account` | `fk_account_user_tenant_scope` | tidak ada |
-| `member` | `fk_member_user_tenant_scope` | `fk_member_org_tenant_scope` pada `(organizationId, tenantScope)` |
-| `invitation` | tidak ada | `fk_invitation_org_tenant_scope` pada `(organizationId, tenantScope)` |
-| `passkey` | `fk_passkey_user_tenant_scope` | tidak ada |
-| `two_factor` | `fk_two_factor_user_tenant_scope` | tidak ada |
+| Tabel        | User FK                                                     | Organization FK                                                                 |
+| ------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `session`    | `fk_session_user_tenant_scope` pada `(userId, tenantScope)` | `fk_session_active_org_tenant_scope` pada `(activeOrganizationId, tenantScope)` |
+| `account`    | `fk_account_user_tenant_scope`                              | tidak ada                                                                       |
+| `member`     | `fk_member_user_tenant_scope`                               | `fk_member_org_tenant_scope` pada `(organizationId, tenantScope)`               |
+| `invitation` | tidak ada                                                   | `fk_invitation_org_tenant_scope` pada `(organizationId, tenantScope)`           |
+| `passkey`    | `fk_passkey_user_tenant_scope`                              | tidak ada                                                                       |
+| `two_factor` | `fk_two_factor_user_tenant_scope`                           | tidak ada                                                                       |
 
 - [ ] **Step 1: Terapkan kolom dan constraint**
 
@@ -1093,13 +1106,13 @@ EOF
 
 Pada masing-masing tabel di bawah, tambah `tenantScope: tenantScopeColumn()`, ubah FK `tenant.id` menjadi `onDelete: 'restrict'`, tambah check, dan tambah user FK. Jangan mengubah FK `user.id` yang sudah `cascade`.
 
-| Tabel Drizzle | Check | User FK |
-| --- | --- | --- |
+| Tabel Drizzle       | Check                                        | User FK                                    |
+| ------------------- | -------------------------------------------- | ------------------------------------------ |
 | `oauthRefreshToken` | `ck_oauth_refresh_token_tenant_id_not_blank` | `fk_oauth_refresh_token_user_tenant_scope` |
-| `oauthAccessToken` | `ck_oauth_access_token_tenant_id_not_blank` | `fk_oauth_access_token_user_tenant_scope` |
-| `oauthConsent` | `ck_oauth_consent_tenant_id_not_blank` | `fk_oauth_consent_user_tenant_scope` |
-| `ssoProvider` | `ck_sso_provider_tenant_id_not_blank` | `fk_sso_provider_user_tenant_scope` |
-| `deviceCode` | `ck_device_code_tenant_id_not_blank` | `fk_device_code_user_tenant_scope` |
+| `oauthAccessToken`  | `ck_oauth_access_token_tenant_id_not_blank`  | `fk_oauth_access_token_user_tenant_scope`  |
+| `oauthConsent`      | `ck_oauth_consent_tenant_id_not_blank`       | `fk_oauth_consent_user_tenant_scope`       |
+| `ssoProvider`       | `ck_sso_provider_tenant_id_not_blank`        | `fk_sso_provider_user_tenant_scope`        |
+| `deviceCode`        | `ck_device_code_tenant_id_not_blank`         | `fk_device_code_user_tenant_scope`         |
 
 Panggilan user FK untuk refresh token:
 
@@ -1119,16 +1132,16 @@ Ganti nama constraint sesuai baris tabel untuk empat tabel lain. `walletAddress`
 
 Tambah `tenantScopeColumn()` dan check. Ubah FK `tenant.id` dari `cascade` menjadi `restrict`, kecuali `auditTrailLogs` yang tetap `onDelete: 'set null'`.
 
-| Tabel | Check |
-| --- | --- |
-| `oauthClient` | `ck_oauth_client_tenant_id_not_blank` |
-| `verification` | `ck_verification_tenant_id_not_blank` |
-| `apikey` | `ck_apikey_tenant_id_not_blank` |
-| `tenantBillingRecords` | `ck_tenant_billing_records_tenant_id_not_blank` |
-| `tenantAuthFeatureConfig` | `ck_tenant_auth_feature_config_tenant_id_not_blank` |
-| `organizationPermission` | `ck_organization_permission_tenant_id_not_blank` |
+| Tabel                      | Check                                               |
+| -------------------------- | --------------------------------------------------- |
+| `oauthClient`              | `ck_oauth_client_tenant_id_not_blank`               |
+| `verification`             | `ck_verification_tenant_id_not_blank`               |
+| `apikey`                   | `ck_apikey_tenant_id_not_blank`                     |
+| `tenantBillingRecords`     | `ck_tenant_billing_records_tenant_id_not_blank`     |
+| `tenantAuthFeatureConfig`  | `ck_tenant_auth_feature_config_tenant_id_not_blank` |
+| `organizationPermission`   | `ck_organization_permission_tenant_id_not_blank`    |
 | `organizationRoleTemplate` | `ck_organization_role_template_tenant_id_not_blank` |
-| `auditTrailLogs` | `ck_audit_trail_logs_tenant_id_not_blank` |
+| `auditTrailLogs`           | `ck_audit_trail_logs_tenant_id_not_blank`           |
 
 - [ ] **Step 3: Commit**
 
@@ -1187,7 +1200,12 @@ it('should reject an account whose user belongs to another tenant', async () => 
   await expectApiCode(
     adapter.create({
       model: 'account',
-      data: { userId: 'usr_b', tenantId: 'ten_a', providerId: 'credential', accountId: 'a' },
+      data: {
+        userId: 'usr_b',
+        tenantId: 'ten_a',
+        providerId: 'credential',
+        accountId: 'a',
+      },
     }),
     'CROSS_TENANT_USER_SCOPE',
   );
@@ -1223,7 +1241,10 @@ const USER_TENANT_MATCH_MODELS = new Set([
   'ssoProvider',
 ]);
 
-const ORG_TENANT_MATCH_FIELD: Record<string, 'organizationId' | 'activeOrganizationId'> = {
+const ORG_TENANT_MATCH_FIELD: Record<
+  string,
+  'organizationId' | 'activeOrganizationId'
+> = {
   member: 'organizationId',
   invitation: 'organizationId',
   organizationRole: 'organizationId',

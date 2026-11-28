@@ -2,14 +2,14 @@
 
 - **Tanggal:** 24 November 2026
 - **Status:** Approved (brainstorm menu dan user journey)
-- **Spec terkait:** [2026-11-24-auth-core-multitenant-design.md](./2026-11-24-auth-core-multitenant-design.md)
-- **Kode yang disentuh:** `auth-core-console` (navigasi, route, halaman) dan `auth-core-api` (satu endpoint izin aktor)
+- **Spec terkait:** [2026-11-24-ten-auth-multitenant-design.md](./2026-11-24-ten-auth-multitenant-design.md)
+- **Kode yang disentuh:** `ten-auth-console` (navigasi, route, halaman) dan `ten-auth-api` (satu endpoint izin aktor)
 
 Dokumen ini merapikan permukaan console setelah Ten Auth menjadi multi-tenant. Keputusan 8 pada spec multi-tenant tetap berlaku: satu aplikasi console melayani operator, portal pelanggan, dan hosted auth. Yang berubah adalah cara operator dan pemilik tenant bernavigasi. Halaman hosted `/t/:slug/*` tidak berubah.
 
 ## 1. Masalah
 
-Sidebar di `auth-core-console/src/config/menus.ts` masih satu pohon untuk semua akun: menu Application (Users, Roles, Organizations, Sessions, API Keys, Audit, Auth Features), menu operator, dan Tenant Portal. Kelola satu tenant hidup lagi sebagai tab di `/tenants/$tenantId`. Header memakai `OrganizationSwitcher`, tetapi labelnya "Switch Tenant / Workspace", sehingga platform, tenant, dan organisasi tercampur. Menu dan tombol tidak disaring menurut role.
+Sidebar di `ten-auth-console/src/config/menus.ts` masih satu pohon untuk semua akun: menu Application (Users, Roles, Organizations, Sessions, API Keys, Audit, Auth Features), menu operator, dan Tenant Portal. Kelola satu tenant hidup lagi sebagai tab di `/tenants/$tenantId`. Header memakai `OrganizationSwitcher`, tetapi labelnya "Switch Tenant / Workspace", sehingga platform, tenant, dan organisasi tercampur. Menu dan tombol tidak disaring menurut role.
 
 Empat kategori akun tetap seperti yang sudah berjalan:
 
@@ -157,7 +157,7 @@ Guard API tetap penentu akses. Menyembunyikan menu dan tombol tidak menggantikan
 
 ## 6. Pengujian
 
-`auth-core-console` memakai `bun run test:routes` (`scripts/routes.test.mjs`). Skrip itu diperbarui agar mengunci katalog baru, bukan href lama. Kasus fungsi murni:
+`ten-auth-console` memakai `bun run test:routes` (`scripts/routes.test.mjs`). Skrip itu diperbarui agar mengunci katalog baru, bukan href lama. Kasus fungsi murni:
 
 - Rumah login untuk role platform, owner satu tenant, owner banyak tenant, dan owner tanpa tenant.
 - Menu platform tampil hanya bila izin bacanya terpenuhi. Overview dan Akun selalu ada. `apiKey`, `oauthClient`, dan `sso` tidak menambah item.

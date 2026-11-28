@@ -73,9 +73,9 @@ flowchart TB
 
 ## 3. Client
 
-Ekosistem sisi klien **TenAuth** terdiri dari konsol web terpadu (`auth-core-console`) dan aplikasi klien referensi (`pos-amir-demo`), ditambah pustaka komponen Auth UI mandiri.
+Ekosistem sisi klien **TenAuth** terdiri dari konsol web terpadu (`ten-auth-console`) dan aplikasi klien referensi (`pos-amir-demo`), ditambah pustaka komponen Auth UI mandiri.
 
-### A. TenAuth Console (`auth-core-console`)
+### A. TenAuth Console (`ten-auth-console`)
 
 Single-Page Application (SPA) berbasis React 19 + Vite yang menyediakan tiga permukaan antarmuka dalam satu aplikasi:
 
@@ -111,7 +111,7 @@ Aplikasi demonstrasi (_POS Amir_) yang berjalan terpisah di atas Bun HTTP Server
 
 ---
 
-## 4. Service (`auth-core-api`)
+## 4. Service (`ten-auth-api`)
 
 Backend **TenAuth** dibangun sebagai **Modular Monolith** idiomatik NestJS 11 di atas Fastify dengan penegakan prinsip SOLID serta aturan batas modul via ESLint (`modular-monolith/no-cross-module-import`).
 
@@ -180,7 +180,7 @@ Seluruh fitur dikelola melalui katalog terpusat dan dapat diaktifkan/dinonaktifk
 
 ## 7. Screenshots (11 Tangkapan Layar Unggulan)
 
-Berikut adalah tangkapan layar unggulan yang diambil langsung dari aplikasi TenAuth (`auth-core-console`, `auth-core-api`, dan `pos-amir-demo`) yang berjalan pada environment lokal:
+Berikut adalah tangkapan layar unggulan yang diambil langsung dari aplikasi TenAuth (`ten-auth-console`, `ten-auth-api`, dan `pos-amir-demo`) yang berjalan pada environment lokal:
 
 ### 1. Platform Split Login & 3D Shield Mascot (`/login`)
 

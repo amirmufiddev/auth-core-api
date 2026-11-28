@@ -2,7 +2,7 @@
 
 - **Tanggal:** 24 November 2026
 - **Status:** Approved
-- **Spec acuan:** [2026-11-24-auth-core-multitenant-design.md](./2026-11-24-auth-core-multitenant-design.md)
+- **Spec acuan:** [2026-11-24-ten-auth-multitenant-design.md](./2026-11-24-ten-auth-multitenant-design.md)
 
 Dokumen ini mengunci empat penguatan di atas model yang sudah ada: `user.tenant_id NULL` = akun platform, `NOT NULL` = user pool tenant. `organization` tetap workspace di dalam satu tenant.
 
@@ -42,15 +42,15 @@ getCurrentOrganizationId(): string | null
 
 `CacheService.buildKey` dan `CacheService.setScoped` dihapus. Kegagalan scope melempar `CacheScopeMissingError`, subclass `Error`.
 
-| Method | Sumber scope | Bentuk kunci |
-| --- | --- | --- |
-| `buildTenantKey(key, globalPrefix)` | `getCurrentTenantId()` | ada tenant: `${prefix}:tenant:${tenantId}:${key}` |
-| `buildTenantKey` | store ada, `tenantId === null` | `${prefix}:platform:${key}` |
-| `buildTenantKey` | `hasStore() === false` | lempar `CacheScopeMissingError` |
-| `buildOrganizationKey(key, globalPrefix)` | `getCurrentOrganizationId()` non-null | `${prefix}:org:${organizationId}:${key}` |
-| `buildOrganizationKey` | store tidak ada atau `organizationId === null` | lempar `CacheScopeMissingError` |
-| `setTenantScoped(tenantId: string \| null, ...)` | argumen eksplisit, untuk job | prefix `tenant:` atau `platform:` |
-| `setOrganizationScoped(organizationId: string, ...)` | argumen eksplisit | prefix `org:` |
+| Method                                               | Sumber scope                                   | Bentuk kunci                                      |
+| ---------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------- |
+| `buildTenantKey(key, globalPrefix)`                  | `getCurrentTenantId()`                         | ada tenant: `${prefix}:tenant:${tenantId}:${key}` |
+| `buildTenantKey`                                     | store ada, `tenantId === null`                 | `${prefix}:platform:${key}`                       |
+| `buildTenantKey`                                     | `hasStore() === false`                         | lempar `CacheScopeMissingError`                   |
+| `buildOrganizationKey(key, globalPrefix)`            | `getCurrentOrganizationId()` non-null          | `${prefix}:org:${organizationId}:${key}`          |
+| `buildOrganizationKey`                               | store tidak ada atau `organizationId === null` | lempar `CacheScopeMissingError`                   |
+| `setTenantScoped(tenantId: string \| null, ...)`     | argumen eksplisit, untuk job                   | prefix `tenant:` atau `platform:`                 |
+| `setOrganizationScoped(organizationId: string, ...)` | argumen eksplisit                              | prefix `org:`                                     |
 
 `PermissionScopeCacheService` tetap memakai kunci org-nya sendiri. Primary key `organization.id` unik secara global, jadi kunci itu tidak dicampur dengan prefix baru.
 
@@ -128,12 +128,12 @@ FK `user_id → user.id` yang sudah `ON DELETE CASCADE` tetap ada. Menghapus sat
 
 Composite FK ke `organization (id, tenant_scope)` `ON DELETE CASCADE`:
 
-| Tabel | Kolom |
-| --- | --- |
-| `member` | `(organization_id, tenant_scope)` |
-| `invitation` | `(organization_id, tenant_scope)` |
-| `organization_role` | `(organization_id, tenant_scope)` |
-| `session` | `(active_organization_id, tenant_scope)` |
+| Tabel               | Kolom                                    |
+| ------------------- | ---------------------------------------- |
+| `member`            | `(organization_id, tenant_scope)`        |
+| `invitation`        | `(organization_id, tenant_scope)`        |
+| `organization_role` | `(organization_id, tenant_scope)`        |
+| `session`           | `(active_organization_id, tenant_scope)` |
 
 `session.active_organization_id` boleh NULL. `MATCH SIMPLE` melewatkan baris itu. `invitation.inviter_id` tidak ikut composite FK ke `user`: Operator Console membuat undangan dengan `inviter_id` akun platform dan `tenant_id` organization tenant. `invitation` hanya wajib satu tenant dengan organization-nya.
 

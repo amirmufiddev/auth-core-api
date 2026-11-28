@@ -1,4 +1,4 @@
-# Graph Report - auth-core-api (2026-11-25)
+# Graph Report - ten-auth-api (2026-11-25)
 
 ## Corpus Check
 
@@ -399,7 +399,7 @@ Nodes (27): Apa itu N+1 Query, Batch Endpoint, Ceklist Performa Query, Contoh 1:
 ### Community 39 - "Ten Auth Multi-Tenant Implementation Plan"
 
 Cohesion: 0.08
-Nodes (26): Ten Auth Multi-Tenant Implementation Plan, Fase 0: Hardening, Path Alignment, Schema Baseline & SOLID Split Awal, Fase 1: Tenant, Billing Ledger & OAuth Client, Fase 2: Fastify 5 `rewriteUrl` + Callback `onRequest`, User Pool Tenant & `better-auth-multi-tenant`, Fase 4: Feature Management 4-Lapis, Tier & Encrypted Secrets, Fase 5: Subdomain Wildcard, Central Social Callback Bridge & Hosted Login, Global Constraints, Progress (ledger: `auth-core-api/.superpowers/sdd/progress.md`) (+18 more)
+Nodes (26): Ten Auth Multi-Tenant Implementation Plan, Fase 0: Hardening, Path Alignment, Schema Baseline & SOLID Split Awal, Fase 1: Tenant, Billing Ledger & OAuth Client, Fase 2: Fastify 5 `rewriteUrl` + Callback `onRequest`, User Pool Tenant & `better-auth-multi-tenant`, Fase 4: Feature Management 4-Lapis, Tier & Encrypted Secrets, Fase 5: Subdomain Wildcard, Central Social Callback Bridge & Hosted Login, Global Constraints, Progress (ledger: `ten-auth-api/.superpowers/sdd/progress.md`) (+18 more)
 
 ### Community 41 - "rbac.module.spec.ts"
 

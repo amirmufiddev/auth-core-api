@@ -22,7 +22,7 @@ export * from './better-auth-team';
 export * from './better-auth-subscription';
 export * from './better-auth-agent-auth';
 export * from './auth-feature-config';
-export * from './auth-core-role';
+export * from './ten-auth-role';
 export * from './audit-trail';
 export * from './organization-permission';
 export * from './organization-role-template';

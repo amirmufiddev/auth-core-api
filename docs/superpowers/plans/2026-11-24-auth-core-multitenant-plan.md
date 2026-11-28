@@ -4,13 +4,13 @@
 
 **Goal:** Mengubah Ten Auth dari layanan Better Auth single-instance menjadi platform IAM multi-tenant terisolasi penuh (Fase 0–5) lengkap dengan 4-tier feature management terenkripsi, Portal Pelanggan, Operator Console, dan Hosted Tenant Auth Pages.
 
-**Architecture:** Satu deployment NestJS 11 + Fastify 5 dengan dua tahap resolusi tenant sebelum controller/handler: `FastifyAdapter({ rewriteUrl })` (sinkron sebelum routing `find-my-way` untuk melepas `/t/<slug>` pada `/t/<slug>/api/*`) dan callback `registerTenantResolverHook` (`onRequest` hook non-`async` yang mengikat `TenantContextStorage` ALS) untuk mengarahkan request ke `AuthRuntimeRegistry` (1 instance Platform + LRU cache Better Auth per `${tenantId}:${source}:${configVersion}:${catalogVersion}` berbagi satu PG pool & Redis client) dan modul bisnis SOLID (`tenant`, `feature-tier`, `billing`, `customer-portal`, `tenant-context`, `platform-console`). Frontend `auth-core-console` menyajikan 3 permukaan dalam satu aplikasi TanStack Router.
+**Architecture:** Satu deployment NestJS 11 + Fastify 5 dengan dua tahap resolusi tenant sebelum controller/handler: `FastifyAdapter({ rewriteUrl })` (sinkron sebelum routing `find-my-way` untuk melepas `/t/<slug>` pada `/t/<slug>/api/*`) dan callback `registerTenantResolverHook` (`onRequest` hook non-`async` yang mengikat `TenantContextStorage` ALS) untuk mengarahkan request ke `AuthRuntimeRegistry` (1 instance Platform + LRU cache Better Auth per `${tenantId}:${source}:${configVersion}:${catalogVersion}` berbagi satu PG pool & Redis client) dan modul bisnis SOLID (`tenant`, `feature-tier`, `billing`, `customer-portal`, `tenant-context`, `platform-console`). Frontend `ten-auth-console` menyajikan 3 permukaan dalam satu aplikasi TanStack Router.
 
 **Tech Stack:** TypeScript, NestJS 11, Fastify 5, Drizzle ORM, PostgreSQL, Redis (`ioredis`), Better Auth `^1.7.27`, `better-auth-multi-tenant`, Argon2, Node `node:crypto` (AES-256-GCM), Bun test runner, React 19, Vite, TanStack Router/Table/Query, Zod, Zustand.
 
-**Spec:** [2026-11-24-auth-core-multitenant-design.md](../specs/2026-11-24-auth-core-multitenant-design.md)
+**Spec:** [2026-11-24-ten-auth-multitenant-design.md](../specs/2026-11-24-ten-auth-multitenant-design.md)
 
-## Progress (ledger: `auth-core-api/.superpowers/sdd/progress.md`)
+## Progress (ledger: `ten-auth-api/.superpowers/sdd/progress.md`)
 
 | Status                               | Detail                                                                                                  |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
@@ -32,7 +32,7 @@
 - Isolasi OAuth 2.1 penuh: `oauth_client`, `oauth_access_token`, `oauth_refresh_token`, `oauth_consent` memiliki `tenant_id`, dan endpoint `authorize`/`token`/`consent`/`introspect`/`revoke` memblokir `oauth_client.tenantId !== tenantContext.tenantId`; child tables (`account`, `passkey`, `two_factor`, `member`, `invitation`, `organization_role`) ikut membawa `tenant_id` untuk kesiapan native RLS.
 - JWT Access Token TTL dikunci pendek (5–15 menit, max 900s); aksi finansial/sensitif POS wajib memverifikasi real-time ke `GET /api/context/session`.
 - Downgrade tier & disable fitur bersifat fail-closed non-destruktif; desain lama `plan: 'Pro'` pada `organization.metadata` dihapus total; `tenant.slug` immutable setelah dibuat; 15 reserved slugs (`auth`, `console`, `api`, `admin`, `www`, `t`, `app`, `docs`, `mail`, `status`, `oauth`, `sso`, `scim`, `billing`, `static`) ditolak `400`; request ke tenant `suspended` ditolak `403 TENANT_SUSPENDED`.
-- Verifikasi akhir wajib lulus: di `auth-core-api` (`bun test`, `bun run lint`, `bun run build`) dan di `auth-core-console` (`bun run typecheck`, `bun run lint`, `bun run test:routes`, `bun run build`).
+- Verifikasi akhir wajib lulus: di `ten-auth-api` (`bun test`, `bun run lint`, `bun run build`) dan di `ten-auth-console` (`bun run typecheck`, `bun run lint`, `bun run test:routes`, `bun run build`).
 
 ## Review Focus
 
@@ -50,17 +50,17 @@
 
 **Files:**
 
-- Modify: `auth-core-api/src/config/env.validation.ts:19-112`
-- Modify: `auth-core-api/.env.example:21-27`
-- Modify: `auth-core-api/.env:21-27`
-- Modify: `auth-core-api/package.json:25-31`
-- Modify: `auth-core-console/.env.example:1-6`
-- Modify: `auth-core-console/.env`
-- Test: `auth-core-api/src/config/env.validation.spec.ts`
+- Modify: `ten-auth-api/src/config/env.validation.ts:19-112`
+- Modify: `ten-auth-api/.env.example:21-27`
+- Modify: `ten-auth-api/.env:21-27`
+- Modify: `ten-auth-api/package.json:25-31`
+- Modify: `ten-auth-console/.env.example:1-6`
+- Modify: `ten-auth-console/.env`
+- Test: `ten-auth-api/src/config/env.validation.spec.ts`
 
 **Interfaces:**
 
-- Produces (`EnvConfig` additions in `auth-core-api/src/config/env.validation.ts`):
+- Produces (`EnvConfig` additions in `ten-auth-api/src/config/env.validation.ts`):
   - `BETTER_AUTH_PATH`: default `'/api/auth'`
   - `AUTH_CONFIG_ENCRYPTION_KEY`: `string` (optional at boot, default `''`)
   - `AUTH_CONFIG_ENCRYPTION_KEY_PREV`: `string` (optional at boot, default `''`)
@@ -94,22 +94,22 @@ describe('envSchema multi-tenant defaults', () => {
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/config/env.validation.spec.ts`
+Run: `cd ten-auth-api && bun test src/config/env.validation.spec.ts`
 Expected: FAIL because `BETTER_AUTH_PATH` defaults to `/v1/auth` and new env fields are missing.
 
 - [ ] **Step 3: Implement env schema updates and cleanup package.json**
 
-Perbarui `envSchema` di `auth-core-api/src/config/env.validation.ts` dengan default `BETTER_AUTH_PATH: '/api/auth'` serta field `AUTH_CONFIG_ENCRYPTION_KEY`, `AUTH_CONFIG_ENCRYPTION_KEY_PREV`, `TENANT_BASE_DOMAIN`, `PLATFORM_HOSTS`, `SOCIAL_CALLBACK_BASE_URL`, `AUTH_RUNTIME_LRU_MAX`. Samakan `.env`, `.env.example` di API & Console ke `/api/auth`, dan hapus script usang `db:seed:org-members` & `db:seed:org-invitations` dari `auth-core-api/package.json`.
+Perbarui `envSchema` di `ten-auth-api/src/config/env.validation.ts` dengan default `BETTER_AUTH_PATH: '/api/auth'` serta field `AUTH_CONFIG_ENCRYPTION_KEY`, `AUTH_CONFIG_ENCRYPTION_KEY_PREV`, `TENANT_BASE_DOMAIN`, `PLATFORM_HOSTS`, `SOCIAL_CALLBACK_BASE_URL`, `AUTH_RUNTIME_LRU_MAX`. Samakan `.env`, `.env.example` di API & Console ke `/api/auth`, dan hapus script usang `db:seed:org-members` & `db:seed:org-invitations` dari `ten-auth-api/package.json`.
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `cd auth-core-api && bun test src/config/env.validation.spec.ts`
+Run: `cd ten-auth-api && bun test src/config/env.validation.spec.ts`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/config/env.validation.ts auth-core-api/src/config/env.validation.spec.ts auth-core-api/.env.example auth-core-api/package.json auth-core-console/.env.example
+git add ten-auth-api/src/config/env.validation.ts ten-auth-api/src/config/env.validation.spec.ts ten-auth-api/.env.example ten-auth-api/package.json ten-auth-console/.env.example
 git commit -m "chore: align better-auth base path to /api/auth and add multitenant env config"
 ```
 
@@ -119,11 +119,11 @@ git commit -m "chore: align better-auth base path to /api/auth and add multitena
 
 **Files:**
 
-- Create: `auth-core-api/src/common/crypto/crypto.service.ts`
-- Create: `auth-core-api/src/common/crypto/crypto.module.ts`
-- Create: `auth-core-api/src/common/crypto/index.ts`
-- Modify: `auth-core-api/src/app.module.ts`
-- Test: `auth-core-api/src/common/crypto/crypto.service.spec.ts`
+- Create: `ten-auth-api/src/common/crypto/crypto.service.ts`
+- Create: `ten-auth-api/src/common/crypto/crypto.module.ts`
+- Create: `ten-auth-api/src/common/crypto/index.ts`
+- Modify: `ten-auth-api/src/app.module.ts`
+- Test: `ten-auth-api/src/common/crypto/crypto.service.spec.ts`
 
 **Interfaces:**
 
@@ -162,7 +162,7 @@ Tambahkan test di `crypto.service.spec.ts` **(Review Focus #2)**:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/common/crypto/crypto.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/common/crypto/crypto.service.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `CryptoService` & `@Global() CryptoModule`**
@@ -171,13 +171,13 @@ Implementasikan `CryptoService` memakai `node:crypto` (`aes-256-gcm`, 12-byte ra
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `cd auth-core-api && bun test src/common/crypto/crypto.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/common/crypto/crypto.service.spec.ts`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/common/crypto auth-core-api/src/app.module.ts
+git add ten-auth-api/src/common/crypto ten-auth-api/src/app.module.ts
 git commit -m "feat(crypto): add AES-256-GCM CryptoService with previous-key fallback rotation"
 ```
 
@@ -187,31 +187,31 @@ git commit -m "feat(crypto): add AES-256-GCM CryptoService with previous-key fal
 
 **Files:**
 
-- Create: `auth-core-api/src/database/schema/auth-tier.ts`
-- Create: `auth-core-api/src/database/schema/auth-feature.ts`
-- Create: `auth-core-api/src/database/schema/tenant.ts`
-- Create: `auth-core-api/src/database/schema/tenant-billing.ts`
-- Create: `auth-core-api/src/database/schema/tenant-auth-feature-config.ts`
-- Create: `auth-core-api/src/database/seeds/auth-tiers.seed.ts`
-- Modify: `auth-core-api/src/database/schema/auth-feature-config.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-user.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-session.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-account.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-passkey.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-two-factor.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-organization.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-member.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-invitation.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-oauth-provider.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-verification.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-api-key.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-device-code.ts`
-- Modify: `auth-core-api/src/database/schema/better-auth-sso.ts`
-- Modify: `auth-core-api/src/database/schema/audit-trail.ts`
-- Modify: `auth-core-api/src/database/schema/index.ts`
-- Modify: `auth-core-api/src/database/seed.ts`
-- Test: `auth-core-api/src/database/schema/multitenant-schema.spec.ts`
-- Test: `auth-core-api/src/database/seeds/auth-tiers.seed.spec.ts`
+- Create: `ten-auth-api/src/database/schema/auth-tier.ts`
+- Create: `ten-auth-api/src/database/schema/auth-feature.ts`
+- Create: `ten-auth-api/src/database/schema/tenant.ts`
+- Create: `ten-auth-api/src/database/schema/tenant-billing.ts`
+- Create: `ten-auth-api/src/database/schema/tenant-auth-feature-config.ts`
+- Create: `ten-auth-api/src/database/seeds/auth-tiers.seed.ts`
+- Modify: `ten-auth-api/src/database/schema/auth-feature-config.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-user.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-session.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-account.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-passkey.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-two-factor.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-organization.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-member.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-invitation.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-oauth-provider.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-verification.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-api-key.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-device-code.ts`
+- Modify: `ten-auth-api/src/database/schema/better-auth-sso.ts`
+- Modify: `ten-auth-api/src/database/schema/audit-trail.ts`
+- Modify: `ten-auth-api/src/database/schema/index.ts`
+- Modify: `ten-auth-api/src/database/seed.ts`
+- Test: `ten-auth-api/src/database/schema/multitenant-schema.spec.ts`
+- Test: `ten-auth-api/src/database/seeds/auth-tiers.seed.spec.ts`
 
 **Interfaces:**
 
@@ -228,22 +228,22 @@ Tulis `multitenant-schema.spec.ts` & `auth-tiers.seed.spec.ts`:
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `cd auth-core-api && bun test src/database/schema/multitenant-schema.spec.ts src/database/seeds/auth-tiers.seed.spec.ts`
+Run: `cd ten-auth-api && bun test src/database/schema/multitenant-schema.spec.ts src/database/seeds/auth-tiers.seed.spec.ts`
 Expected: FAIL because new tables, `tenantId` columns, and `authTiersSeeder` are missing.
 
 - [ ] **Step 3: Implement schemas, rebuild Drizzle baseline migration, register `authTiersSeeder`, and keep legacy callers compilable**
 
-Buat 5 file schema baru sesuai Spec §3.1, perbarui tabel eksisting sesuai Spec §3.2 (deklarasikan seluruh 6 partial unique index langsung di `better-auth-user.ts` menggunakan `uniqueIndex(...).on(...).where(sql\`...\`)`, tanpa edit manual SQL migrasi), buat `auth-tiers.seed.ts`dan daftarkan di`seed.ts`sebelum`adminSeeder`. Tambahkan penyesuaian kompilasi minimal sementara pada pemanggil eksisting (`auth-console.service.ts`dan`auth-feature-config.service.ts`) yang menyisipkan/membaca `organization.tenantId`dan`auth_feature_config`agar`bun run build`tetap hijau sebelum refactor Task 5 & Task 16. Hapus snapshot lama di`auth-core-api/drizzle/`dan jalankan`bun run db:generate`(verifikasi hasil SQL berisi`CREATE UNIQUE INDEX ... WHERE`).
+Buat 5 file schema baru sesuai Spec §3.1, perbarui tabel eksisting sesuai Spec §3.2 (deklarasikan seluruh 6 partial unique index langsung di `better-auth-user.ts` menggunakan `uniqueIndex(...).on(...).where(sql\`...\`)`, tanpa edit manual SQL migrasi), buat `auth-tiers.seed.ts`dan daftarkan di`seed.ts`sebelum`adminSeeder`. Tambahkan penyesuaian kompilasi minimal sementara pada pemanggil eksisting (`auth-console.service.ts`dan`auth-feature-config.service.ts`) yang menyisipkan/membaca `organization.tenantId`dan`auth_feature_config`agar`bun run build`tetap hijau sebelum refactor Task 5 & Task 16. Hapus snapshot lama di`ten-auth-api/drizzle/`dan jalankan`bun run db:generate`(verifikasi hasil SQL berisi`CREATE UNIQUE INDEX ... WHERE`).
 
 - [ ] **Step 4: Run tests & build to verify schema compiles**
 
-Run: `cd auth-core-api && bun test src/database/schema/multitenant-schema.spec.ts src/database/seeds/auth-tiers.seed.spec.ts && bun run build`
+Run: `cd ten-auth-api && bun test src/database/schema/multitenant-schema.spec.ts src/database/seeds/auth-tiers.seed.spec.ts && bun run build`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/database/schema auth-core-api/src/database/seeds auth-core-api/src/database/seed.ts auth-core-api/drizzle
+git add ten-auth-api/src/database/schema ten-auth-api/src/database/seeds ten-auth-api/src/database/seed.ts ten-auth-api/drizzle
 git commit -m "feat(db): define multi-tenant schema with TS partial unique indexes, baseline migration, and auth-tiers seed"
 ```
 
@@ -253,15 +253,15 @@ git commit -m "feat(db): define multi-tenant schema with TS partial unique index
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/rbac/decorators/require-platform-permission.decorator.ts`
-- Create: `auth-core-api/src/modules/rbac/guards/platform-permission.guard.ts`
-- Modify: `auth-core-api/src/modules/rbac/decorators/index.ts`
-- Modify: `auth-core-api/src/modules/rbac/rbac.module.ts`
-- Modify: `auth-core-api/src/modules/auth-console/services/auth-console.service.ts:308-346,667-864,948-1009,1208-1402`
-- Modify: `auth-core-api/src/modules/auth-console/dto/auth-console.dto.ts`
-- Modify: `auth-core-console/src/features/organizations/OrganizationsPage.tsx`
-- Modify: `auth-core-console/src/components/better-auth/organization/CreateOrganizationDialog.tsx`
-- Test: `auth-core-api/src/modules/rbac/guards/platform-permission.guard.spec.ts`
+- Create: `ten-auth-api/src/modules/rbac/decorators/require-platform-permission.decorator.ts`
+- Create: `ten-auth-api/src/modules/rbac/guards/platform-permission.guard.ts`
+- Modify: `ten-auth-api/src/modules/rbac/decorators/index.ts`
+- Modify: `ten-auth-api/src/modules/rbac/rbac.module.ts`
+- Modify: `ten-auth-api/src/modules/auth-console/services/auth-console.service.ts:308-346,667-864,948-1009,1208-1402`
+- Modify: `ten-auth-api/src/modules/auth-console/dto/auth-console.dto.ts`
+- Modify: `ten-auth-console/src/features/organizations/OrganizationsPage.tsx`
+- Modify: `ten-auth-console/src/components/better-auth/organization/CreateOrganizationDialog.tsx`
+- Test: `ten-auth-api/src/modules/rbac/guards/platform-permission.guard.spec.ts`
 
 **Interfaces:**
 
@@ -282,7 +282,7 @@ Tulis test `platform-permission.guard.spec.ts`:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/rbac/guards/platform-permission.guard.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/rbac/guards/platform-permission.guard.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement guard & patch IDOR/secret bugs**
@@ -296,13 +296,13 @@ Implementasikan `PlatformPermissionGuard` membaca `ten_auth_role.permissions`. D
 
 - [ ] **Step 4: Run tests & lint to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/rbac/guards/platform-permission.guard.spec.ts && bun run lint`
+Run: `cd ten-auth-api && bun test src/modules/rbac/guards/platform-permission.guard.spec.ts && bun run lint`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/rbac auth-core-api/src/modules/auth-console auth-core-console/src
+git add ten-auth-api/src/modules/rbac ten-auth-api/src/modules/auth-console ten-auth-console/src
 git commit -m "fix(security): enforce platform RBAC guard, fix org IDOR, remove legacy Pro org plan"
 ```
 
@@ -312,21 +312,21 @@ git commit -m "fix(security): enforce platform RBAC guard, fix org IDOR, remove 
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/platform-console/interfaces/platform-console-repositories.interface.ts`
-- Create: `auth-core-api/src/modules/platform-console/repositories/platform-user.repository.ts`
-- Create: `auth-core-api/src/modules/platform-console/repositories/platform-session.repository.ts`
-- Create: `auth-core-api/src/modules/platform-console/repositories/platform-audit.repository.ts`
-- Create: `auth-core-api/src/modules/platform-console/services/platform-users.service.ts`
-- Create: `auth-core-api/src/modules/platform-console/services/platform-roles.service.ts`
-- Create: `auth-core-api/src/modules/platform-console/services/platform-sessions.service.ts`
-- Create: `auth-core-api/src/modules/platform-console/services/platform-audit.service.ts`
-- Create: `auth-core-api/src/modules/platform-console/services/platform-metrics.service.ts`
-- Create: `auth-core-api/src/modules/platform-console/controllers/platform-console.controller.ts`
-- Create: `auth-core-api/src/modules/platform-console/platform-console.module.ts`
-- Create: `auth-core-api/src/modules/platform-console/index.ts`
-- Modify: `auth-core-api/src/app.module.ts`
-- Delete (after wiring): `auth-core-api/src/modules/auth-console/services/auth-console.service.ts`
-- Test: `auth-core-api/src/modules/platform-console/services/platform-users.service.spec.ts`
+- Create: `ten-auth-api/src/modules/platform-console/interfaces/platform-console-repositories.interface.ts`
+- Create: `ten-auth-api/src/modules/platform-console/repositories/platform-user.repository.ts`
+- Create: `ten-auth-api/src/modules/platform-console/repositories/platform-session.repository.ts`
+- Create: `ten-auth-api/src/modules/platform-console/repositories/platform-audit.repository.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-users.service.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-roles.service.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-sessions.service.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-audit.service.ts`
+- Create: `ten-auth-api/src/modules/platform-console/services/platform-metrics.service.ts`
+- Create: `ten-auth-api/src/modules/platform-console/controllers/platform-console.controller.ts`
+- Create: `ten-auth-api/src/modules/platform-console/platform-console.module.ts`
+- Create: `ten-auth-api/src/modules/platform-console/index.ts`
+- Modify: `ten-auth-api/src/app.module.ts`
+- Delete (after wiring): `ten-auth-api/src/modules/auth-console/services/auth-console.service.ts`
+- Test: `ten-auth-api/src/modules/platform-console/services/platform-users.service.spec.ts`
 
 **Interfaces:**
 
@@ -360,7 +360,7 @@ Tulis `platform-users.service.spec.ts` dengan mock `IPlatformUserRepository` mem
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/platform-console/services/platform-users.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/platform-console/services/platform-users.service.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `platform-console` SOLID module**
@@ -369,13 +369,13 @@ Pecah seluruh endpoint `/api/tenauth/*` dari `AuthConsoleService` ke service ter
 
 - [ ] **Step 4: Run tests, lint, and build to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/platform-console/ && bun run lint && bun run build`
+Run: `cd ten-auth-api && bun test src/modules/platform-console/ && bun run lint && bun run build`
 Expected: PASS, 0 errors.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/platform-console auth-core-api/src/app.module.ts
+git add ten-auth-api/src/modules/platform-console ten-auth-api/src/app.module.ts
 git commit -m "refactor(platform-console): split monolithic auth-console into SOLID services with DB pagination"
 ```
 
@@ -387,22 +387,22 @@ git commit -m "refactor(platform-console): split monolithic auth-console into SO
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/tenant/interfaces/tenant-repository.interface.ts`
-- Create: `auth-core-api/src/modules/tenant/repositories/tenant.repository.ts`
-- Create: `auth-core-api/src/modules/tenant/services/tenant.service.ts`
-- Create: `auth-core-api/src/modules/tenant/controllers/operator-tenant.controller.ts`
-- Create: `auth-core-api/src/modules/tenant/dto/tenant.dto.ts`
-- Create: `auth-core-api/src/modules/tenant/tenant.module.ts`
-- Create: `auth-core-api/src/modules/tenant/index.ts`
-- Create: `auth-core-api/src/modules/billing/interfaces/billing-repository.interface.ts`
-- Create: `auth-core-api/src/modules/billing/repositories/billing.repository.ts`
-- Create: `auth-core-api/src/modules/billing/services/billing.service.ts`
-- Create: `auth-core-api/src/modules/billing/controllers/operator-billing.controller.ts`
-- Create: `auth-core-api/src/modules/billing/dto/billing.dto.ts`
-- Create: `auth-core-api/src/modules/billing/billing.module.ts`
-- Create: `auth-core-api/src/modules/billing/index.ts`
-- Modify: `auth-core-api/src/app.module.ts`
-- Test: `auth-core-api/src/modules/tenant/services/tenant.service.spec.ts`
+- Create: `ten-auth-api/src/modules/tenant/interfaces/tenant-repository.interface.ts`
+- Create: `ten-auth-api/src/modules/tenant/repositories/tenant.repository.ts`
+- Create: `ten-auth-api/src/modules/tenant/services/tenant.service.ts`
+- Create: `ten-auth-api/src/modules/tenant/controllers/operator-tenant.controller.ts`
+- Create: `ten-auth-api/src/modules/tenant/dto/tenant.dto.ts`
+- Create: `ten-auth-api/src/modules/tenant/tenant.module.ts`
+- Create: `ten-auth-api/src/modules/tenant/index.ts`
+- Create: `ten-auth-api/src/modules/billing/interfaces/billing-repository.interface.ts`
+- Create: `ten-auth-api/src/modules/billing/repositories/billing.repository.ts`
+- Create: `ten-auth-api/src/modules/billing/services/billing.service.ts`
+- Create: `ten-auth-api/src/modules/billing/controllers/operator-billing.controller.ts`
+- Create: `ten-auth-api/src/modules/billing/dto/billing.dto.ts`
+- Create: `ten-auth-api/src/modules/billing/billing.module.ts`
+- Create: `ten-auth-api/src/modules/billing/index.ts`
+- Modify: `ten-auth-api/src/app.module.ts`
+- Test: `ten-auth-api/src/modules/tenant/services/tenant.service.spec.ts`
 
 **Interfaces:**
 
@@ -457,7 +457,7 @@ Tambahkan unit test di `tenant.service.spec.ts`:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/tenant/services/tenant.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/tenant/services/tenant.service.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `TenantModule` & `BillingModule`**
@@ -466,13 +466,13 @@ Implementasikan `TenantService`, `TenantRepository`, `OperatorTenantController` 
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/tenant/ src/modules/billing/`
+Run: `cd ten-auth-api && bun test src/modules/tenant/ src/modules/billing/`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/tenant auth-core-api/src/modules/billing auth-core-api/src/app.module.ts
+git add ten-auth-api/src/modules/tenant ten-auth-api/src/modules/billing ten-auth-api/src/app.module.ts
 git commit -m "feat(tenant,billing): add SOLID tenant module with immutable/reserved slugs and billing ledger"
 ```
 
@@ -482,16 +482,16 @@ git commit -m "feat(tenant,billing): add SOLID tenant module with immutable/rese
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/customer-portal/guards/tenant-owner.guard.ts`
-- Create: `auth-core-api/src/modules/customer-portal/interfaces/portal-oauth-client-repository.interface.ts`
-- Create: `auth-core-api/src/modules/customer-portal/repositories/portal-oauth-client.repository.ts`
-- Create: `auth-core-api/src/modules/customer-portal/services/customer-portal.service.ts`
-- Create: `auth-core-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
-- Create: `auth-core-api/src/modules/customer-portal/dto/customer-portal.dto.ts`
-- Create: `auth-core-api/src/modules/customer-portal/customer-portal.module.ts`
-- Create: `auth-core-api/src/modules/customer-portal/index.ts`
-- Modify: `auth-core-api/src/app.module.ts`
-- Test: `auth-core-api/src/modules/customer-portal/services/customer-portal.service.spec.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/guards/tenant-owner.guard.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/interfaces/portal-oauth-client-repository.interface.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/repositories/portal-oauth-client.repository.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/services/customer-portal.service.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/dto/customer-portal.dto.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/customer-portal.module.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/index.ts`
+- Modify: `ten-auth-api/src/app.module.ts`
+- Test: `ten-auth-api/src/modules/customer-portal/services/customer-portal.service.spec.ts`
 
 **Interfaces:**
 
@@ -507,7 +507,7 @@ Tulis `customer-portal.service.spec.ts`:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/customer-portal/services/customer-portal.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/customer-portal/services/customer-portal.service.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `CustomerPortalModule`**
@@ -516,13 +516,13 @@ Implementasikan `TenantOwnerGuard`, `PortalOAuthClientRepository`, `CustomerPort
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/customer-portal/`
+Run: `cd ten-auth-api && bun test src/modules/customer-portal/`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/customer-portal auth-core-api/src/app.module.ts
+git add ten-auth-api/src/modules/customer-portal ten-auth-api/src/app.module.ts
 git commit -m "feat(portal): add customer portal API for tenant and tenant-scoped OAuth clients"
 ```
 
@@ -532,16 +532,16 @@ git commit -m "feat(portal): add customer portal API for tenant and tenant-scope
 
 **Files:**
 
-- Create: `auth-core-console/src/api/tenant-service.ts`
-- Create: `auth-core-console/src/features/admin-tenants/AdminTenantsPage.tsx`
-- Create: `auth-core-console/src/features/admin-billing/AdminBillingPage.tsx`
-- Create: `auth-core-console/src/features/portal/PortalTenantsPage.tsx`
-- Create: `auth-core-console/src/features/portal/PortalTenantDetailPage.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/admin-tenants.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/admin-billing.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/index.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/tenants/$tenantId.tsx`
-- Modify: `auth-core-console/src/config/menus.ts`
+- Create: `ten-auth-console/src/api/tenant-service.ts`
+- Create: `ten-auth-console/src/features/admin-tenants/AdminTenantsPage.tsx`
+- Create: `ten-auth-console/src/features/admin-billing/AdminBillingPage.tsx`
+- Create: `ten-auth-console/src/features/portal/PortalTenantsPage.tsx`
+- Create: `ten-auth-console/src/features/portal/PortalTenantDetailPage.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/admin-tenants.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/admin-billing.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/index.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/tenants/$tenantId.tsx`
+- Modify: `ten-auth-console/src/config/menus.ts`
 
 **Interfaces:**
 
@@ -549,11 +549,11 @@ git commit -m "feat(portal): add customer portal API for tenant and tenant-scope
 
 - [ ] **Step 1: Write route registration / UI smoke check**
 
-Tambahkan route baru ke expected paths di `auth-core-console/scripts/routes.test.mjs` agar gagal sebelum route & menu dibuat.
+Tambahkan route baru ke expected paths di `ten-auth-console/scripts/routes.test.mjs` agar gagal sebelum route & menu dibuat.
 
 - [ ] **Step 2: Run test:routes to verify it fails**
 
-Run: `cd auth-core-console && bun run test:routes`
+Run: `cd ten-auth-console && bun run test:routes`
 Expected: FAIL because new routes and menu entries are missing.
 
 - [ ] **Step 3: Implement Portal Pelanggan & Operator Tenants/Billing UI**
@@ -562,13 +562,13 @@ Gunakan komponen UI eksisting di `components/ui/*` + TanStack Table + React Hook
 
 - [ ] **Step 4: Verify TypeScript, lint, routes, and build**
 
-Run: `cd auth-core-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
+Run: `cd ten-auth-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
 Expected: PASS with 0 errors.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-console/src auth-core-console/scripts/routes.test.mjs
+git add ten-auth-console/src ten-auth-console/scripts/routes.test.mjs
 git commit -m "feat(console): add operator tenants/billing pages and customer tenant portal"
 ```
 
@@ -580,14 +580,14 @@ git commit -m "feat(console): add operator tenants/billing pages and customer te
 
 **Files:**
 
-- Modify: `auth-core-api/package.json` (install `better-auth-multi-tenant`)
-- Create: `auth-core-api/src/modules/tenant/context/tenant-context.storage.ts`
-- Create: `auth-core-api/src/modules/tenant/hooks/register-tenant-resolver.hook.ts`
-- Create: `auth-core-api/src/modules/auth/multi-tenant/tenant-auth-hooks.ts`
-- Modify: `auth-core-api/src/main.ts` (pasang `rewriteUrl: createTenantRewriteUrl()` pada `new FastifyAdapter({ ... })` dan daftarkan `registerTenantResolverHook(app, ...)` sebelum `app.listen`)
-- Modify: `auth-core-api/src/modules/auth/auth.ts`
-- Test: `auth-core-api/src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts`
-- Test: `auth-core-api/src/modules/auth/multi-tenant/tenant-auth-hooks.spec.ts`
+- Modify: `ten-auth-api/package.json` (install `better-auth-multi-tenant`)
+- Create: `ten-auth-api/src/modules/tenant/context/tenant-context.storage.ts`
+- Create: `ten-auth-api/src/modules/tenant/hooks/register-tenant-resolver.hook.ts`
+- Create: `ten-auth-api/src/modules/auth/multi-tenant/tenant-auth-hooks.ts`
+- Modify: `ten-auth-api/src/main.ts` (pasang `rewriteUrl: createTenantRewriteUrl()` pada `new FastifyAdapter({ ... })` dan daftarkan `registerTenantResolverHook(app, ...)` sebelum `app.listen`)
+- Modify: `ten-auth-api/src/modules/auth/auth.ts`
+- Test: `ten-auth-api/src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts`
+- Test: `ten-auth-api/src/modules/auth/multi-tenant/tenant-auth-hooks.spec.ts`
 
 **Interfaces:**
 
@@ -634,7 +634,7 @@ Tulis `register-tenant-resolver.hook.spec.ts` & `tenant-auth-hooks.spec.ts`:
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `cd auth-core-api && bun test src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts src/modules/auth/multi-tenant/tenant-auth-hooks.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts src/modules/auth/multi-tenant/tenant-auth-hooks.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement Fastify 5 `rewriteUrl` + callback `onRequest`, `better-auth-multi-tenant`, cookie scoping & OAuth 2.1 guard**
@@ -643,13 +643,13 @@ Install `better-auth-multi-tenant`, implementasikan `createTenantRewriteUrl` (me
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/tenant/hooks/ src/modules/auth/multi-tenant/`
+Run: `cd ten-auth-api && bun test src/modules/tenant/hooks/ src/modules/auth/multi-tenant/`
 Expected: PASS (termasuk routing `/t/:slug/api/*` tanpa 404 & concurrent parallel test 2 tenant).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/package.json auth-core-api/bun.lock auth-core-api/src/main.ts auth-core-api/src/modules/tenant auth-core-api/src/modules/auth
+git add ten-auth-api/package.json ten-auth-api/bun.lock ten-auth-api/src/main.ts ten-auth-api/src/modules/tenant ten-auth-api/src/modules/auth
 git commit -m "feat(auth,tenant): add Fastify 5 rewriteUrl + callback onRequest ALS resolver, path cookies, and OAuth guard"
 ```
 
@@ -659,10 +659,10 @@ git commit -m "feat(auth,tenant): add Fastify 5 rewriteUrl + callback onRequest 
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/auth/auth-runtime.registry.ts`
-- Modify: `auth-core-api/src/modules/auth/auth.module.ts`
-- Modify: `auth-core-api/src/modules/auth/index.ts`
-- Test: `auth-core-api/src/modules/auth/auth-runtime.registry.spec.ts`
+- Create: `ten-auth-api/src/modules/auth/auth-runtime.registry.ts`
+- Modify: `ten-auth-api/src/modules/auth/auth.module.ts`
+- Modify: `ten-auth-api/src/modules/auth/index.ts`
+- Test: `ten-auth-api/src/modules/auth/auth-runtime.registry.spec.ts`
 
 **Interfaces:**
 
@@ -692,7 +692,7 @@ Tulis `auth-runtime.registry.spec.ts` **(Review Focus #2)**:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/auth/auth-runtime.registry.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/auth/auth-runtime.registry.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `AuthRuntimeRegistry` & Redis Pub/Sub invalidation**
@@ -701,13 +701,13 @@ Implementasikan `AuthRuntimeRegistry` (pengganti `AuthRuntimeHolder` tunggal) de
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/auth/auth-runtime.registry.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/auth/auth-runtime.registry.spec.ts`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/auth
+git add ten-auth-api/src/modules/auth
 git commit -m "feat(auth): replace AuthRuntimeHolder with source-scoped shared-pool AuthRuntimeRegistry"
 ```
 
@@ -717,12 +717,12 @@ git commit -m "feat(auth): replace AuthRuntimeHolder with source-scoped shared-p
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/customer-portal/services/portal-tenant-users.service.ts`
-- Modify: `auth-core-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
-- Modify: `auth-core-console/src/api/tenant-service.ts`
-- Create: `auth-core-console/src/features/portal/PortalTenantUsersTab.tsx`
-- Modify: `auth-core-console/src/features/portal/PortalTenantDetailPage.tsx`
-- Test: `auth-core-api/src/modules/customer-portal/services/portal-tenant-users.service.spec.ts`
+- Create: `ten-auth-api/src/modules/customer-portal/services/portal-tenant-users.service.ts`
+- Modify: `ten-auth-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
+- Modify: `ten-auth-console/src/api/tenant-service.ts`
+- Create: `ten-auth-console/src/features/portal/PortalTenantUsersTab.tsx`
+- Modify: `ten-auth-console/src/features/portal/PortalTenantDetailPage.tsx`
+- Test: `ten-auth-api/src/modules/customer-portal/services/portal-tenant-users.service.spec.ts`
 
 **Interfaces:**
 
@@ -734,7 +734,7 @@ Tulis `portal-tenant-users.service.spec.ts` memverifikasi bahwa user milik `ten_
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/customer-portal/services/portal-tenant-users.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/customer-portal/services/portal-tenant-users.service.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement tenant-scoped user listing API & Console tab**
@@ -743,13 +743,13 @@ Implementasikan repository query DB-level `WHERE tenant_id = :tenantId` dengan `
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/customer-portal/`
+Run: `cd ten-auth-api && bun test src/modules/customer-portal/`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/customer-portal auth-core-console/src
+git add ten-auth-api/src/modules/customer-portal ten-auth-console/src
 git commit -m "feat(portal): add strictly isolated per-tenant user listing API and UI"
 ```
 
@@ -761,14 +761,14 @@ git commit -m "feat(portal): add strictly isolated per-tenant user listing API a
 
 **Files:**
 
-- Modify: `auth-core-api/src/modules/auth/organization-access.ts`
-- Modify: `auth-core-api/src/shared/database/rls-context.ts`
-- Modify: `auth-core-api/src/shared/database/rls.interceptor.ts`
-- Modify: `auth-core-api/src/modules/auth/auth.ts` (hooks `organization`: inject & propagasi `tenantId` ke `organization`, `member`, `invitation`, `organization_role`, serta validasi `beforeSetActiveOrganization`)
-- Create: `auth-core-api/src/modules/customer-portal/services/portal-tenant-orgs.service.ts`
-- Modify: `auth-core-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
-- Test: `auth-core-api/src/shared/database/rls.interceptor.spec.ts`
-- Test: `auth-core-api/src/modules/auth/organization-access.spec.ts`
+- Modify: `ten-auth-api/src/modules/auth/organization-access.ts`
+- Modify: `ten-auth-api/src/shared/database/rls-context.ts`
+- Modify: `ten-auth-api/src/shared/database/rls.interceptor.ts`
+- Modify: `ten-auth-api/src/modules/auth/auth.ts` (hooks `organization`: inject & propagasi `tenantId` ke `organization`, `member`, `invitation`, `organization_role`, serta validasi `beforeSetActiveOrganization`)
+- Create: `ten-auth-api/src/modules/customer-portal/services/portal-tenant-orgs.service.ts`
+- Modify: `ten-auth-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
+- Test: `ten-auth-api/src/shared/database/rls.interceptor.spec.ts`
+- Test: `ten-auth-api/src/modules/auth/organization-access.spec.ts`
 
 **Interfaces:**
 
@@ -793,7 +793,7 @@ git commit -m "feat(portal): add strictly isolated per-tenant user listing API a
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `cd auth-core-api && bun test src/modules/auth/organization-access.spec.ts src/shared/database/rls.interceptor.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/auth/organization-access.spec.ts src/shared/database/rls.interceptor.spec.ts`
 Expected: FAIL on new assertions.
 
 - [ ] **Step 3: Implement org tenant scoping, child `tenantId` propagation, `RlsContext` update, and portal org listing**
@@ -802,13 +802,13 @@ Perbarui `organization-access.ts`, `RlsContext`, `RlsInterceptor`, hook `organiz
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/auth/organization-access.spec.ts src/shared/database/rls.interceptor.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/auth/organization-access.spec.ts src/shared/database/rls.interceptor.spec.ts`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/auth auth-core-api/src/shared/database auth-core-api/src/modules/customer-portal
+git add ten-auth-api/src/modules/auth ten-auth-api/src/shared/database ten-auth-api/src/modules/customer-portal
 git commit -m "feat(org): scope organizations and org child tables to tenant_id with cross-tenant guard"
 ```
 
@@ -818,15 +818,15 @@ git commit -m "feat(org): scope organizations and org child tables to tenant_id 
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/tenant-context/guards/tenant-api-or-bearer.guard.ts`
-- Create: `auth-core-api/src/modules/tenant-context/services/tenant-context.service.ts`
-- Create: `auth-core-api/src/modules/tenant-context/controllers/tenant-context.controller.ts`
-- Create: `auth-core-api/src/modules/tenant-context/dto/tenant-context.dto.ts`
-- Create: `auth-core-api/src/modules/tenant-context/tenant-context.module.ts`
-- Create: `auth-core-api/src/modules/tenant-context/index.ts`
-- Modify: `auth-core-api/src/modules/auth/auth.ts` (`customSession` / OIDC claims hook untuk `tenant_id`, `active_organization_id`, `org_role`, `org_permissions` & kunci TTL access token ≤ 900s)
-- Modify: `auth-core-api/src/app.module.ts`
-- Test: `auth-core-api/src/modules/tenant-context/services/tenant-context.service.spec.ts`
+- Create: `ten-auth-api/src/modules/tenant-context/guards/tenant-api-or-bearer.guard.ts`
+- Create: `ten-auth-api/src/modules/tenant-context/services/tenant-context.service.ts`
+- Create: `ten-auth-api/src/modules/tenant-context/controllers/tenant-context.controller.ts`
+- Create: `ten-auth-api/src/modules/tenant-context/dto/tenant-context.dto.ts`
+- Create: `ten-auth-api/src/modules/tenant-context/tenant-context.module.ts`
+- Create: `ten-auth-api/src/modules/tenant-context/index.ts`
+- Modify: `ten-auth-api/src/modules/auth/auth.ts` (`customSession` / OIDC claims hook untuk `tenant_id`, `active_organization_id`, `org_role`, `org_permissions` & kunci TTL access token ≤ 900s)
+- Modify: `ten-auth-api/src/app.module.ts`
+- Test: `ten-auth-api/src/modules/tenant-context/services/tenant-context.service.spec.ts`
 
 **Interfaces:**
 
@@ -852,7 +852,7 @@ Tulis `tenant-context.service.spec.ts`:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/modules/tenant-context/services/tenant-context.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/tenant-context/services/tenant-context.service.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `TenantContextModule` & OIDC/JWT custom claims**
@@ -861,13 +861,13 @@ Implementasikan `TenantApiOrBearerGuard`, `TenantContextService`, dan `TenantCon
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/tenant-context/`
+Run: `cd ten-auth-api && bun test src/modules/tenant-context/`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/tenant-context auth-core-api/src/modules/auth/auth.ts auth-core-api/src/app.module.ts
+git add ten-auth-api/src/modules/tenant-context ten-auth-api/src/modules/auth/auth.ts ten-auth-api/src/app.module.ts
 git commit -m "feat(pos-integration): add short-TTL OIDC tenant claims, real-time TenantContext API, and Tenant API Key guard"
 ```
 
@@ -877,13 +877,13 @@ git commit -m "feat(pos-integration): add short-TTL OIDC tenant claims, real-tim
 
 **Files:**
 
-- Create: `auth-core-console/src/features/portal/PortalTenantOrgsTab.tsx`
-- Create: `auth-core-console/src/features/auth/ConsentPage.tsx`
-- Create: `auth-core-console/src/features/auth/AcceptInvitationPage.tsx`
-- Create: `auth-core-console/src/routes/_auth/consent.tsx`
-- Create: `auth-core-console/src/routes/_auth/auth/accept-invitation.tsx`
-- Modify: `auth-core-console/src/features/portal/PortalTenantDetailPage.tsx`
-- Modify: `auth-core-console/scripts/routes.test.mjs`
+- Create: `ten-auth-console/src/features/portal/PortalTenantOrgsTab.tsx`
+- Create: `ten-auth-console/src/features/auth/ConsentPage.tsx`
+- Create: `ten-auth-console/src/features/auth/AcceptInvitationPage.tsx`
+- Create: `ten-auth-console/src/routes/_auth/consent.tsx`
+- Create: `ten-auth-console/src/routes/_auth/auth/accept-invitation.tsx`
+- Modify: `ten-auth-console/src/features/portal/PortalTenantDetailPage.tsx`
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
 
 - [ ] **Step 1: Add expected routes to `routes.test.mjs`**
 
@@ -891,7 +891,7 @@ Tambahkan `/consent` dan `/auth/accept-invitation` ke `routes.test.mjs`.
 
 - [ ] **Step 2: Run test:routes to verify it fails**
 
-Run: `cd auth-core-console && bun run test:routes`
+Run: `cd ten-auth-console && bun run test:routes`
 Expected: FAIL.
 
 - [ ] **Step 3: Implement `/consent`, `/auth/accept-invitation`, dan tab Organizations pada Portal Tenant**
@@ -900,13 +900,13 @@ Gunakan `authClient.oauth2.consent(...)` dan `authClient.organization.acceptInvi
 
 - [ ] **Step 4: Verify typecheck, lint, test:routes, and build**
 
-Run: `cd auth-core-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
+Run: `cd ten-auth-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-console/src auth-core-console/scripts/routes.test.mjs
+git add ten-auth-console/src ten-auth-console/scripts/routes.test.mjs
 git commit -m "feat(console): add OAuth consent, accept-invitation routes, and tenant orgs portal tab"
 ```
 
@@ -918,9 +918,9 @@ git commit -m "feat(console): add OAuth consent, accept-invitation routes, and t
 
 **Files:**
 
-- Create: `auth-core-api/src/database/seeds/feature-tier.seed.ts`
-- Modify: `auth-core-api/src/database/seed.ts:1-10`
-- Test: `auth-core-api/src/database/seeds/feature-tier.seed.spec.ts`
+- Create: `ten-auth-api/src/database/seeds/feature-tier.seed.ts`
+- Modify: `ten-auth-api/src/database/seed.ts:1-10`
+- Test: `ten-auth-api/src/database/seeds/feature-tier.seed.spec.ts`
 
 **Interfaces:**
 
@@ -936,7 +936,7 @@ Tulis `feature-tier.seed.spec.ts` memverifikasi:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd auth-core-api && bun test src/database/seeds/feature-tier.seed.spec.ts`
+Run: `cd ten-auth-api && bun test src/database/seeds/feature-tier.seed.spec.ts`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `feature-tier.seed.ts` & register in `seed.ts`**
@@ -945,13 +945,13 @@ Buat `featureTierSeeder` idempotent (upsert `auth_features` & `auth_tier_feature
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/database/seeds/feature-tier.seed.spec.ts src/database/seed.spec.ts`
+Run: `cd ten-auth-api && bun test src/database/seeds/feature-tier.seed.spec.ts src/database/seed.spec.ts`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/database/seeds auth-core-api/src/database/seed.ts
+git add ten-auth-api/src/database/seeds ten-auth-api/src/database/seed.ts
 git commit -m "feat(seed): add feature-tier seeder with 54 features and PRD tier matrix"
 ```
 
@@ -961,20 +961,20 @@ git commit -m "feat(seed): add feature-tier seeder with 54 features and PRD tier
 
 **Files:**
 
-- Create: `auth-core-api/src/modules/feature-tier/interfaces/feature-tier-repository.interface.ts`
-- Create: `auth-core-api/src/modules/feature-tier/repositories/feature-tier.repository.ts`
-- Create: `auth-core-api/src/modules/feature-tier/services/feature-catalog.service.ts`
-- Create: `auth-core-api/src/modules/feature-tier/services/feature-resolution.service.ts`
-- Create: `auth-core-api/src/modules/feature-tier/services/tenant-feature-config.service.ts`
-- Create: `auth-core-api/src/modules/feature-tier/controllers/operator-feature-tier.controller.ts`
-- Create: `auth-core-api/src/modules/feature-tier/dto/feature-tier.dto.ts`
-- Create: `auth-core-api/src/modules/feature-tier/feature-tier.module.ts`
-- Create: `auth-core-api/src/modules/feature-tier/index.ts`
-- Modify: `auth-core-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
-- Modify: `auth-core-api/src/modules/auth/auth.ts` (baca `secrets` terdekripsi + **no env fallback untuk tenant**)
-- Modify: `auth-core-api/src/app.module.ts`
-- Test: `auth-core-api/src/modules/feature-tier/services/feature-resolution.service.spec.ts`
-- Test: `auth-core-api/src/modules/feature-tier/services/tenant-feature-config.service.spec.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/interfaces/feature-tier-repository.interface.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/repositories/feature-tier.repository.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/services/feature-catalog.service.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/services/feature-resolution.service.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/services/tenant-feature-config.service.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/controllers/operator-feature-tier.controller.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/dto/feature-tier.dto.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/feature-tier.module.ts`
+- Create: `ten-auth-api/src/modules/feature-tier/index.ts`
+- Modify: `ten-auth-api/src/modules/customer-portal/controllers/customer-portal.controller.ts`
+- Modify: `ten-auth-api/src/modules/auth/auth.ts` (baca `secrets` terdekripsi + **no env fallback untuk tenant**)
+- Modify: `ten-auth-api/src/app.module.ts`
+- Test: `ten-auth-api/src/modules/feature-tier/services/feature-resolution.service.spec.ts`
+- Test: `ten-auth-api/src/modules/feature-tier/services/tenant-feature-config.service.spec.ts`
 
 **Interfaces:**
 
@@ -1016,7 +1016,7 @@ git commit -m "feat(seed): add feature-tier seeder with 54 features and PRD tier
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `cd auth-core-api && bun test src/modules/feature-tier/`
+Run: `cd ten-auth-api && bun test src/modules/feature-tier/`
 Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement `FeatureTierModule` & wire to `auth.ts` + `AuthRuntimeRegistry`**
@@ -1025,13 +1025,13 @@ Implementasikan repository, 3 service ≤300 baris, controller operator (`/api/a
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/feature-tier/ src/modules/auth/`
+Run: `cd ten-auth-api && bun test src/modules/feature-tier/ src/modules/auth/`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/feature-tier auth-core-api/src/modules/customer-portal auth-core-api/src/modules/auth auth-core-api/src/app.module.ts
+git add ten-auth-api/src/modules/feature-tier ten-auth-api/src/modules/customer-portal ten-auth-api/src/modules/auth ten-auth-api/src/app.module.ts
 git commit -m "feat(feature-tier): implement 4-layer feature catalog, O(1) catalogVersion, encrypted secrets, and fail-closed resolver"
 ```
 
@@ -1041,14 +1041,14 @@ git commit -m "feat(feature-tier): implement 4-layer feature catalog, O(1) catal
 
 **Files:**
 
-- Create: `auth-core-console/src/api/feature-tier-service.ts`
-- Create: `auth-core-console/src/features/admin-tiers/AdminFeatureTierMatrixPage.tsx`
-- Create: `auth-core-console/src/features/portal/PortalTenantFeaturesTab.tsx`
-- Create: `auth-core-console/src/routes/_authenticated/admin-tiers.tsx`
-- Modify: `auth-core-console/src/features/auth-features/AuthFeaturesPage.tsx` (support input `type="secret"` + badge `secretsConfigured`, hanya untuk config platform)
-- Modify: `auth-core-console/src/features/portal/PortalTenantDetailPage.tsx`
-- Modify: `auth-core-console/src/config/menus.ts`
-- Modify: `auth-core-console/scripts/routes.test.mjs`
+- Create: `ten-auth-console/src/api/feature-tier-service.ts`
+- Create: `ten-auth-console/src/features/admin-tiers/AdminFeatureTierMatrixPage.tsx`
+- Create: `ten-auth-console/src/features/portal/PortalTenantFeaturesTab.tsx`
+- Create: `ten-auth-console/src/routes/_authenticated/admin-tiers.tsx`
+- Modify: `ten-auth-console/src/features/auth-features/AuthFeaturesPage.tsx` (support input `type="secret"` + badge `secretsConfigured`, hanya untuk config platform)
+- Modify: `ten-auth-console/src/features/portal/PortalTenantDetailPage.tsx`
+- Modify: `ten-auth-console/src/config/menus.ts`
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
 
 - [ ] **Step 1: Add `/admin-tiers` to `routes.test.mjs`**
 
@@ -1056,7 +1056,7 @@ Tambahkan assertion route baru di `routes.test.mjs`.
 
 - [ ] **Step 2: Run test:routes to verify it fails**
 
-Run: `cd auth-core-console && bun run test:routes`
+Run: `cd ten-auth-console && bun run test:routes`
 Expected: FAIL.
 
 - [ ] **Step 3: Implement Operator Matrix & Tenant IAM Feature Config UI**
@@ -1065,13 +1065,13 @@ Di `PortalTenantFeaturesTab.tsx`: tampilkan semua fitur katalog, badge `Locked (
 
 - [ ] **Step 4: Verify typecheck, lint, test:routes, and build**
 
-Run: `cd auth-core-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
+Run: `cd ten-auth-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-console/src auth-core-console/scripts/routes.test.mjs
+git add ten-auth-console/src ten-auth-console/scripts/routes.test.mjs
 git commit -m "feat(console): add operator feature-tier matrix and tenant IAM secret configuration UI"
 ```
 
@@ -1083,12 +1083,12 @@ git commit -m "feat(console): add operator feature-tier matrix and tenant IAM se
 
 **Files:**
 
-- Modify: `auth-core-api/src/modules/tenant/hooks/register-tenant-resolver.hook.ts` (tambahkan subdomain wildcard `<slug>.<TENANT_BASE_DOMAIN>` + mismatch check subdomain vs `/t/:slug`)
-- Create: `auth-core-api/src/modules/auth/social-bridge/social-bridge.controller.ts`
-- Create: `auth-core-api/src/modules/auth/social-bridge/social-bridge.service.ts`
-- Modify: `auth-core-api/src/modules/auth/auth.module.ts`
-- Test: `auth-core-api/src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts`
-- Test: `auth-core-api/src/modules/auth/social-bridge/social-bridge.service.spec.ts`
+- Modify: `ten-auth-api/src/modules/tenant/hooks/register-tenant-resolver.hook.ts` (tambahkan subdomain wildcard `<slug>.<TENANT_BASE_DOMAIN>` + mismatch check subdomain vs `/t/:slug`)
+- Create: `ten-auth-api/src/modules/auth/social-bridge/social-bridge.controller.ts`
+- Create: `ten-auth-api/src/modules/auth/social-bridge/social-bridge.service.ts`
+- Modify: `ten-auth-api/src/modules/auth/auth.module.ts`
+- Test: `ten-auth-api/src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts`
+- Test: `ten-auth-api/src/modules/auth/social-bridge/social-bridge.service.spec.ts`
 
 **Interfaces:**
 
@@ -1135,7 +1135,7 @@ git commit -m "feat(console): add operator feature-tier matrix and tenant IAM se
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `cd auth-core-api && bun test src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts src/modules/auth/social-bridge/social-bridge.service.spec.ts`
+Run: `cd ten-auth-api && bun test src/modules/tenant/hooks/register-tenant-resolver.hook.spec.ts src/modules/auth/social-bridge/social-bridge.service.spec.ts`
 Expected: FAIL with missing subdomain/exchange behavior.
 
 - [ ] **Step 3: Implement subdomain wildcard resolution & 2-step social bridge**
@@ -1144,33 +1144,33 @@ Lengkapi `registerTenantResolverHook` dengan parsing subdomain `<slug>.<TENANT_B
 
 - [ ] **Step 4: Run tests to verify pass**
 
-Run: `cd auth-core-api && bun test src/modules/tenant/hooks/ src/modules/auth/social-bridge/`
+Run: `cd ten-auth-api && bun test src/modules/tenant/hooks/ src/modules/auth/social-bridge/`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-api/src/modules/tenant auth-core-api/src/modules/auth
+git add ten-auth-api/src/modules/tenant ten-auth-api/src/modules/auth
 git commit -m "feat(routing,social): add wildcard subdomain resolution and hardened social exchange bridge"
 ```
 
 ---
 
-### Task 19: Hosted Tenant Auth Pages di `auth-core-console`
+### Task 19: Hosted Tenant Auth Pages di `ten-auth-console`
 
 **Files:**
 
-- Create: `auth-core-console/src/lib/tenant-context.ts`
-- Create: `auth-core-console/src/features/tenant-auth/TenantAuthLayout.tsx`
-- Create: `auth-core-console/src/features/tenant-auth/TenantAuthPages.tsx`
-- Create: `auth-core-console/src/routes/t/$tenantSlug/login.tsx`
-- Create: `auth-core-console/src/routes/t/$tenantSlug/register.tsx`
-- Create: `auth-core-console/src/routes/t/$tenantSlug/verify-2fa.tsx`
-- Create: `auth-core-console/src/routes/t/$tenantSlug/consent.tsx`
-- Create: `auth-core-console/src/routes/t/$tenantSlug/accept-invitation.tsx`
-- Modify: `auth-core-console/src/lib/auth-client.ts` (helper `createTenantAuthClient(tenantSlug)` mengarah ke `/t/${tenantSlug}/api/auth` atau origin subdomain)
-- Modify: `auth-core-console/src/routes/_auth/login.tsx` (auto-detect subdomain tenant via `resolveTenantFromHostname`)
-- Modify: `auth-core-console/scripts/routes.test.mjs`
+- Create: `ten-auth-console/src/lib/tenant-context.ts`
+- Create: `ten-auth-console/src/features/tenant-auth/TenantAuthLayout.tsx`
+- Create: `ten-auth-console/src/features/tenant-auth/TenantAuthPages.tsx`
+- Create: `ten-auth-console/src/routes/t/$tenantSlug/login.tsx`
+- Create: `ten-auth-console/src/routes/t/$tenantSlug/register.tsx`
+- Create: `ten-auth-console/src/routes/t/$tenantSlug/verify-2fa.tsx`
+- Create: `ten-auth-console/src/routes/t/$tenantSlug/consent.tsx`
+- Create: `ten-auth-console/src/routes/t/$tenantSlug/accept-invitation.tsx`
+- Modify: `ten-auth-console/src/lib/auth-client.ts` (helper `createTenantAuthClient(tenantSlug)` mengarah ke `/t/${tenantSlug}/api/auth` atau origin subdomain)
+- Modify: `ten-auth-console/src/routes/_auth/login.tsx` (auto-detect subdomain tenant via `resolveTenantFromHostname`)
+- Modify: `ten-auth-console/scripts/routes.test.mjs`
 
 - [ ] **Step 1: Add `/t/$tenantSlug/*` routes to `routes.test.mjs`**
 
@@ -1178,7 +1178,7 @@ Tambahkan assertion untuk route `/t/$tenantSlug/login`, `/t/$tenantSlug/register
 
 - [ ] **Step 2: Run test:routes to verify it fails**
 
-Run: `cd auth-core-console && bun run test:routes`
+Run: `cd ten-auth-console && bun run test:routes`
 Expected: FAIL.
 
 - [ ] **Step 3: Implement Hosted Tenant Auth Pages & Subdomain Auto-Detection**
@@ -1187,13 +1187,13 @@ Implementasikan `resolveTenantFromHostname`, `createTenantAuthClient`, fetch con
 
 - [ ] **Step 4: Verify typecheck, lint, test:routes, and build**
 
-Run: `cd auth-core-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
+Run: `cd ten-auth-console && bun run typecheck && bun run lint && bun run test:routes && bun run build`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add auth-core-console/src auth-core-console/scripts/routes.test.mjs
+git add ten-auth-console/src ten-auth-console/scripts/routes.test.mjs
 git commit -m "feat(console): add hosted tenant auth pages for /t/:slug and subdomain access"
 ```
 
@@ -1203,7 +1203,7 @@ git commit -m "feat(console): add hosted tenant auth pages for /t/:slug and subd
 
 **Files:**
 
-- Create: `auth-core-api/test/multitenant-acceptance.e2e-spec.ts`
+- Create: `ten-auth-api/test/multitenant-acceptance.e2e-spec.ts`
 
 - [ ] **Step 1: Write acceptance test suite**
 
@@ -1221,8 +1221,8 @@ Tulis skenario terpadu memverifikasi seluruh PRD §16 & §19 serta 5 item Review
 Run:
 
 ```bash
-cd auth-core-api && bun test && bun run lint && bun run build
-cd ../auth-core-console && bun run typecheck && bun run lint && bun run test:routes && bun run build
+cd ten-auth-api && bun test && bun run lint && bun run build
+cd ../ten-auth-console && bun run typecheck && bun run lint && bun run test:routes && bun run build
 ```
 
 Expected: All tests, lint checks, route checks, and builds PASS (100% green).
@@ -1230,6 +1230,6 @@ Expected: All tests, lint checks, route checks, and builds PASS (100% green).
 - [ ] **Step 3: Commit**
 
 ```bash
-git add auth-core-api/test/multitenant-acceptance.e2e-spec.ts
+git add ten-auth-api/test/multitenant-acceptance.e2e-spec.ts
 git commit -m "test(e2e): verify all PRD functional requirements and multi-tenant acceptance criteria"
 ```

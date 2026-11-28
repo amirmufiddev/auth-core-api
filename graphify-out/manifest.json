@@ -409,7 +409,7 @@
     "ast_hash": "3d420a8775b1d82c6d39306a5d9feb9c",
     "semantic_hash": ""
   },
-  "src/database/schema/auth-core-role.ts": {
+  "src/database/schema/ten-auth-role.ts": {
     "mtime": 1795454942.6336102,
     "ast_hash": "33a23d63aaba7e38890ce8354ed24aaf",
     "semantic_hash": ""
@@ -2354,7 +2354,7 @@
     "ast_hash": "b0df304caa84f2e459faff1037903534",
     "semantic_hash": ""
   },
-  "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md": {
+  "docs/superpowers/plans/2026-11-24-ten-auth-multitenant-plan.md": {
     "mtime": 1795496629.5745723,
     "ast_hash": "5ec60146acf148a00b342c627b458d69",
     "semantic_hash": ""
@@ -2389,7 +2389,7 @@
     "ast_hash": "f8753b44d6098e1504342f59b5d0a840",
     "semantic_hash": ""
   },
-  "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md": {
+  "docs/superpowers/specs/2026-11-24-ten-auth-multitenant-design.md": {
     "mtime": 1795472438.7042952,
     "ast_hash": "d2d49ba5841e2b0c3fb0ca70493e92c2",
     "semantic_hash": ""

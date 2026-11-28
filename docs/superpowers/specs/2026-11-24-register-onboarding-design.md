@@ -2,8 +2,8 @@
 
 - **Tanggal:** 24 November 2026
 - **Status:** Approved
-- **Spec terkait:** [2026-11-24-auth-core-multitenant-design.md](./2026-11-24-auth-core-multitenant-design.md), [2026-11-24-console-shell-navigation-design.md](./2026-11-24-console-shell-navigation-design.md)
-- **Kode yang disentuh:** `auth-core-console` (register platform & tenant, redirect pasca-auth, route `/platform/onboarding`). **Tidak** mengubah kontrak API backend kecuali penyesuaian kompilasi minor tidak diperlukan.
+- **Spec terkait:** [2026-11-24-ten-auth-multitenant-design.md](./2026-11-24-ten-auth-multitenant-design.md), [2026-11-24-console-shell-navigation-design.md](./2026-11-24-console-shell-navigation-design.md)
+- **Kode yang disentuh:** `ten-auth-console` (register platform & tenant, redirect pasca-auth, route `/platform/onboarding`). **Tidak** mengubah kontrak API backend kecuali penyesuaian kompilasi minor tidak diperlukan.
 
 Dokumen ini merapikan alur **daftar akun** di dua permukaan hosted/console dan menambahkan **onboarding wajib** untuk pemilik tenant yang belum memiliki tenant setelah registrasi platform. Auto sign-in setelah register dianggap sudah benar; fokus pada parity UX, metode alternatif di halaman register, dan pengalihan ke pembuatan tenant pertama.
 
@@ -31,12 +31,12 @@ Dokumen ini merapikan alur **daftar akun** di dua permukaan hosted/console dan m
 
 ## 2. Aktornya dan guard
 
-| Aktornya | Register | Onboarding `/platform/onboarding` |
-| --- | --- | --- |
-| Operator platform (`isPlatformActor`) | Boleh via `/register`; setelah auth → `/platform` | **Ditolak** → redirect `/platform` |
-| Pemilik tenant baru (`tenant_id` null, role `user`, belum punya tenant) | `/register` | **Target** — fullscreen wizard buat tenant |
-| Pemilik yang sudah punya tenant | `/register` (jarang) | Redirect `resolveConsoleHome` |
-| End-user tenant (`tenant_id` set) | Hosted `/t/:slug/register` | Tidak masuk console onboarding |
+| Aktornya                                                                | Register                                          | Onboarding `/platform/onboarding`          |
+| ----------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
+| Operator platform (`isPlatformActor`)                                   | Boleh via `/register`; setelah auth → `/platform` | **Ditolak** → redirect `/platform`         |
+| Pemilik tenant baru (`tenant_id` null, role `user`, belum punya tenant) | `/register`                                       | **Target** — fullscreen wizard buat tenant |
+| Pemilik yang sudah punya tenant                                         | `/register` (jarang)                              | Redirect `resolveConsoleHome`              |
+| End-user tenant (`tenant_id` set)                                       | Hosted `/t/:slug/register`                        | Tidak masuk console onboarding             |
 
 Onboarding memenuhi kebutuhan minimum sistem untuk portal pelanggan: **`POST /api/portal/tenants`** (`createMyTenant`) dengan `name` + `slug`, sehingga `owner_user_id` terikat dan owner dapat masuk shell `/tenants/:tenantId`.
 
@@ -61,11 +61,11 @@ Organisasi, OAuth client, dan API key **tidak** masuk wizard ini (tetap di shell
 
 ### 4.1 Modul `features/auth/register/`
 
-| Unit | Tanggung jawab |
-| --- | --- |
+| Unit                         | Tanggung jawab                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
 | `buildRegisterSchema(input)` | Zod: `name`, `email`, `password`, `username?`; `min`/`max` password dari config `emailAndPassword` |
-| `RegisterEmailForm` | UI + RHF; props: `onSubmit`, `usernameEnabled`, `hibpEnabled`, `disabled`, `idPrefix` |
-| `RegisterAlternativeMethods` | Separator + Passkey (platform) + social (platform `ProviderButtons` / tenant bridge) |
+| `RegisterEmailForm`          | UI + RHF; props: `onSubmit`, `usernameEnabled`, `hibpEnabled`, `disabled`, `idPrefix`              |
+| `RegisterAlternativeMethods` | Separator + Passkey (platform) + social (platform `ProviderButtons` / tenant bridge)               |
 
 `SignUpForm` menjadi wrapper tipis: `useAuthStore.signUp` + toast + redirect.
 
@@ -105,8 +105,8 @@ Pasang di `TenantRegisterPage` setelah form email bila `emailAndPassword` aktif;
 
 ### 6.1 File
 
-- `auth-core-console/src/routes/_authenticated/platform/onboarding.tsx`
-- `auth-core-console/src/features/onboarding/PlatformOnboardingPage.tsx`
+- `ten-auth-console/src/routes/_authenticated/platform/onboarding.tsx`
+- `ten-auth-console/src/features/onboarding/PlatformOnboardingPage.tsx`
 
 ### 6.2 Perilaku `platform/route.tsx`
 
@@ -182,10 +182,10 @@ Tidak memanggil onboarding. Tetap: `navigateAfterAuth` / login tenant.
 
 ## 8. Pengujian
 
-| Area | Verifikasi |
-| --- | --- |
-| Unit | `buildRegisterSchema` dengan min/max berbeda; slug onboarding invalid |
-| Route | Script atau test: `/platform/onboarding` terdaftar; operator redirect |
+| Area   | Verifikasi                                                                                                        |
+| ------ | ----------------------------------------------------------------------------------------------------------------- |
+| Unit   | `buildRegisterSchema` dengan min/max berbeda; slug onboarding invalid                                             |
+| Route  | Script atau test: `/platform/onboarding` terdaftar; operator redirect                                             |
 | Manual | Register platform → onboarding → create → shell tenant; register tenant + social; email disabled hanya alternatif |
 
 Tambahkan assert di `scripts/routes.test.mjs` jika pola repo mengharuskan daftar route platform.
@@ -203,12 +203,12 @@ Tambahkan assert di `scripts/routes.test.mjs` jika pola repo mengharuskan daftar
 
 ## 10. Referensi kode saat ini
 
-| Lokasi | Peran |
-| --- | --- |
-| `src/routes/_auth/register.tsx` | Register platform / subdomain embedded |
-| `src/components/better-auth/auth/SignUpForm.tsx` | Form platform |
-| `src/components/better-auth/auth/AuthView.tsx` | SIGN_UP tanpa alternatif |
-| `src/features/tenant-auth/TenantAuthPages.tsx` | `TenantRegisterPage` |
-| `src/lib/console-home.ts` | `resolvePostAuthRedirect` |
-| `src/routes/_authenticated/platform/route.tsx` | Guard operator |
-| `src/features/portal/schema.ts` | `createPortalTenantSchema` |
+| Lokasi                                           | Peran                                  |
+| ------------------------------------------------ | -------------------------------------- |
+| `src/routes/_auth/register.tsx`                  | Register platform / subdomain embedded |
+| `src/components/better-auth/auth/SignUpForm.tsx` | Form platform                          |
+| `src/components/better-auth/auth/AuthView.tsx`   | SIGN_UP tanpa alternatif               |
+| `src/features/tenant-auth/TenantAuthPages.tsx`   | `TenantRegisterPage`                   |
+| `src/lib/console-home.ts`                        | `resolvePostAuthRedirect`              |
+| `src/routes/_authenticated/platform/route.tsx`   | Guard operator                         |
+| `src/features/portal/schema.ts`                  | `createPortalTenantSchema`             |

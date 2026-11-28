@@ -2,7 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 
 /**
  * Katalog permission platform. Pasangan console:
- * auth-core-console/src/config/platform-permissions.ts
+ * ten-auth-console/src/config/platform-permissions.ts
  * Modul yang tampil di matriks role mengikuti menu console.
  * Resource tersembunyi tetap ada untuk endpoint yang belum punya menu sendiri.
  */
