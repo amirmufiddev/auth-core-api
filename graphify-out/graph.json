@@ -3409,7 +3409,7 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role",
+      "id": "src_database_schema_ten_auth_role",
       "community": 101,
       "norm_label": "auth-core-role.ts"
     },
@@ -3419,7 +3419,7 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L3",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_rolepermissionmatrix",
+      "id": "src_database_schema_ten_auth_role_rolepermissionmatrix",
       "community": 101,
       "norm_label": "rolepermissionmatrix"
     },
@@ -3429,7 +3429,7 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_tenauthrole",
+      "id": "src_database_schema_ten_auth_role_tenauthrole",
       "community": 101,
       "norm_label": "tenauthrole"
     },
@@ -3439,7 +3439,7 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L22",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_tenauthrolerow",
+      "id": "src_database_schema_ten_auth_role_tenauthrolerow",
       "community": 27,
       "norm_label": "tenauthrolerow"
     },
@@ -3449,7 +3449,7 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L23",
       "_origin": "ast",
-      "id": "src_database_schema_auth_core_role_newtenauthrolerow",
+      "id": "src_database_schema_ten_auth_role_newtenauthrolerow",
       "community": 101,
       "norm_label": "newtenauthrolerow"
     },
@@ -27769,7 +27769,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan",
       "community": 97,
       "norm_label": "2026-11-24-auth-core-multitenant-plan.md"
     },
@@ -27779,7 +27779,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
       "community": 39,
       "norm_label": "Ten Auth multi-tenant implementation plan"
     },
@@ -27789,7 +27789,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L13",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_progress_ledger_auth_core_api_superpowers_sdd_progress_md",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_progress_ledger_ten_auth_api_superpowers_sdd_progress_md",
       "community": 39,
       "norm_label": "progress (ledger: `auth-core-api/.superpowers/sdd/progress.md`)"
     },
@@ -27799,7 +27799,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L22",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_global_constraints",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_global_constraints",
       "community": 39,
       "norm_label": "global constraints"
     },
@@ -27809,7 +27809,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L37",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_review_focus",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_review_focus",
       "community": 39,
       "norm_label": "review focus"
     },
@@ -27819,7 +27819,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L47",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
       "community": 39,
       "norm_label": "fase 0: hardening, path alignment, schema baseline & solid split awal"
     },
@@ -27829,7 +27829,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L49",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_1_standardisasi_env_base_path_api_auth_cleanup_seed_scripts",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_1_standardisasi_env_base_path_api_auth_cleanup_seed_scripts",
       "community": 39,
       "norm_label": "task 1: standardisasi env, base path `/api/auth` & cleanup seed scripts"
     },
@@ -27839,7 +27839,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L118",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_2_cryptoservice_aes_256_gcm_secret_encryption_zero_downtime_key_rotation",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_2_cryptoservice_aes_256_gcm_secret_encryption_zero_downtime_key_rotation",
       "community": 39,
       "norm_label": "task 2: `cryptoservice` (aes-256-gcm secret encryption & zero-downtime key rotation)"
     },
@@ -27849,7 +27849,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L186",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_3_drizzle_schema_multi_tenant_target_partial_unique_indexes_di_ts_schema_baseline_migration_auth_tiers_seed",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_3_drizzle_schema_multi_tenant_target_partial_unique_indexes_di_ts_schema_baseline_migration_auth_tiers_seed",
       "community": 39,
       "norm_label": "task 3: drizzle schema multi-tenant target (partial unique indexes di ts schema) + baseline migration + `auth-tiers` seed"
     },
@@ -27859,7 +27859,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L252",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_4_security_idor_fixes_platformpermissionguard_hapus_pro_metadata",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_4_security_idor_fixes_platformpermissionguard_hapus_pro_metadata",
       "community": 39,
       "norm_label": "task 4: security & idor fixes, `platformpermissionguard` & hapus `pro` metadata"
     },
@@ -27869,7 +27869,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L311",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_5_refactor_solid_auth_console_platform_console_300_loc_service_db_pagination",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_5_refactor_solid_auth_console_platform_console_300_loc_service_db_pagination",
       "community": 39,
       "norm_label": "task 5: refactor solid `auth-console` \u2192 `platform-console` (\u2264300 loc/service & db pagination)"
     },
@@ -27879,7 +27879,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L384",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
       "community": 39,
       "norm_label": "fase 1: tenant, billing ledger & oauth client"
     },
@@ -27889,7 +27889,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L386",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_6_modul_tenant_immutable_reserved_slugs_modul_billing",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_6_modul_tenant_immutable_reserved_slugs_modul_billing",
       "community": 39,
       "norm_label": "task 6: modul `tenant` (immutable & reserved slugs) & modul `billing`"
     },
@@ -27899,7 +27899,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L481",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_7_modul_customer_portal_portal_pelanggan_amir_oauth_client_terikat_tenant",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_7_modul_customer_portal_portal_pelanggan_amir_oauth_client_terikat_tenant",
       "community": 39,
       "norm_label": "task 7: modul `customer-portal` (portal pelanggan amir & oauth client terikat tenant)"
     },
@@ -27909,7 +27909,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L531",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_8_console_ui_operator_tenants_billing_portal_pelanggan_amir",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_8_console_ui_operator_tenants_billing_portal_pelanggan_amir",
       "community": 39,
       "norm_label": "task 8: console ui \u2014 operator tenants/billing & portal pelanggan amir"
     },
@@ -27919,7 +27919,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L577",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
       "community": 39,
       "norm_label": "fase 2: fastify 5 `rewriteurl` + callback `onrequest`, user pool tenant & `better-auth-multi-tenant`"
     },
@@ -27929,7 +27929,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L579",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_9_createtenantrewriteurl_callback_registertenantresolverhook_better_auth_multi_tenant_cookie_mode_path_isolasi_oauth_2_1",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_9_createtenantrewriteurl_callback_registertenantresolverhook_better_auth_multi_tenant_cookie_mode_path_isolasi_oauth_2_1",
       "community": 39,
       "norm_label": "task 9: `createtenantrewriteurl` + callback `registertenantresolverhook`, `better-auth-multi-tenant`, cookie mode path & isolasi oauth 2.1"
     },
@@ -27939,7 +27939,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L655",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_10_authruntimeregistry_shared_pools_source_scoped_lru_o_1_catalogversion",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_10_authruntimeregistry_shared_pools_source_scoped_lru_o_1_catalogversion",
       "community": 39,
       "norm_label": "task 10: `authruntimeregistry` (shared pools, `source`-scoped lru & o(1) `catalogversion`)"
     },
@@ -27949,7 +27949,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L713",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_11_daftar_user_per_tenant_api_portal_console_ui",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_11_daftar_user_per_tenant_api_portal_console_ui",
       "community": 39,
       "norm_label": "task 11: daftar user per tenant (api portal + console ui)"
     },
@@ -27959,7 +27959,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L755",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
       "community": 96,
       "norm_label": "fase 3: organization dalam tenant & pos integration"
     },
@@ -27969,7 +27969,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L757",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_12_organization_tenant_id_relaksasi_cancreateorganization_child_propagation_cross_tenant_rlscontext",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_12_organization_tenant_id_relaksasi_cancreateorganization_child_propagation_cross_tenant_rlscontext",
       "community": 96,
       "norm_label": "task 12: `organization.tenant_id`, relaksasi `cancreateorganization`, child propagation & cross-tenant `rlscontext`"
     },
@@ -27979,7 +27979,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L814",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_13_modul_tenant_context_pos_integration_short_ttl_jwt_claims_tenant_api_key",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_13_modul_tenant_context_pos_integration_short_ttl_jwt_claims_tenant_api_key",
       "community": 96,
       "norm_label": "task 13: modul `tenant-context` & pos integration (short-ttl jwt claims + tenant api key)"
     },
@@ -27989,7 +27989,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L873",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_14_console_ui_tenant_organizations_tab_consent_auth_accept_invitation",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_14_console_ui_tenant_organizations_tab_consent_auth_accept_invitation",
       "community": 96,
       "norm_label": "task 14: console ui \u2014 tenant organizations tab, `/consent` & `/auth/accept-invitation`"
     },
@@ -27999,7 +27999,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L912",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
       "community": 39,
       "norm_label": "fase 4: feature management 4-lapis, tier & encrypted secrets"
     },
@@ -28009,7 +28009,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L914",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_15_seeder_feature_tier_seed_ts_54_fitur_matriks_auth_tier_features_prd_12",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_15_seeder_feature_tier_seed_ts_54_fitur_matriks_auth_tier_features_prd_12",
       "community": 39,
       "norm_label": "task 15: seeder `feature-tier.seed.ts` (54 fitur & matriks `auth_tier_features` prd \u00a712)"
     },
@@ -28019,7 +28019,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L957",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_16_modul_feature_tier_4_lapis_config_o_1_catalogversion_fail_closed_downgrade_secret_isolation",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_16_modul_feature_tier_4_lapis_config_o_1_catalogversion_fail_closed_downgrade_secret_isolation",
       "community": 39,
       "norm_label": "task 16: modul `feature-tier` (4-lapis config, o(1) `catalogversion`, fail-closed downgrade & secret isolation)"
     },
@@ -28029,7 +28029,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1037",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_17_console_ui_operator_feature_tier_matrix_portal_tenant_iam_config",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_17_console_ui_operator_feature_tier_matrix_portal_tenant_iam_config",
       "community": 39,
       "norm_label": "task 17: console ui \u2014 operator feature/tier matrix & portal tenant iam config"
     },
@@ -28039,7 +28039,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1077",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
       "community": 39,
       "norm_label": "fase 5: subdomain wildcard, central social callback bridge & hosted login"
     },
@@ -28049,7 +28049,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1079",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_18_subdomain_wildcard_pada_registertenantresolverhook_central_social_bridge_one_time_redis_exchange_anti_open_redirect",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_18_subdomain_wildcard_pada_registertenantresolverhook_central_social_bridge_one_time_redis_exchange_anti_open_redirect",
       "community": 39,
       "norm_label": "task 18: subdomain wildcard pada `registertenantresolverhook` & central social bridge (one-time redis exchange + anti open redirect)"
     },
@@ -28059,7 +28059,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1156",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_19_hosted_tenant_auth_pages_di_auth_core_console",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_19_hosted_tenant_auth_pages_di_ten_auth_console",
       "community": 39,
       "norm_label": "task 19: hosted tenant auth pages di `auth-core-console`"
     },
@@ -28069,7 +28069,7 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1199",
       "_origin": "ast",
-      "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_20_e2e_acceptance_suite_12_persyaratan_fungsional_prd_16_5_kriteria_prd_19",
+      "id": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_20_e2e_acceptance_suite_12_persyaratan_fungsional_prd_16_5_kriteria_prd_19",
       "community": 39,
       "norm_label": "task 20: e2e acceptance suite (12 persyaratan fungsional prd \u00a716 & 5 kriteria prd \u00a719)"
     },
@@ -28979,7 +28979,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "community": 97,
       "norm_label": "2026-11-24-auth-core-multitenant-design.md"
     },
@@ -28989,7 +28989,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
       "community": 60,
       "norm_label": "design document: Ten Auth multi-tenant iam architecture (fase 0\u20135)"
     },
@@ -28999,7 +28999,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L15",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_1_konteks_keputusan_arsitektur_utama",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_1_konteks_keputusan_arsitektur_utama",
       "community": 60,
       "norm_label": "1. konteks & keputusan arsitektur utama"
     },
@@ -29009,7 +29009,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L34",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_arsitektur_sistem_resolusi_request",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_arsitektur_sistem_resolusi_request",
       "community": 60,
       "norm_label": "2. arsitektur sistem & resolusi request"
     },
@@ -29019,7 +29019,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L71",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_1_aturan_resolusi_tenant_fastify_5_rewriteurl_callback_onrequest",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_1_aturan_resolusi_tenant_fastify_5_rewriteurl_callback_onrequest",
       "community": 60,
       "norm_label": "2.1 aturan resolusi tenant (fastify 5 `rewriteurl` + callback `onrequest`)"
     },
@@ -29029,7 +29029,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L89",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_2_per_tenant_better_auth_runtime_authruntimeregistry",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_2_per_tenant_better_auth_runtime_authruntimeregistry",
       "community": 60,
       "norm_label": "2.2 per-tenant better auth runtime (`authruntimeregistry`)"
     },
@@ -29039,7 +29039,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L109",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_3_central_oauth_social_callback_dengan_one_time_exchange_code_prd_15",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_3_central_oauth_social_callback_dengan_one_time_exchange_code_prd_15",
       "community": 60,
       "norm_label": "2.3 central oauth social callback dengan one-time exchange code (prd \u00a715)"
     },
@@ -29049,7 +29049,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L127",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
       "community": 60,
       "norm_label": "3. model data target (postgresql + drizzle orm)"
     },
@@ -29059,7 +29059,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L129",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_1_entitas_baru",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_1_entitas_baru",
       "community": 60,
       "norm_label": "3.1 entitas baru"
     },
@@ -29069,7 +29069,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L140",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_2_perubahan_tabel_eksisting_isolasi_penuh_oauth_2_1_child_tables",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_2_perubahan_tabel_eksisting_isolasi_penuh_oauth_2_1_child_tables",
       "community": 60,
       "norm_label": "3.2 perubahan tabel eksisting & isolasi penuh oauth 2.1 + child tables"
     },
@@ -29079,7 +29079,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L168",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_3_relaksasi_cancreateorganization",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_3_relaksasi_cancreateorganization",
       "community": 60,
       "norm_label": "3.3 relaksasi `cancreateorganization`"
     },
@@ -29089,7 +29089,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L174",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
       "community": 60,
       "norm_label": "4. feature management 4-lapis, matriks tier & enkripsi secret"
     },
@@ -29099,7 +29099,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L176",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_1_empat_lapis_resolusi_fitur",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_1_empat_lapis_resolusi_fitur",
       "community": 60,
       "norm_label": "4.1 empat lapis resolusi fitur"
     },
@@ -29109,7 +29109,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L189",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_2_keamanan_enkripsi_secret_rotasi_kunci_cryptoservice",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_2_keamanan_enkripsi_secret_rotasi_kunci_cryptoservice",
       "community": 60,
       "norm_label": "4.2 keamanan enkripsi secret & rotasi kunci (`cryptoservice`)"
     },
@@ -29119,7 +29119,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L201",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
       "community": 60,
       "norm_label": "5. access control, integrasi pos & struktur modul solid"
     },
@@ -29129,7 +29129,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L203",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_1_tiga_lapisan_access_control",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_1_tiga_lapisan_access_control",
       "community": 60,
       "norm_label": "5.1 tiga lapisan access control"
     },
@@ -29139,7 +29139,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L211",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_2_kontrak_integrasi_pos_prd_7_16_12",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_2_kontrak_integrasi_pos_prd_7_16_12",
       "community": 60,
       "norm_label": "5.2 kontrak integrasi pos (prd \u00a77 & \u00a716 #12)"
     },
@@ -29149,7 +29149,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L229",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_3_struktur_modul_auth_core_api_patuh_spec_solid",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_3_struktur_modul_ten_auth_api_patuh_spec_solid",
       "community": 60,
       "norm_label": "5.3 struktur modul `auth-core-api` (patuh spec solid)"
     },
@@ -29159,7 +29159,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L243",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_6_permukaan_produk_frontend_auth_core_console",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_6_permukaan_produk_frontend_ten_auth_console",
       "community": 60,
       "norm_label": "6. permukaan produk frontend (`auth-core-console`)"
     },
@@ -29169,7 +29169,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L260",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_7_urutan_fase_kriteria_diterima_prd_19",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_7_urutan_fase_kriteria_diterima_prd_19",
       "community": 60,
       "norm_label": "7. urutan fase & kriteria diterima (prd \u00a719)"
     },
@@ -29179,7 +29179,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L271",
       "_origin": "ast",
-      "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_peta_verifikasi_kriteria_diterima_prd_19",
+      "id": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_peta_verifikasi_kriteria_diterima_prd_19",
       "community": 60,
       "norm_label": "peta verifikasi kriteria diterima (prd \u00a719)"
     },
@@ -41427,8 +41427,8 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L5",
       "weight": 1.0,
-      "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_tenauthrole",
+      "source": "src_database_schema_ten_auth_role",
+      "target": "src_database_schema_ten_auth_role_tenauthrole",
       "confidence_score": 1.0
     },
     {
@@ -41437,8 +41437,8 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L22",
       "weight": 1.0,
-      "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "source": "src_database_schema_ten_auth_role",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41447,8 +41447,8 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L23",
       "weight": 1.0,
-      "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_newtenauthrolerow",
+      "source": "src_database_schema_ten_auth_role",
+      "target": "src_database_schema_ten_auth_role_newtenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41457,8 +41457,8 @@
       "source_file": "src/database/schema/auth-core-role.ts",
       "source_location": "L3",
       "weight": 1.0,
-      "source": "src_database_schema_auth_core_role",
-      "target": "src_database_schema_auth_core_role_rolepermissionmatrix",
+      "source": "src_database_schema_ten_auth_role",
+      "target": "src_database_schema_ten_auth_role_rolepermissionmatrix",
       "confidence_score": 1.0
     },
     {
@@ -41469,7 +41469,7 @@
       "source_location": "L25",
       "weight": 1.0,
       "source": "src_database_schema_index",
-      "target": "src_database_schema_auth_core_role",
+      "target": "src_database_schema_ten_auth_role",
       "confidence_score": 1.0
     },
     {
@@ -41480,7 +41480,7 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41491,7 +41491,7 @@
       "source_location": "L11",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_create",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41502,7 +41502,7 @@
       "source_location": "L9",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_findbyid",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41513,7 +41513,7 @@
       "source_location": "L10",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_findbyslug",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41524,7 +41524,7 @@
       "source_location": "L8",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_listall",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41535,7 +41535,7 @@
       "source_location": "L17",
       "weight": 1.0,
       "source": "src_modules_platform_console_interfaces_platform_role_repository_interface_iplatformrolerepository_update",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41546,7 +41546,7 @@
       "source_location": "L6",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41557,7 +41557,7 @@
       "source_location": "L40",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_create",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41568,7 +41568,7 @@
       "source_location": "L22",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_findbyid",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41579,7 +41579,7 @@
       "source_location": "L31",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_findbyslug",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41590,7 +41590,7 @@
       "source_location": "L15",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_listall",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41601,7 +41601,7 @@
       "source_location": "L60",
       "weight": 1.0,
       "source": "src_modules_platform_console_repositories_platform_role_repository_platformrolerepository_update",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41612,7 +41612,7 @@
       "source_location": "L9",
       "weight": 1.0,
       "source": "src_modules_platform_console_services_platform_roles_service",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -41623,7 +41623,7 @@
       "source_location": "L36",
       "weight": 1.0,
       "source": "src_modules_platform_console_services_platform_roles_service_platformrolesservice_maprole",
-      "target": "src_database_schema_auth_core_role_tenauthrolerow",
+      "target": "src_database_schema_ten_auth_role_tenauthrolerow",
       "confidence_score": 1.0
     },
     {
@@ -101767,8 +101767,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
       "confidence_score": 1.0
     },
     {
@@ -101777,8 +101777,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L11",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "confidence_score": 1.0
     },
     {
@@ -101787,8 +101787,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L47",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
       "confidence_score": 1.0
     },
     {
@@ -101797,8 +101797,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L384",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
       "confidence_score": 1.0
     },
     {
@@ -101807,8 +101807,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L577",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
       "confidence_score": 1.0
     },
     {
@@ -101817,8 +101817,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L755",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
       "confidence_score": 1.0
     },
     {
@@ -101827,8 +101827,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L912",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
       "confidence_score": 1.0
     },
     {
@@ -101837,8 +101837,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1077",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
       "confidence_score": 1.0
     },
     {
@@ -101847,8 +101847,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L22",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_global_constraints",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_global_constraints",
       "confidence_score": 1.0
     },
     {
@@ -101857,8 +101857,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L13",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_progress_ledger_auth_core_api_superpowers_sdd_progress_md",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_progress_ledger_ten_auth_api_superpowers_sdd_progress_md",
       "confidence_score": 1.0
     },
     {
@@ -101867,8 +101867,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L37",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_review_focus",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_ten_auth_multi_tenant_implementation_plan",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_review_focus",
       "confidence_score": 1.0
     },
     {
@@ -101877,8 +101877,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L49",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_1_standardisasi_env_base_path_api_auth_cleanup_seed_scripts",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_1_standardisasi_env_base_path_api_auth_cleanup_seed_scripts",
       "confidence_score": 1.0
     },
     {
@@ -101887,8 +101887,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L118",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_2_cryptoservice_aes_256_gcm_secret_encryption_zero_downtime_key_rotation",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_2_cryptoservice_aes_256_gcm_secret_encryption_zero_downtime_key_rotation",
       "confidence_score": 1.0
     },
     {
@@ -101897,8 +101897,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L186",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_3_drizzle_schema_multi_tenant_target_partial_unique_indexes_di_ts_schema_baseline_migration_auth_tiers_seed",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_3_drizzle_schema_multi_tenant_target_partial_unique_indexes_di_ts_schema_baseline_migration_auth_tiers_seed",
       "confidence_score": 1.0
     },
     {
@@ -101907,8 +101907,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L252",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_4_security_idor_fixes_platformpermissionguard_hapus_pro_metadata",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_4_security_idor_fixes_platformpermissionguard_hapus_pro_metadata",
       "confidence_score": 1.0
     },
     {
@@ -101917,8 +101917,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L311",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_5_refactor_solid_auth_console_platform_console_300_loc_service_db_pagination",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_0_hardening_path_alignment_schema_baseline_solid_split_awal",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_5_refactor_solid_auth_console_platform_console_300_loc_service_db_pagination",
       "confidence_score": 1.0
     },
     {
@@ -101927,8 +101927,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L386",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_6_modul_tenant_immutable_reserved_slugs_modul_billing",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_6_modul_tenant_immutable_reserved_slugs_modul_billing",
       "confidence_score": 1.0
     },
     {
@@ -101937,8 +101937,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L481",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_7_modul_customer_portal_portal_pelanggan_amir_oauth_client_terikat_tenant",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_7_modul_customer_portal_portal_pelanggan_amir_oauth_client_terikat_tenant",
       "confidence_score": 1.0
     },
     {
@@ -101947,8 +101947,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L531",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_8_console_ui_operator_tenants_billing_portal_pelanggan_amir",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_1_tenant_billing_ledger_oauth_client",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_8_console_ui_operator_tenants_billing_portal_pelanggan_amir",
       "confidence_score": 1.0
     },
     {
@@ -101957,8 +101957,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L655",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_10_authruntimeregistry_shared_pools_source_scoped_lru_o_1_catalogversion",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_10_authruntimeregistry_shared_pools_source_scoped_lru_o_1_catalogversion",
       "confidence_score": 1.0
     },
     {
@@ -101967,8 +101967,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L713",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_11_daftar_user_per_tenant_api_portal_console_ui",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_11_daftar_user_per_tenant_api_portal_console_ui",
       "confidence_score": 1.0
     },
     {
@@ -101977,8 +101977,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L579",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_9_createtenantrewriteurl_callback_registertenantresolverhook_better_auth_multi_tenant_cookie_mode_path_isolasi_oauth_2_1",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_2_fastify_5_rewriteurl_callback_onrequest_user_pool_tenant_better_auth_multi_tenant",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_9_createtenantrewriteurl_callback_registertenantresolverhook_better_auth_multi_tenant_cookie_mode_path_isolasi_oauth_2_1",
       "confidence_score": 1.0
     },
     {
@@ -101987,8 +101987,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L757",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_12_organization_tenant_id_relaksasi_cancreateorganization_child_propagation_cross_tenant_rlscontext",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_12_organization_tenant_id_relaksasi_cancreateorganization_child_propagation_cross_tenant_rlscontext",
       "confidence_score": 1.0
     },
     {
@@ -101997,8 +101997,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L814",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_13_modul_tenant_context_pos_integration_short_ttl_jwt_claims_tenant_api_key",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_13_modul_tenant_context_pos_integration_short_ttl_jwt_claims_tenant_api_key",
       "confidence_score": 1.0
     },
     {
@@ -102007,8 +102007,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L873",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_14_console_ui_tenant_organizations_tab_consent_auth_accept_invitation",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_3_organization_dalam_tenant_pos_integration",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_14_console_ui_tenant_organizations_tab_consent_auth_accept_invitation",
       "confidence_score": 1.0
     },
     {
@@ -102017,8 +102017,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L914",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_15_seeder_feature_tier_seed_ts_54_fitur_matriks_auth_tier_features_prd_12",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_15_seeder_feature_tier_seed_ts_54_fitur_matriks_auth_tier_features_prd_12",
       "confidence_score": 1.0
     },
     {
@@ -102027,8 +102027,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L957",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_16_modul_feature_tier_4_lapis_config_o_1_catalogversion_fail_closed_downgrade_secret_isolation",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_16_modul_feature_tier_4_lapis_config_o_1_catalogversion_fail_closed_downgrade_secret_isolation",
       "confidence_score": 1.0
     },
     {
@@ -102037,8 +102037,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1037",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_17_console_ui_operator_feature_tier_matrix_portal_tenant_iam_config",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_4_feature_management_4_lapis_tier_encrypted_secrets",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_17_console_ui_operator_feature_tier_matrix_portal_tenant_iam_config",
       "confidence_score": 1.0
     },
     {
@@ -102047,8 +102047,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1079",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_18_subdomain_wildcard_pada_registertenantresolverhook_central_social_bridge_one_time_redis_exchange_anti_open_redirect",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_18_subdomain_wildcard_pada_registertenantresolverhook_central_social_bridge_one_time_redis_exchange_anti_open_redirect",
       "confidence_score": 1.0
     },
     {
@@ -102057,8 +102057,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1156",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_19_hosted_tenant_auth_pages_di_auth_core_console",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_19_hosted_tenant_auth_pages_di_ten_auth_console",
       "confidence_score": 1.0
     },
     {
@@ -102067,8 +102067,8 @@
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1199",
       "weight": 1.0,
-      "source": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
-      "target": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_task_20_e2e_acceptance_suite_12_persyaratan_fungsional_prd_16_5_kriteria_prd_19",
+      "source": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_fase_5_subdomain_wildcard_central_social_callback_bridge_hosted_login",
+      "target": "docs_superpowers_plans_2026_11_24_ten_auth_multitenant_plan_task_20_e2e_acceptance_suite_12_persyaratan_fungsional_prd_16_5_kriteria_prd_19",
       "confidence_score": 1.0
     },
     {
@@ -102487,7 +102487,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L7",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "target": "docs_superpowers_specs_2026_11_20_modular_solid_architecture_design",
       "confidence_score": 1.0
     },
@@ -102837,7 +102837,7 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L8",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "target": "docs_superpowers_specs_2026_11_23_database_seeder_design",
       "confidence_score": 1.0
     },
@@ -102957,8 +102957,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L1",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
       "confidence_score": 1.0
     },
     {
@@ -102968,7 +102968,7 @@
       "source_location": "L5",
       "weight": 1.0,
       "source": "docs_superpowers_specs_2026_11_24_console_shell_navigation_design",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "confidence_score": 1.0
     },
     {
@@ -102978,7 +102978,7 @@
       "source_location": "L5",
       "weight": 1.0,
       "source": "docs_superpowers_specs_2026_11_24_register_onboarding_design",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "confidence_score": 1.0
     },
     {
@@ -102988,7 +102988,7 @@
       "source_location": "L5",
       "weight": 1.0,
       "source": "docs_superpowers_specs_2026_11_24_tenant_boundary_integrity_design",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design",
       "confidence_score": 1.0
     },
     {
@@ -102997,8 +102997,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L15",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_1_konteks_keputusan_arsitektur_utama",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_1_konteks_keputusan_arsitektur_utama",
       "confidence_score": 1.0
     },
     {
@@ -103007,8 +103007,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L34",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_arsitektur_sistem_resolusi_request",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_arsitektur_sistem_resolusi_request",
       "confidence_score": 1.0
     },
     {
@@ -103017,8 +103017,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L127",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
       "confidence_score": 1.0
     },
     {
@@ -103027,8 +103027,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L174",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
       "confidence_score": 1.0
     },
     {
@@ -103037,8 +103037,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L201",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
       "confidence_score": 1.0
     },
     {
@@ -103047,8 +103047,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L243",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_6_permukaan_produk_frontend_auth_core_console",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_6_permukaan_produk_frontend_ten_auth_console",
       "confidence_score": 1.0
     },
     {
@@ -103057,8 +103057,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L260",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_7_urutan_fase_kriteria_diterima_prd_19",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_design_document_ten_auth_multi_tenant_iam_architecture_fase_0_5",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_7_urutan_fase_kriteria_diterima_prd_19",
       "confidence_score": 1.0
     },
     {
@@ -103067,8 +103067,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L71",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_arsitektur_sistem_resolusi_request",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_1_aturan_resolusi_tenant_fastify_5_rewriteurl_callback_onrequest",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_arsitektur_sistem_resolusi_request",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_1_aturan_resolusi_tenant_fastify_5_rewriteurl_callback_onrequest",
       "confidence_score": 1.0
     },
     {
@@ -103077,8 +103077,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L89",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_arsitektur_sistem_resolusi_request",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_2_per_tenant_better_auth_runtime_authruntimeregistry",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_arsitektur_sistem_resolusi_request",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_2_per_tenant_better_auth_runtime_authruntimeregistry",
       "confidence_score": 1.0
     },
     {
@@ -103087,8 +103087,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L109",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_arsitektur_sistem_resolusi_request",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_2_3_central_oauth_social_callback_dengan_one_time_exchange_code_prd_15",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_arsitektur_sistem_resolusi_request",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_2_3_central_oauth_social_callback_dengan_one_time_exchange_code_prd_15",
       "confidence_score": 1.0
     },
     {
@@ -103097,8 +103097,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L129",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_1_entitas_baru",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_1_entitas_baru",
       "confidence_score": 1.0
     },
     {
@@ -103107,8 +103107,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L140",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_2_perubahan_tabel_eksisting_isolasi_penuh_oauth_2_1_child_tables",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_2_perubahan_tabel_eksisting_isolasi_penuh_oauth_2_1_child_tables",
       "confidence_score": 1.0
     },
     {
@@ -103117,8 +103117,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L168",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_3_3_relaksasi_cancreateorganization",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_model_data_target_postgresql_drizzle_orm",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_3_3_relaksasi_cancreateorganization",
       "confidence_score": 1.0
     },
     {
@@ -103127,8 +103127,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L176",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_1_empat_lapis_resolusi_fitur",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_1_empat_lapis_resolusi_fitur",
       "confidence_score": 1.0
     },
     {
@@ -103137,8 +103137,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L189",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_4_2_keamanan_enkripsi_secret_rotasi_kunci_cryptoservice",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_feature_management_4_lapis_matriks_tier_enkripsi_secret",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_4_2_keamanan_enkripsi_secret_rotasi_kunci_cryptoservice",
       "confidence_score": 1.0
     },
     {
@@ -103147,8 +103147,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L203",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_1_tiga_lapisan_access_control",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_1_tiga_lapisan_access_control",
       "confidence_score": 1.0
     },
     {
@@ -103157,8 +103157,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L211",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_2_kontrak_integrasi_pos_prd_7_16_12",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_2_kontrak_integrasi_pos_prd_7_16_12",
       "confidence_score": 1.0
     },
     {
@@ -103167,8 +103167,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L229",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_5_3_struktur_modul_auth_core_api_patuh_spec_solid",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_access_control_integrasi_pos_struktur_modul_solid",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_5_3_struktur_modul_ten_auth_api_patuh_spec_solid",
       "confidence_score": 1.0
     },
     {
@@ -103177,8 +103177,8 @@
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L271",
       "weight": 1.0,
-      "source": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_7_urutan_fase_kriteria_diterima_prd_19",
-      "target": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_peta_verifikasi_kriteria_diterima_prd_19",
+      "source": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_7_urutan_fase_kriteria_diterima_prd_19",
+      "target": "docs_superpowers_specs_2026_11_24_ten_auth_multitenant_design_peta_verifikasi_kriteria_diterima_prd_19",
       "confidence_score": 1.0
     },
     {

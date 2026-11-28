@@ -4,7 +4,7 @@
 
 **Goal:** Memisahkan console menjadi shell platform (`/platform`) dan shell tenant (`/tenants/:tenantId`), dengan menu serta tombol yang mengikuti izin role platform dan mode dukungan baca-saja.
 
-**Architecture:** API menambah `GET /api/admin/me/permissions` yang mengembalikan matriks `auth_core_role` milik sesi tanpa `role:read`. Console memecah navigasi menjadi fungsi murni (`isPlatformActor`, `canPlatform`, `resolveConsoleHome`, `resolveTenantMode`, `redirectLegacyPath`, `filterNav`) plus dua layout TanStack Router. Halaman yang sudah ada pindah route. Tab detail tenant menjadi route anak. Guard API tidak diganti kuncinya.
+**Architecture:** API menambah `GET /api/admin/me/permissions` yang mengembalikan matriks `ten_auth_role` milik sesi tanpa `role:read`. Console memecah navigasi menjadi fungsi murni (`isPlatformActor`, `canPlatform`, `resolveConsoleHome`, `resolveTenantMode`, `redirectLegacyPath`, `filterNav`) plus dua layout TanStack Router. Halaman yang sudah ada pindah route. Tab detail tenant menjadi route anak. Guard API tidak diganti kuncinya.
 
 **Tech Stack:** TypeScript, NestJS 11, Fastify 5, Drizzle, Bun test, React 19, Vite, TanStack Router, TanStack Query, Zustand.
 
@@ -113,7 +113,7 @@ describe('PlatformActorPermissionsService', () => {
     });
   });
 
-  it('omits a slug that has no auth_core_role row', async () => {
+  it('omits a slug that has no ten_auth_role row', async () => {
     const service = serviceWith({
       user: { id: 'usr_1', role: 'ghost,auditor' },
       roles: { auditor: { auditLog: ['read'] } },
@@ -330,7 +330,7 @@ git add src/modules/platform-console/services/platform-actor-permissions.service
 git commit -m "$(cat <<'EOF'
 feat(rbac): expose the signed-in platform role matrix
 
-Console navigation has to filter menus without role:read, so the actor can read only their own auth_core_role rows.
+Console navigation has to filter menus without role:read, so the actor can read only their own ten_auth_role rows.
 EOF
 )"
 ```
@@ -1455,7 +1455,7 @@ git add src/components/layout/Can.tsx src/features scripts/routes.test.mjs
 git commit -m "$(cat <<'EOF'
 feat(console): hide actions the current actor cannot perform
 
-Platform buttons follow auth_core_role, and tenant write actions stay with the owner while support mode remains read-only.
+Platform buttons follow ten_auth_role, and tenant write actions stay with the owner while support mode remains read-only.
 EOF
 )"
 ```

@@ -27,7 +27,7 @@ Empat kategori akun tetap seperti yang sudah berjalan:
 1. Dua shell di dalam satu aplikasi. Satu akun memakai satu shell sesuai role.
 2. Operator bekerja di shell platform. Dari direktori tenant ia boleh membuka shell tenant yang sama dengan owner, dalam mode dukungan baca-saja, plus suspend, aktifkan, dan ganti tier.
 3. Organizations, API Keys, OAuth, dan user tenant keluar dari sidebar platform. Mereka menjadi route shell tenant dan menggantikan tab.
-4. Menu dan tombol platform mengikuti matriks `auth_core_role`. URL tanpa izin menampilkan keadaan tidak berwenang, tanpa data.
+4. Menu dan tombol platform mengikuti matriks `ten_auth_role`. URL tanpa izin menampilkan keadaan tidak berwenang, tanpa data.
 5. Dua pohon route: `/platform/...` dan `/tenants/:tenantId/...`.
 6. Kunci izin API tidak diganti. `organization:read` membuka direktori tenant, billing ledger, dan mode dukungan. `organization:update` mencakup buat entri billing, suspend, aktifkan, dan ganti tier. `authConfig:configure` membuka Feature & Tier Matrix, termasuk pembacaannya, karena endpoint GET saat ini memakai izin itu.
 7. Sesi hanya menyimpan slug role. Matriks dimuat dari `GET /api/admin/me/permissions`.
@@ -140,7 +140,7 @@ Redirect memilih tujuan dari shell akun yang sedang login. Rumah owner adalah sh
 
 ## 4. Izin aktor
 
-`GET /api/admin/me/permissions` mengembalikan daftar `{ slug, permissions }` untuk setiap slug pada `user.role` sesi. Akun platform mana pun boleh memanggilnya, tanpa `role:read`. Akun dengan `tenant_id` ditolak. Tanpa sesi mengembalikan 401. Slug yang tidak punya baris di `auth_core_role` tidak menyumbang izin.
+`GET /api/admin/me/permissions` mengembalikan daftar `{ slug, permissions }` untuk setiap slug pada `user.role` sesi. Akun platform mana pun boleh memanggilnya, tanpa `role:read`. Akun dengan `tenant_id` ditolak. Tanpa sesi mengembalikan 401. Slug yang tidak punya baris di `ten_auth_role` tidak menyumbang izin.
 
 Console menyimpan hasil itu di cache query. Pemeriksaan menu memakai aturan yang sama dengan `PlatformPermissionGuard`: salah satu role mengizinkan bila aksi ada pada resource, resource memuat `*`, atau resource `*` memuat aksi itu atau `*`. `listRoles` tidak dipakai untuk menyaring menu, karena endpoint itu membutuhkan `role:read`.
 

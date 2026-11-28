@@ -19,7 +19,7 @@
     "ast_hash": "76ae5041ad52381e47824f9265efda65",
     "semantic_hash": ""
   },
-  "drizzle/0000_auth_core_init.sql": {
+  "drizzle/0000_ten_auth_init.sql": {
     "mtime": 1795473401.394744,
     "ast_hash": "75c1d712049d3ff06522810ed06060f8",
     "semantic_hash": ""

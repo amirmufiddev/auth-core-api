@@ -704,7 +704,7 @@ CREATE TABLE "auth_feature_config" (
 	"updated_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE "auth_core_role" (
+CREATE TABLE "ten_auth_role" (
 	"id" text PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
 	"slug" text NOT NULL,
@@ -713,7 +713,7 @@ CREATE TABLE "auth_core_role" (
 	"permissions" jsonb DEFAULT '{}'::jsonb NOT NULL,
 	"created_at" timestamp DEFAULT now() NOT NULL,
 	"updated_at" timestamp DEFAULT now() NOT NULL,
-	CONSTRAINT "auth_core_role_slug_unique" UNIQUE("slug")
+	CONSTRAINT "ten_auth_role_slug_unique" UNIQUE("slug")
 );
 --> statement-breakpoint
 CREATE TABLE "audit_trail_logs" (

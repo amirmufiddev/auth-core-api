@@ -240,7 +240,7 @@ export const rbacSeeder: Seeder = {
     for (const roleRow of defaultConsoleRoles) {
       await pool.query(
         `
-        INSERT INTO "auth_core_role" ("id", "name", "slug", "description", "is_system", "permissions", "created_at", "updated_at")
+        INSERT INTO "ten_auth_role" ("id", "name", "slug", "description", "is_system", "permissions", "created_at", "updated_at")
         VALUES ($1, $2, $3, $4, $5, $6::jsonb, now(), now())
         ON CONFLICT ("slug") DO UPDATE
           SET "description" = EXCLUDED.description,

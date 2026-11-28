@@ -235,7 +235,7 @@ describe('PlatformPermissionGuard', () => {
     await expect(guard.canActivate(ctx)).rejects.toThrow(ForbiddenException);
   });
 
-  it('should reject when role is missing or not found in auth_core_role', async () => {
+  it('should reject when role is missing or not found in ten_auth_role', async () => {
     class DummyController {
       @RequirePlatformPermission('auditLog:read')
       listAuditLogs() {}

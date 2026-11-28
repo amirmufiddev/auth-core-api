@@ -12,9 +12,7 @@ function serviceWith(opts: {
   const roleRepo = {
     findBySlug: mock((slug: string) =>
       Promise.resolve(
-        opts.roles[slug]
-          ? { slug, permissions: opts.roles[slug] }
-          : null,
+        opts.roles[slug] ? { slug, permissions: opts.roles[slug] } : null,
       ),
     ),
   };
@@ -48,7 +46,7 @@ describe('PlatformActorPermissionsService', () => {
     });
   });
 
-  it('omits a slug that has no auth_core_role row', async () => {
+  it('omits a slug that has no ten_auth_role row', async () => {
     const service = serviceWith({
       user: { id: 'usr_1', role: 'ghost,auditor' },
       roles: { auditor: { auditLog: ['read'] } },

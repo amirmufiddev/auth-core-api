@@ -32,7 +32,7 @@ describe('RBAC Seeder', () => {
     }
   });
 
-  it('should execute inserts into auth_core_role in rbacSeeder.run', async () => {
+  it('should execute inserts into ten_auth_role in rbacSeeder.run', async () => {
     const executedQueries: string[] = [];
     const queryMock = mock((sql: string) => {
       executedQueries.push(sql);
@@ -45,7 +45,7 @@ describe('RBAC Seeder', () => {
     await rbacSeeder.run(fakeContext);
 
     expect(
-      executedQueries.some((q) => q.includes('INSERT INTO "auth_core_role"')),
+      executedQueries.some((q) => q.includes('INSERT INTO "ten_auth_role"')),
     ).toBe(true);
     expect(
       executedQueries.some((q) =>

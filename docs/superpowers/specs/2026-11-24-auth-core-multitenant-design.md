@@ -24,10 +24,10 @@ Berdasarkan PRD dan kesepakatan desain `/grill-me`, berikut 9 keputusan arsitekt
 6. **Katalog Fitur 4-Lapis & Kebijakan Downgrade:** Seluruh 54 fitur katalog Better Auth di-seed ke `auth_features` (fitur yang belum tersedia seperti `autumn` berstatus `coming_soon`). Saat tier tenant diturunkan atau fitur di-nonaktifkan oleh Operator, enforcement bersifat **fail-closed non-destruktif**: fitur mati saat resolusi runtime, sementara baris konfigurasi dan ciphertext secret tenant tetap tersimpan utuh di DB bila nanti di-upgrade kembali.
 7. **Pembayaran Platform:** Rilis ini menggunakan **Manual Tier & Billing Ledger** (`tenant_billing_records`): Operator menetapkan/mengubah tier serta mencatat status tagihan (`active`, `trialing`, `past_due`, `suspended`, `manual_invoice`), sementara Pelanggan melihat tier aktif dan riwayat tagihan secara read-only. Plugin payment gateway otomatis tetap opsional di sisi platform.
 8. **Frontend 3 Permukaan dalam 1 Aplikasi:** `auth-core-console` melayani 3 konteks route di TanStack Router:
-   - **Operator Console** (dilindungi permission `auth_core_role`),
+   - **Operator Console** (dilindungi permission `ten_auth_role`),
    - **Portal Pelanggan Amir** (`/tenants/*`, untuk akun platform yang memiliki/membuat tenant),
    - **Hosted Tenant Auth Pages** (`/t/$tenantSlug/login`, `/register`, `/verify-2fa`, `/consent`, `/accept-invitation` + deteksi otomatis berbasis subdomain).
-9. **Refactor Bertahap sesuai Spec SOLID:** Modul baru (`tenant`, `feature-tier`, `billing`, `customer-portal`, `tenant-context`) dibangun murni mengikuti spec SOLID (SRP ≤300 baris/service, DIP repository interface + injection token, pagination/filter di DB). Pada Fase 0, `AuthConsoleService` (1.594 baris) dipecah ke modul `platform-console`, guard permission `auth_core_role` ditegakkan, dan bug IDOR/secret/path diperbaiki.
+9. **Refactor Bertahap sesuai Spec SOLID:** Modul baru (`tenant`, `feature-tier`, `billing`, `customer-portal`, `tenant-context`) dibangun murni mengikuti spec SOLID (SRP ≤300 baris/service, DIP repository interface + injection token, pagination/filter di DB). Pada Fase 0, `AuthConsoleService` (1.594 baris) dipecah ke modul `platform-console`, guard permission `ten_auth_role` ditegakkan, dan bug IDOR/secret/path diperbaiki.
 
 ---
 
@@ -202,7 +202,7 @@ File `src/modules/auth/organization-access.ts` diubah agar setiap user tenant ak
 
 ### 5.1 Tiga Lapisan Access Control
 
-1. **Platform RBAC (`PlatformPermissionGuard`):** Membaca definisi `permissions` (`Record<string, string[]>`) dari tabel `auth_core_role` berdasarkan `session.user.role` (dengan syarat `session.user.tenantId === null`), menggantikan hardcode `@Roles(['super_admin', 'admin'])`. Role seperti `security_admin`, `support_agent`, dan `auditor` ditegakkan secara akurat sesuai matriks permission-nya.
+1. **Platform RBAC (`PlatformPermissionGuard`):** Membaca definisi `permissions` (`Record<string, string[]>`) dari tabel `ten_auth_role` berdasarkan `session.user.role` (dengan syarat `session.user.tenantId === null`), menggantikan hardcode `@Roles(['super_admin', 'admin'])`. Role seperti `security_admin`, `support_agent`, dan `auditor` ditegakkan secara akurat sesuai matriks permission-nya.
 2. **Tenant Ownership (`TenantOwnerGuard`):** Untuk endpoint `/api/portal/tenants/*`, memverifikasi `session.user.tenantId === null` dan `tenant.ownerUserId === session.user.id` (atau operator berhak bila mengakses endpoint operator `/api/admin/tenants/*`).
 3. **Organization RBAC + Cross-Tenant Protection:**
    - Memperluas `RlsContext` (`src/shared/database/rls-context.ts`) dan `RlsInterceptor` (`src/shared/database/rls.interceptor.ts`) agar menyimpan `{ tenantId: string | null; organizationId: string | null }`.

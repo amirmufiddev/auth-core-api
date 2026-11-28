@@ -278,7 +278,7 @@ git commit -m "feat(db): define multi-tenant schema with TS partial unique index
 Tulis test `platform-permission.guard.spec.ts`:
 
 - Menolak user dengan `session.user.tenantId !== null` meskipun `role === 'admin'`.
-- Mengizinkan `auditor` mengakses endpoint dengan `@RequirePlatformPermission('auditLog:read')`, tetapi menolak (`403`) saat mengakses `@RequirePlatformPermission('user:delete')` sesuai baris di `auth_core_role`.
+- Mengizinkan `auditor` mengakses endpoint dengan `@RequirePlatformPermission('auditLog:read')`, tetapi menolak (`403`) saat mengakses `@RequirePlatformPermission('user:delete')` sesuai baris di `ten_auth_role`.
 
 - [ ] **Step 2: Run test to verify it fails**
 
@@ -287,7 +287,7 @@ Expected: FAIL with module not found.
 
 - [ ] **Step 3: Implement guard & patch IDOR/secret bugs**
 
-Implementasikan `PlatformPermissionGuard` membaca `auth_core_role.permissions`. Di `auth-console.service.ts`:
+Implementasikan `PlatformPermissionGuard` membaca `ten_auth_role.permissions`. Di `auth-console.service.ts`:
 
 - Tambahkan filter `and(eq(organizationId, ...), eq(id, ...))` pada `updateOrganizationMemberRole`, `removeOrganizationMember`, dan `cancelOrganizationInvitation`.
 - Hapus fallback password `'Admin12345!'` di `createUser` (wajib kirim password atau generate random token + undang reset).

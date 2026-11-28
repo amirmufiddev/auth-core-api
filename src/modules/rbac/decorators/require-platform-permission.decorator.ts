@@ -7,7 +7,7 @@ import {
 
 /**
  * Restricts an endpoint to platform-level users (`tenantId === null`) whose
- * `auth_core_role.permissions` includes the given `"resource:action"` permission.
+ * `ten_auth_role.permissions` includes the given `"resource:action"` permission.
  */
 export const RequirePlatformPermission = (
   permission: string,
