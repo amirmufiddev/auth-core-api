@@ -48,6 +48,10 @@ import { MemberAcceptedBridge } from '@/modules/member';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { and, asc, eq } from 'drizzle-orm';
 import { canCreateOrganization } from '@/modules/auth/organization-access';
+import {
+  allowInsecureOAuthRedirectUri,
+  isOAuthHttpRedirectAllowedInCurrentEnv,
+} from '@/modules/auth/oauth-dev-redirect.util';
 import translationsId from '@/i18n/id/auth-errors.json';
 import translationsEn from '@/i18n/en/auth-errors.json';
 import { getSharedPool } from '@/database/database.module';
@@ -714,10 +718,12 @@ const buildPluginsConfig = (
   authDb: ReturnType<typeof drizzle>,
   databaseAdapter: unknown,
 ): unknown[] => {
-  const { appName, fallbackLanguage, baseUrl } =
+  const { appName, fallbackLanguage, baseUrl, nodeEnv } =
     deps.configService.get<AppConfig>('app', {
       infer: true,
     });
+  const oauthAllowHttpRedirects =
+    isOAuthHttpRedirectAllowedInCurrentEnv(nodeEnv);
   const {
     membershipLimit,
     organizationLimit,
@@ -1532,6 +1538,9 @@ const buildPluginsConfig = (
             activeOrgId,
           );
         },
+        ...(oauthAllowHttpRedirects
+          ? { allowInsecureRedirectUri: allowInsecureOAuthRedirectUri }
+          : {}),
       }),
     );
   }
