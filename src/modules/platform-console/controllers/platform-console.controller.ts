@@ -53,7 +53,7 @@ interface AuthSessionContext {
   };
 }
 
-@ApiTags('Auth Core Console')
+@ApiTags('Ten Auth Console')
 @ApiBearerAuth()
 @Controller({ path: 'api/authcore', version: VERSION_NEUTRAL })
 export class PlatformConsoleController {
@@ -96,14 +96,16 @@ export class PlatformConsoleController {
 
   @Get('metrics')
   @RequirePlatformPermission('user:read')
-  @ApiOperation({ summary: 'KPI & metrik ringkas Auth Core' })
+  @ApiOperation({ summary: 'KPI & metrik ringkas Ten Auth' })
   async getMetrics() {
     return this.metricsService.getDashboardMetrics();
   }
 
   @Get('users')
   @RequirePlatformPermission('user:read')
-  @ApiOperation({ summary: 'Daftar user terpaginasi (platform atau semua tenant)' })
+  @ApiOperation({
+    summary: 'Daftar user terpaginasi (platform atau semua tenant)',
+  })
   async listUsers(
     @Query('page') page = '0',
     @Query('pageSize') pageSize = '10',
@@ -116,8 +118,7 @@ export class PlatformConsoleController {
     @Query('scope') legacyScope?: string,
   ) {
     const paging = normalizePagination(Number(page), Number(pageSize));
-    const includeAllTenants =
-      userScope === 'all' || legacyScope === 'all';
+    const includeAllTenants = userScope === 'all' || legacyScope === 'all';
     return this.usersService.listUsers({
       page: paging.page,
       pageSize: paging.pageSize,
@@ -179,7 +180,7 @@ export class PlatformConsoleController {
 
   @Get('roles')
   @RequirePlatformPermission('role:read')
-  @ApiOperation({ summary: 'Daftar role RBAC Auth Core' })
+  @ApiOperation({ summary: 'Daftar role RBAC Ten Auth' })
   async listRoles() {
     return this.rolesService.listRoles();
   }

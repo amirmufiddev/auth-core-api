@@ -214,7 +214,7 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     {
       resource: 'billing',
       displayName: 'Billing',
-      description: 'Tagihan Auth Core milik tenant.',
+      description: 'Tagihan Ten Auth milik tenant.',
       actions: [
         {
           action: 'read',
@@ -253,7 +253,10 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     },
   ];
 
-export function defaultOrganizationStatement(): Record<string, readonly string[]> {
+export function defaultOrganizationStatement(): Record<
+  string,
+  readonly string[]
+> {
   return Object.fromEntries(
     DEFAULT_ORGANIZATION_CATALOG.map((resource) => [
       resource.resource,
@@ -264,8 +267,9 @@ export function defaultOrganizationStatement(): Record<string, readonly string[]
 
 function actionsOf(resource: string): string[] {
   return (
-    DEFAULT_ORGANIZATION_CATALOG.find((item) => item.resource === resource)
-      ?.actions.map((action) => action.action) ?? []
+    DEFAULT_ORGANIZATION_CATALOG.find(
+      (item) => item.resource === resource,
+    )?.actions.map((action) => action.action) ?? []
   );
 }
 

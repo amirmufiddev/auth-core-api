@@ -5,7 +5,7 @@
 - **Spec terkait:** [2026-11-24-auth-core-multitenant-design.md](./2026-11-24-auth-core-multitenant-design.md)
 - **Kode yang disentuh:** `auth-core-console` (navigasi, route, halaman) dan `auth-core-api` (satu endpoint izin aktor)
 
-Dokumen ini merapikan permukaan console setelah Auth Core menjadi multi-tenant. Keputusan 8 pada spec multi-tenant tetap berlaku: satu aplikasi console melayani operator, portal pelanggan, dan hosted auth. Yang berubah adalah cara operator dan pemilik tenant bernavigasi. Halaman hosted `/t/:slug/*` tidak berubah.
+Dokumen ini merapikan permukaan console setelah Ten Auth menjadi multi-tenant. Keputusan 8 pada spec multi-tenant tetap berlaku: satu aplikasi console melayani operator, portal pelanggan, dan hosted auth. Yang berubah adalah cara operator dan pemilik tenant bernavigasi. Halaman hosted `/t/:slug/*` tidak berubah.
 
 ## 1. Masalah
 
@@ -13,12 +13,12 @@ Sidebar di `auth-core-console/src/config/menus.ts` masih satu pohon untuk semua 
 
 Empat kategori akun tetap seperti yang sudah berjalan:
 
-| Kategori | `user.tenant_id` | `user.role` | Console |
-| --- | --- | --- | --- |
-| Operator platform | `NULL` | slug platform, misalnya `super_admin` | Shell platform |
-| Pemilik tenant | `NULL` | `user`, dan `tenant.owner_user_id` menunjuk akun ini | Shell tenant |
-| End-user tenant | `ten_...` | `NULL` | Tidak masuk console. Login di `/t/:slug` |
-| Member organisasi | `ten_...` | `NULL`, role ada di `member` | Tidak masuk console. Login di `/t/:slug` |
+| Kategori          | `user.tenant_id` | `user.role`                                          | Console                                  |
+| ----------------- | ---------------- | ---------------------------------------------------- | ---------------------------------------- |
+| Operator platform | `NULL`           | slug platform, misalnya `super_admin`                | Shell platform                           |
+| Pemilik tenant    | `NULL`           | `user`, dan `tenant.owner_user_id` menunjuk akun ini | Shell tenant                             |
+| End-user tenant   | `ten_...`        | `NULL`                                               | Tidak masuk console. Login di `/t/:slug` |
+| Member organisasi | `ten_...`        | `NULL`, role ada di `member`                         | Tidak masuk console. Login di `/t/:slug` |
 
 `user.role` adalah otorisasi platform. `member.role` adalah otorisasi organisasi di dalam tenant. Console ini tidak menampilkan menu berdasarkan `member.role`.
 
@@ -39,18 +39,18 @@ Gerbang `_authenticated` hanya memastikan ada sesi. Dua layout anak merender sid
 
 ### 3.1 Shell platform
 
-| Route | Isi | Menu tampil bila |
-| --- | --- | --- |
-| `/platform` | Overview | Setiap akun yang masuk shell ini |
-| `/platform/tenants` | Direktori tenant | `organization:read` |
-| `/platform/tiers` | Feature & Tier Matrix | `authConfig:configure` |
-| `/platform/billing` | Billing ledger | `organization:read` |
-| `/platform/staff` | Staf platform, `tenant_id` kosong | `user:read` |
-| `/platform/roles` | Role platform, `user.role` | `role:read` |
-| `/platform/sessions` | Sesi staf | `session:read` |
-| `/platform/audit` | Audit platform | `auditLog:read` |
-| `/platform/auth-features` | Plugin layanan | `authConfig:read` atau `authConfig:configure` |
-| `/platform/account` | Akun | Setiap akun yang masuk shell ini |
+| Route                     | Isi                               | Menu tampil bila                              |
+| ------------------------- | --------------------------------- | --------------------------------------------- |
+| `/platform`               | Overview                          | Setiap akun yang masuk shell ini              |
+| `/platform/tenants`       | Direktori tenant                  | `organization:read`                           |
+| `/platform/tiers`         | Feature & Tier Matrix             | `authConfig:configure`                        |
+| `/platform/billing`       | Billing ledger                    | `organization:read`                           |
+| `/platform/staff`         | Staf platform, `tenant_id` kosong | `user:read`                                   |
+| `/platform/roles`         | Role platform, `user.role`        | `role:read`                                   |
+| `/platform/sessions`      | Sesi staf                         | `session:read`                                |
+| `/platform/audit`         | Audit platform                    | `auditLog:read`                               |
+| `/platform/auth-features` | Plugin layanan                    | `authConfig:read` atau `authConfig:configure` |
+| `/platform/account`       | Akun                              | Setiap akun yang masuk shell ini              |
 
 Tombol tulis pada halaman itu memakai aksi yang sama dengan API:
 
@@ -71,17 +71,17 @@ Izin `apiKey`, `oauthClient`, dan `sso` tidak membuka item menu platform. Matrik
 
 `/tenants` adalah daftar tenant milik owner, plus aksi buat tenant. Halaman ini tidak memakai sidebar tenant.
 
-| Route | Isi |
-| --- | --- |
-| `/tenants/:tenantId` | Ringkasan tenant |
-| `/tenants/:tenantId/settings` | Pengaturan |
-| `/tenants/:tenantId/features` | IAM Features |
-| `/tenants/:tenantId/oauth-clients` | OAuth 2.1 / MCP |
-| `/tenants/:tenantId/api-keys` | API Keys |
-| `/tenants/:tenantId/users` | User tenant |
-| `/tenants/:tenantId/organizations` | Organisasi di dalam tenant |
-| `/tenants/:tenantId/billing` | Ringkasan billing |
-| `/tenants/:tenantId/account` | Akun, komponen yang sama dengan akun platform |
+| Route                              | Isi                                           |
+| ---------------------------------- | --------------------------------------------- |
+| `/tenants/:tenantId`               | Ringkasan tenant                              |
+| `/tenants/:tenantId/settings`      | Pengaturan                                    |
+| `/tenants/:tenantId/features`      | IAM Features                                  |
+| `/tenants/:tenantId/oauth-clients` | OAuth 2.1 / MCP                               |
+| `/tenants/:tenantId/api-keys`      | API Keys                                      |
+| `/tenants/:tenantId/users`         | User tenant                                   |
+| `/tenants/:tenantId/organizations` | Organisasi di dalam tenant                    |
+| `/tenants/:tenantId/billing`       | Ringkasan billing                             |
+| `/tenants/:tenantId/account`       | Akun, komponen yang sama dengan akun platform |
 
 Panel yang sekarang ada di `PortalTenantDetailPage` pindah menjadi halaman route. Form dan pemanggilan API-nya tetap. Tab dihapus.
 
@@ -122,21 +122,21 @@ Shell tenant milik owner menampilkan switcher tenant dari daftar tenant miliknya
 
 Redirect memilih tujuan dari shell akun yang sedang login. Rumah owner adalah shell tenant tunggalnya, atau `/tenants` bila tenant-nya bukan tepat satu.
 
-| Path lama | Akun platform | Owner |
-| --- | --- | --- |
-| `/dashboard` | `/platform` | Rumah owner |
-| `/users` | `/platform/staff` | `/tenants/:id/users` bila tepat satu tenant, selain itu rumah owner |
-| `/roles` | `/platform/roles` | Rumah owner |
-| `/sessions` | `/platform/sessions` | Rumah owner |
-| `/audit-logs` | `/platform/audit` | Rumah owner |
-| `/auth-features` | `/platform/auth-features` | Rumah owner |
-| `/api-keys` | `/platform` | `/tenants/:id/api-keys` bila tepat satu tenant, selain itu rumah owner |
-| `/organizations` | `/platform` | `/tenants/:id/organizations` bila tepat satu tenant, selain itu rumah owner |
-| `/admin-tenants` | `/platform/tenants` | Rumah owner |
-| `/admin-tiers` | `/platform/tiers` | Rumah owner |
-| `/admin-billing` | `/platform/billing` | Rumah owner |
-| `/account` | `/platform/account` | `/tenants/:id/account` bila tepat satu tenant, selain itu `/tenants` |
-| `/tenants/:id` bentuk tab | Shell tenant mode dukungan bila ada `organization:read`, selain itu tidak berwenang | Ringkasan tenant bila ia owner, selain itu tidak berwenang |
+| Path lama                 | Akun platform                                                                       | Owner                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `/dashboard`              | `/platform`                                                                         | Rumah owner                                                                 |
+| `/users`                  | `/platform/staff`                                                                   | `/tenants/:id/users` bila tepat satu tenant, selain itu rumah owner         |
+| `/roles`                  | `/platform/roles`                                                                   | Rumah owner                                                                 |
+| `/sessions`               | `/platform/sessions`                                                                | Rumah owner                                                                 |
+| `/audit-logs`             | `/platform/audit`                                                                   | Rumah owner                                                                 |
+| `/auth-features`          | `/platform/auth-features`                                                           | Rumah owner                                                                 |
+| `/api-keys`               | `/platform`                                                                         | `/tenants/:id/api-keys` bila tepat satu tenant, selain itu rumah owner      |
+| `/organizations`          | `/platform`                                                                         | `/tenants/:id/organizations` bila tepat satu tenant, selain itu rumah owner |
+| `/admin-tenants`          | `/platform/tenants`                                                                 | Rumah owner                                                                 |
+| `/admin-tiers`            | `/platform/tiers`                                                                   | Rumah owner                                                                 |
+| `/admin-billing`          | `/platform/billing`                                                                 | Rumah owner                                                                 |
+| `/account`                | `/platform/account`                                                                 | `/tenants/:id/account` bila tepat satu tenant, selain itu `/tenants`        |
+| `/tenants/:id` bentuk tab | Shell tenant mode dukungan bila ada `organization:read`, selain itu tidak berwenang | Ringkasan tenant bila ia owner, selain itu tidak berwenang                  |
 
 ## 4. Izin aktor
 

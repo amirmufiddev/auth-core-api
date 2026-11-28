@@ -115,7 +115,7 @@ export const rbacSeeder: Seeder = {
         name: 'Super Admin',
         slug: 'super_admin',
         description:
-          'Akses penuh ke seluruh layanan Auth Core, RBAC, dan konfigurasi layanan autentikasi.',
+          'Akses penuh ke seluruh layanan Ten Auth, RBAC, dan konfigurasi layanan autentikasi.',
         isSystem: true,
         permissions: {
           tenant: ['read', 'create', 'update'],

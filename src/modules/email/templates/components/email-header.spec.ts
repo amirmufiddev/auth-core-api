@@ -10,9 +10,9 @@ describe('renderEmailHeader', () => {
   it('should render logo when logoUrl is provided', () => {
     const html = renderEmailHeader({
       displayName: 'Acme Org',
-      logoUrl: 'https://api.example.com/uploads/logo.png',
+      logoUrl: 'https://api.example.com/uploads/logo.webp',
     });
-    expect(html).toContain('src="https://api.example.com/uploads/logo.png"');
+    expect(html).toContain('src="https://api.example.com/uploads/logo.webp"');
     expect(html).toContain('alt="Acme Org"');
   });
 

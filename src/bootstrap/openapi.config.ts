@@ -16,7 +16,7 @@ export async function configureOpenApi(
   const baseUrl = config.get<string>('app.baseUrl', { infer: true }) ?? '';
 
   const customSpec = new DocumentBuilder()
-    .setTitle('Auth Core API')
+    .setTitle('Ten Auth API')
     .setDescription('Centralized IAM & Better Auth Service API')
     .setVersion(
       config.get<string>('app.appVersion', { infer: true }) ?? '1.0.0',

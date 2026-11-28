@@ -1,8 +1,8 @@
-# Auth Core Multi-Tenant Implementation Plan
+# Ten Auth Multi-Tenant Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Mengubah Auth Core dari layanan Better Auth single-instance menjadi platform IAM multi-tenant terisolasi penuh (Fase 0–5) lengkap dengan 4-tier feature management terenkripsi, Portal Pelanggan, Operator Console, dan Hosted Tenant Auth Pages.
+**Goal:** Mengubah Ten Auth dari layanan Better Auth single-instance menjadi platform IAM multi-tenant terisolasi penuh (Fase 0–5) lengkap dengan 4-tier feature management terenkripsi, Portal Pelanggan, Operator Console, dan Hosted Tenant Auth Pages.
 
 **Architecture:** Satu deployment NestJS 11 + Fastify 5 dengan dua tahap resolusi tenant sebelum controller/handler: `FastifyAdapter({ rewriteUrl })` (sinkron sebelum routing `find-my-way` untuk melepas `/t/<slug>` pada `/t/<slug>/api/*`) dan callback `registerTenantResolverHook` (`onRequest` hook non-`async` yang mengikat `TenantContextStorage` ALS) untuk mengarahkan request ke `AuthRuntimeRegistry` (1 instance Platform + LRU cache Better Auth per `${tenantId}:${source}:${configVersion}:${catalogVersion}` berbagi satu PG pool & Redis client) dan modul bisnis SOLID (`tenant`, `feature-tier`, `billing`, `customer-portal`, `tenant-context`, `platform-console`). Frontend `auth-core-console` menyajikan 3 permukaan dalam satu aplikasi TanStack Router.
 
@@ -12,12 +12,12 @@
 
 ## Progress (ledger: `auth-core-api/.superpowers/sdd/progress.md`)
 
-| Status | Detail |
-|--------|--------|
-| **Task 1–20** | Selesai (branch `feat/multitenant-iam`) |
-| **E2E** | `test/multitenant-acceptance.e2e-spec.ts` — 6/6 pass |
+| Status                               | Detail                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| **Task 1–20**                        | Selesai (branch `feat/multitenant-iam`)                                                                 |
+| **E2E**                              | `test/multitenant-acceptance.e2e-spec.ts` — 6/6 pass                                                    |
 | **Verifikasi terakhir (2026-11-24)** | API: `bun test` 669 pass, lint, build OK · Console: typecheck, lint (0 errors), `test:routes`, build OK |
-| **Checkbox step di bawah** | Belum disinkronkan per-step; gunakan ledger + git sebagai sumber kebenaran |
+| **Checkbox step di bawah**           | Belum disinkronkan per-step; gunakan ledger + git sebagai sumber kebenaran                              |
 
 ## Global Constraints
 
@@ -233,7 +233,7 @@ Expected: FAIL because new tables, `tenantId` columns, and `authTiersSeeder` are
 
 - [ ] **Step 3: Implement schemas, rebuild Drizzle baseline migration, register `authTiersSeeder`, and keep legacy callers compilable**
 
-Buat 5 file schema baru sesuai Spec §3.1, perbarui tabel eksisting sesuai Spec §3.2 (deklarasikan seluruh 6 partial unique index langsung di `better-auth-user.ts` menggunakan `uniqueIndex(...).on(...).where(sql\`...\`)`, tanpa edit manual SQL migrasi), buat `auth-tiers.seed.ts`dan daftarkan di`seed.ts`sebelum`adminSeeder`. Tambahkan penyesuaian kompilasi minimal sementara pada pemanggil eksisting (`auth-console.service.ts` dan `auth-feature-config.service.ts`) yang menyisipkan/membaca `organization.tenantId` dan `auth_feature_config` agar `bun run build` tetap hijau sebelum refactor Task 5 & Task 16. Hapus snapshot lama di `auth-core-api/drizzle/`dan jalankan`bun run db:generate`(verifikasi hasil SQL berisi`CREATE UNIQUE INDEX ... WHERE`).
+Buat 5 file schema baru sesuai Spec §3.1, perbarui tabel eksisting sesuai Spec §3.2 (deklarasikan seluruh 6 partial unique index langsung di `better-auth-user.ts` menggunakan `uniqueIndex(...).on(...).where(sql\`...\`)`, tanpa edit manual SQL migrasi), buat `auth-tiers.seed.ts`dan daftarkan di`seed.ts`sebelum`adminSeeder`. Tambahkan penyesuaian kompilasi minimal sementara pada pemanggil eksisting (`auth-console.service.ts`dan`auth-feature-config.service.ts`) yang menyisipkan/membaca `organization.tenantId`dan`auth_feature_config`agar`bun run build`tetap hijau sebelum refactor Task 5 & Task 16. Hapus snapshot lama di`auth-core-api/drizzle/`dan jalankan`bun run db:generate`(verifikasi hasil SQL berisi`CREATE UNIQUE INDEX ... WHERE`).
 
 - [ ] **Step 4: Run tests & build to verify schema compiles**
 
@@ -606,7 +606,10 @@ git commit -m "feat(console): add operator tenants/billing pages and customer te
     static get(): ResolvedTenantContext;
   }
   export function createTenantRewriteUrl(): (
-    req: IncomingMessage & { __tenantPathSlug?: string; __tenantOriginalUrl?: string },
+    req: IncomingMessage & {
+      __tenantPathSlug?: string;
+      __tenantOriginalUrl?: string;
+    },
   ) => string;
   export function registerTenantResolverHook(
     app: NestFastifyApplication,

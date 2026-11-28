@@ -24,7 +24,7 @@ export class OperatorFeatureTierController {
 
   @Get('features')
   @RequirePlatformPermission('tier:read')
-  @ApiOperation({ summary: 'Daftar seluruh fitur pada katalog Auth Core' })
+  @ApiOperation({ summary: 'Daftar seluruh fitur pada katalog Ten Auth' })
   async listFeatures() {
     return this.catalogService.listFeatures();
   }

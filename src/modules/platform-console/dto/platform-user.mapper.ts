@@ -3,7 +3,7 @@ import type { User } from '@/database/schema';
 export function mapPlatformUserRecord(
   u: User,
   passkeyCount = 0,
-  organizationName = 'Auth Core HQ',
+  organizationName = 'Ten Auth HQ',
 ) {
   return {
     id: u.id,

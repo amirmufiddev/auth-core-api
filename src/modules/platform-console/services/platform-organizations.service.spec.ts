@@ -73,7 +73,7 @@ describe('PlatformOrganizationsService', () => {
 
     const configService = {
       get: mock((key: string) => {
-        if (key === 'app') return { appName: 'Auth Core' };
+        if (key === 'app') return { appName: 'Ten Auth' };
         if (key === 'auth.clientUrl') return 'http://localhost:2000';
         return undefined;
       }),

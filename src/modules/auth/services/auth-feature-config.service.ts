@@ -182,7 +182,7 @@ export class AuthFeatureConfigService implements OnModuleInit {
       throw new ForbiddenException({
         code: 'FEATURE_DISABLED',
         featureId: id,
-        message: `Fitur "${meta?.name ?? id}" sedang dinonaktifkan di Auth Core.`,
+        message: `Fitur "${meta?.name ?? id}" sedang dinonaktifkan di Ten Auth.`,
       });
     }
   }

@@ -91,7 +91,7 @@ export class PlatformUsersService {
       role: found.role ?? 'user',
       emailVerified: found.emailVerified,
       twoFactorEnabled: Boolean(found.twoFactorEnabled),
-      organizationName: relations.organizationName ?? 'Auth Core HQ',
+      organizationName: relations.organizationName ?? 'Ten Auth HQ',
       avatarUrl: found.image ?? undefined,
       linkedProviders: linkedProviders.length > 0 ? linkedProviders : ['email'],
       passkeys: relations.passkeys.map((pk) => ({
@@ -120,7 +120,7 @@ export class PlatformUsersService {
         mapPlatformUserRecord(
           u,
           passkeyCounts.get(u.id) ?? 0,
-          orgNames.get(u.id) ?? 'Auth Core HQ',
+          orgNames.get(u.id) ?? 'Ten Auth HQ',
         ),
       ),
       total,
@@ -161,7 +161,7 @@ export class PlatformUsersService {
     if (!hasExplicitPassword) {
       const appName =
         this.configService.get<AppConfig>('app', { infer: true })?.appName ??
-        'Auth Core';
+        'Ten Auth';
       const clientUrl =
         this.configService.get<string>('auth.clientUrl', { infer: true }) ??
         'http://localhost:2000';
@@ -185,7 +185,7 @@ export class PlatformUsersService {
     return mapPlatformUserRecord(
       created,
       0,
-      input.organizationName || 'Auth Core HQ',
+      input.organizationName || 'Ten Auth HQ',
     );
   }
 
@@ -229,7 +229,7 @@ export class PlatformUsersService {
     return mapPlatformUserRecord(
       updated,
       0,
-      patch.organizationName || 'Auth Core HQ',
+      patch.organizationName || 'Ten Auth HQ',
     );
   }
 

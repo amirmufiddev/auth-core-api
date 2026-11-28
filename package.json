@@ -1,7 +1,7 @@
 {
   "name": "auth-core-api",
   "version": "1.0.0",
-  "description": "Auth Core — Centralized IAM & Better Auth Service API (NestJS 11, Fastify, Drizzle)",
+  "description": "Ten Auth — Centralized IAM & Better Auth Service API (NestJS 11, Fastify, Drizzle)",
   "keywords": [
     "nestjs",
     "fastify",

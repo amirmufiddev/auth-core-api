@@ -40,7 +40,7 @@ import { GlobalCacheModule } from './common/cache/cache.module';
 import { CryptoModule } from './common/crypto';
 
 /**
- * Auth Core `AppModule` — auth, member, rbac, upload, health, email.
+ * Ten Auth `AppModule` — auth, member, rbac, upload, health, email.
  */
 @Module({
   imports: [

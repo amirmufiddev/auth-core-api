@@ -211,7 +211,7 @@ export class PlatformOrganizationsService {
 
     const appName =
       this.configService.get<AppConfig>('app', { infer: true })?.appName ??
-      'Auth Core';
+      'Ten Auth';
     const clientUrl =
       this.configService.get<string>('auth.clientUrl', { infer: true }) ??
       'http://localhost:2000';

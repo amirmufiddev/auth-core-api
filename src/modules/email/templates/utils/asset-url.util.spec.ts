@@ -16,56 +16,56 @@ describe('resolveAbsoluteAssetUrl', () => {
   it('should return absolute URL unchanged when it is a safe http/https URL', () => {
     expect(
       resolveAbsoluteAssetUrl(
-        'https://cdn.example.com/logo.png',
+        'https://cdn.example.com/logo.webp',
         'https://api.example.com',
       ),
-    ).toBe('https://cdn.example.com/logo.png');
+    ).toBe('https://cdn.example.com/logo.webp');
     expect(
       resolveAbsoluteAssetUrl(
-        'http://cdn.example.com/logo.png',
+        'http://cdn.example.com/logo.webp',
         'https://api.example.com',
       ),
-    ).toBe('http://cdn.example.com/logo.png');
+    ).toBe('http://cdn.example.com/logo.webp');
   });
 
   it('should prepend baseUrl for relative paths', () => {
     expect(
-      resolveAbsoluteAssetUrl('/uploads/logo.png', 'https://api.example.com'),
-    ).toBe('https://api.example.com/uploads/logo.png');
+      resolveAbsoluteAssetUrl('/uploads/logo.webp', 'https://api.example.com'),
+    ).toBe('https://api.example.com/uploads/logo.webp');
     expect(
-      resolveAbsoluteAssetUrl('uploads/logo.png', 'https://api.example.com/'),
-    ).toBe('https://api.example.com/uploads/logo.png');
+      resolveAbsoluteAssetUrl('uploads/logo.webp', 'https://api.example.com/'),
+    ).toBe('https://api.example.com/uploads/logo.webp');
   });
 
   it('should return undefined when baseUrl is empty/undefined and path is relative', () => {
     expect(
-      resolveAbsoluteAssetUrl('/uploads/logo.png', undefined),
+      resolveAbsoluteAssetUrl('/uploads/logo.webp', undefined),
     ).toBeUndefined();
-    expect(resolveAbsoluteAssetUrl('/uploads/logo.png', null)).toBeUndefined();
-    expect(resolveAbsoluteAssetUrl('/uploads/logo.png', '')).toBeUndefined();
-    expect(resolveAbsoluteAssetUrl('uploads/logo.png', '')).toBeUndefined();
+    expect(resolveAbsoluteAssetUrl('/uploads/logo.webp', null)).toBeUndefined();
+    expect(resolveAbsoluteAssetUrl('/uploads/logo.webp', '')).toBeUndefined();
+    expect(resolveAbsoluteAssetUrl('uploads/logo.webp', '')).toBeUndefined();
   });
 
   it('should still resolve absolute http/https URLs when baseUrl is empty/undefined', () => {
     expect(
-      resolveAbsoluteAssetUrl('https://cdn.example.com/logo.png', undefined),
-    ).toBe('https://cdn.example.com/logo.png');
+      resolveAbsoluteAssetUrl('https://cdn.example.com/logo.webp', undefined),
+    ).toBe('https://cdn.example.com/logo.webp');
     expect(
-      resolveAbsoluteAssetUrl('https://cdn.example.com/logo.png', null),
-    ).toBe('https://cdn.example.com/logo.png');
+      resolveAbsoluteAssetUrl('https://cdn.example.com/logo.webp', null),
+    ).toBe('https://cdn.example.com/logo.webp');
     expect(
-      resolveAbsoluteAssetUrl('https://cdn.example.com/logo.png', ''),
-    ).toBe('https://cdn.example.com/logo.png');
+      resolveAbsoluteAssetUrl('https://cdn.example.com/logo.webp', ''),
+    ).toBe('https://cdn.example.com/logo.webp');
   });
 
   it('should return undefined when resolved relative URL is not a safe http/https URL', () => {
     // Base URL must itself be a safe http/https URL; otherwise resolution
     // produces an unsafe value and we reject it.
     expect(
-      resolveAbsoluteAssetUrl('/uploads/logo.png', 'not-a-valid-url'),
+      resolveAbsoluteAssetUrl('/uploads/logo.webp', 'not-a-valid-url'),
     ).toBeUndefined();
     expect(
-      resolveAbsoluteAssetUrl('/uploads/logo.png', 'javascript:alert(1)'),
+      resolveAbsoluteAssetUrl('/uploads/logo.webp', 'javascript:alert(1)'),
     ).toBeUndefined();
   });
 });

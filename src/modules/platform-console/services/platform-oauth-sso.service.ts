@@ -141,7 +141,7 @@ export class PlatformOAuthSsoService {
         protocol,
         domain: p.domain,
         domainVerified: Boolean(p.domainVerified),
-        organizationName: organizationName ?? 'Auth Core HQ',
+        organizationName: organizationName ?? 'Ten Auth HQ',
         scimEnabled,
         scimGroupMappings: [
           { idpGroup: 'Administrators', appRole: 'org_manager' },

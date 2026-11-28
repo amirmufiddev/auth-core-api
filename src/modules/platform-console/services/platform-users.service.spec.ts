@@ -121,7 +121,7 @@ describe('PlatformUsersService', () => {
 
     const configService = {
       get: mock((key: string) => {
-        if (key === 'app') return { appName: 'Auth Core' };
+        if (key === 'app') return { appName: 'Ten Auth' };
         if (key === 'auth.clientUrl') return 'http://localhost:2000';
         return undefined;
       }),
@@ -156,7 +156,7 @@ describe('PlatformUsersService', () => {
     ).mockResolvedValue(new Map([['usr_plat_1', 2]]));
     (
       mocks.userRepo.getPrimaryOrgNames as ReturnType<typeof mock>
-    ).mockResolvedValue(new Map([['usr_plat_1', 'Auth Core HQ']]));
+    ).mockResolvedValue(new Map([['usr_plat_1', 'Ten Auth HQ']]));
 
     const service = new PlatformUsersService(
       mocks.userRepo,
@@ -197,7 +197,7 @@ describe('PlatformUsersService', () => {
       id: 'usr_plat_1',
       email: 'plat@authcore.io',
       passkeyCount: 2,
-      organizationName: 'Auth Core HQ',
+      organizationName: 'Ten Auth HQ',
     });
   });
 

@@ -171,7 +171,7 @@ describe('auth factory', () => {
       },
       organization: {
         name: 'Acme Org',
-        logo: '/uploads/public/org-1/logo.png',
+        logo: '/uploads/public/org-1/logo.webp',
       },
     });
 
@@ -186,7 +186,7 @@ describe('auth factory', () => {
     expect(sendArgs.html).toContain('Acme Org');
     expect(sendArgs.html).toContain('Owner Name');
     expect(sendArgs.html).toContain(
-      'http://localhost:2001/uploads/public/org-1/logo.png',
+      'http://localhost:2001/uploads/public/org-1/logo.webp',
     );
   });
 

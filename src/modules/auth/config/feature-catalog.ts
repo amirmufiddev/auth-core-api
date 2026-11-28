@@ -182,7 +182,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     available: true,
     defaultEnabled: true,
     defaultSettings: {
-      issuer: 'Auth Core',
+      issuer: 'Ten Auth',
       totpDigits: '6',
       backupCodeAmount: 10,
     },
@@ -196,7 +196,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
     defaultEnabled: true,
     defaultSettings: {
       rpID: 'localhost',
-      rpName: 'Auth Core Identity',
+      rpName: 'Ten Auth Identity',
       authenticatorAttachment: 'any',
     },
   },

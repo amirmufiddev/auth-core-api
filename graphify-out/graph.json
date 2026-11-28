@@ -27774,14 +27774,14 @@
       "norm_label": "2026-11-24-auth-core-multitenant-plan.md"
     },
     {
-      "label": "Auth Core Multi-Tenant Implementation Plan",
+      "label": "Ten Auth Multi-Tenant Implementation Plan",
       "file_type": "document",
       "source_file": "docs/superpowers/plans/2026-11-24-auth-core-multitenant-plan.md",
       "source_location": "L1",
       "_origin": "ast",
       "id": "docs_superpowers_plans_2026_11_24_auth_core_multitenant_plan_auth_core_multi_tenant_implementation_plan",
       "community": 39,
-      "norm_label": "auth core multi-tenant implementation plan"
+      "norm_label": "Ten Auth multi-tenant implementation plan"
     },
     {
       "label": "Progress (ledger: `auth-core-api/.superpowers/sdd/progress.md`)",
@@ -28984,14 +28984,14 @@
       "norm_label": "2026-11-24-auth-core-multitenant-design.md"
     },
     {
-      "label": "Design Document: Auth Core Multi-Tenant IAM Architecture (Fase 0\u20135)",
+      "label": "Design Document: Ten Auth Multi-Tenant IAM Architecture (Fase 0\u20135)",
       "file_type": "document",
       "source_file": "docs/superpowers/specs/2026-11-24-auth-core-multitenant-design.md",
       "source_location": "L1",
       "_origin": "ast",
       "id": "docs_superpowers_specs_2026_11_24_auth_core_multitenant_design_design_document_auth_core_multi_tenant_iam_architecture_fase_0_5",
       "community": 60,
-      "norm_label": "design document: auth core multi-tenant iam architecture (fase 0\u20135)"
+      "norm_label": "design document: Ten Auth multi-tenant iam architecture (fase 0\u20135)"
     },
     {
       "label": "1. Konteks & Keputusan Arsitektur Utama",

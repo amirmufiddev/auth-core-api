@@ -1,4 +1,4 @@
-# Design Document: Auth Core Multi-Tenant IAM Architecture (Fase 0–5)
+# Design Document: Ten Auth Multi-Tenant IAM Architecture (Fase 0–5)
 
 - **Tanggal:** 24 November 2026
 - **Status:** Approved (Hasil Wawancara Desain `/grill-me` + Patch Teknis v1.2)
@@ -8,7 +8,7 @@
   - [2026-11-23-database-seeder-design.md](./2026-11-23-database-seeder-design.md)
 
 > [!IMPORTANT]
-> Dokumen ini **menggantikan secara resmi** pendekatan desain lama yang menyimpan nilai `plan` (`Free`, `Pro`, `Enterprise`) pada `organization.metadata` dan memperlakukan `organization` sebagai tenant. Tier layanan Auth Core melekat pada entitas `tenant` (`Free`, `Basic`, `Business`, `Enterprise`), sedangkan `organization` adalah workspace milik user tenant di dalam sebuah `tenant`.
+> Dokumen ini **menggantikan secara resmi** pendekatan desain lama yang menyimpan nilai `plan` (`Free`, `Pro`, `Enterprise`) pada `organization.metadata` dan memperlakukan `organization` sebagai tenant. Tier layanan Ten Auth melekat pada entitas `tenant` (`Free`, `Basic`, `Business`, `Enterprise`), sedangkan `organization` adalah workspace milik user tenant di dalam sebuah `tenant`.
 
 ---
 
@@ -113,7 +113,7 @@ Untuk social provider yang tidak mendukung wildcard subdomain redirect URI (mis.
 - `redirectURI` resmi didaftarkan pada host tunggal platform: `https://auth.<TENANT_BASE_DOMAIN>/api/social-bridge/callback/:provider` (atau env `SOCIAL_CALLBACK_BASE_URL`).
 - **Larangan Penerbitan Cookie Lintas Host & Anti Open Redirect:**
   - Host pusat `auth.*` **tidak boleh** menerbitkan `Set-Cookie` sesi tenant secara langsung maupun memakai wildcard cookie domain `.authcore.id`.
-  - `createSignedState` **wajib membentuk `returnOrigin` secara murni di sisi server** berdasarkan `tenantSlug`, `mode` (`'subdomain' | 'path'`), dan konfigurasi domain tepercaya (`TENANT_BASE_DOMAIN` / `BETTER_AUTH_URL`) — dilarang menerima `returnOrigin` mentah dari parameter client agar `oneTimeCode` tidak bisa dicuri lewat Open Redirect. Selain itu, field `returnTo` pada `SocialExchangePayload` wajib divalidasi hanya menerima *relative path* aman (diawali `/` dan bukan `//`, pola `/^\/(?!\/)/`) sehingga URL absolut maupun protocol-relative (`//evil.com`) ditolak `400`.
+  - `createSignedState` **wajib membentuk `returnOrigin` secara murni di sisi server** berdasarkan `tenantSlug`, `mode` (`'subdomain' | 'path'`), dan konfigurasi domain tepercaya (`TENANT_BASE_DOMAIN` / `BETTER_AUTH_URL`) — dilarang menerima `returnOrigin` mentah dari parameter client agar `oneTimeCode` tidak bisa dicuri lewat Open Redirect. Selain itu, field `returnTo` pada `SocialExchangePayload` wajib divalidasi hanya menerima _relative path_ aman (diawali `/` dan bukan `//`, pola `/^\/(?!\/)/`) sehingga URL absolut maupun protocol-relative (`//evil.com`) ditolak `400`.
 - **Alur 2-Langkah yang Aman:**
   1. Saat user di `pos-amir.authcore.id` (atau `/t/pos-amir`) memulai social login, bridge menandatangani state token (HMAC SHA-256 memakai `BETTER_AUTH_SECRET`) berisi `{ tenantId, tenantSlug, returnOrigin, mode, provider, nonce, returnTo }`.
   2. Setelah provider memanggil callback host tunggal, bridge memverifikasi signature state, mengeksekusi penukaran OAuth code memakai kredensial social terdekripsi milik `tenantId` terkait, lalu menyimpan **one-time exchange code** berumur sangat pendek di Redis (`authcore:social:exchange:<sha256(code)>`, TTL **45 detik**, single-use `GETDEL`) berisi payload identitas/session bootstrap tenant tersebut.

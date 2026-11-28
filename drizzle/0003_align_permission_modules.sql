@@ -34,7 +34,7 @@ CROSS JOIN (
     ('team', 'create', 'Buat tim', 'Membuat tim', 'Tim', 'Tim di dalam organisasi.'),
     ('team', 'update', 'Ubah tim', 'Mengubah tim', 'Tim', 'Tim di dalam organisasi.'),
     ('team', 'delete', 'Hapus tim', 'Menghapus tim', 'Tim', 'Tim di dalam organisasi.'),
-    ('billing', 'read', 'Lihat billing', 'Melihat status tagihan tenant', 'Billing', 'Tagihan Auth Core milik tenant.'),
+    ('billing', 'read', 'Lihat billing', 'Melihat status tagihan tenant', 'Billing', 'Tagihan Ten Auth milik tenant.'),
     ('ac', 'create', 'Buat role', 'Membuat role organisasi', 'Role organisasi', 'Role kustom organisasi. Kunci ac dipakai Better Auth untuk dynamic access control.'),
     ('ac', 'read', 'Lihat role', 'Melihat role organisasi', 'Role organisasi', 'Role kustom organisasi. Kunci ac dipakai Better Auth untuk dynamic access control.'),
     ('ac', 'update', 'Ubah role', 'Mengubah role organisasi', 'Role organisasi', 'Role kustom organisasi. Kunci ac dipakai Better Auth untuk dynamic access control.'),
