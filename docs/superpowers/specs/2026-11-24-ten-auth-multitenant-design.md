@@ -37,7 +37,7 @@ Berdasarkan PRD dan kesepakatan desain `/grill-me`, berikut 9 keputusan arsitekt
 flowchart LR
   subgraph Clients
     OP["Operator / Pelanggan<br/>console.tenauth.id"]
-    ENDUSER["User Tenant (Asep / Budi)<br/>pos-amir.tenauth.id atau /t/pos-amir"]
+    ENDUSER["User Aplikasi (Asep / Budi)<br/>pos-amir.tenauth.id atau /t/pos-amir"]
     POS["Aplikasi Pelanggan (POS)<br/>OAuth Client / Tenant API Key"]
   end
 
@@ -104,7 +104,7 @@ Menggantikan `AuthRuntimeHolder` tunggal menjadi `AuthRuntimeRegistry` yang teta
 - **LRU Cache & Invalidasi O(1):**
   - Redis memelihara counter global `tenauth:catalog:version` (`catalogVersion`). Perubahan pada `auth_features.status` atau `auth_tier_features` cukup melakukan `INCR tenauth:catalog:version` secara **O(1)** (tanpa bulk `UPDATE` ke seluruh baris tabel `tenant`).
   - Perubahan konfigurasi pada satu tenant menaikkan `tenant.config_version` dan menghapus `tenauth:tenant:config:<tenantId>`.
-  - Key in-memory LRU cache (`max = 200`, configurable via `AUTH_RUNTIME_LRU_MAX`) adalah **`${tenantId}:${source}:${tenant.configVersion}:${catalogVersion}`** (`source: 'subdomain' | 'path'`), sehingga instance mode `path` (`Path=/t/<slug>`, `baseURL` ber-prefix `/t/<slug>`) dan mode `subdomain` (`Path=/`, `baseURL` subdomain) terisolasi sempurna meski pada tenant yang sama. Perubahan disinkronkan lintas replika melalui Redis Pub/Sub `tenauth:config:invalidated`.
+  - Key in-memory LRU cache (`max = 200`, configurable via `AUTH_RUNTIME_LRU_MAX`) adalah **`${tenantId}:${source}:${tenant.configVersion}:${catalogVersion}`** (`source: 'subdomain' | 'path'`), sehingga instance mode `path` (`Path=/t/<slug>`, `baseURL` ber-prefix `/t/<slug>`) dan mode `subdomain` (`Path=/`, `baseURL` subdomain) terisolasi sempurna meski pada aplikasi yang sama. Perubahan disinkronkan lintas replika melalui Redis Pub/Sub `tenauth:config:invalidated`.
 
 ### 2.3 Central OAuth Social Callback dengan One-Time Exchange Code (PRD §15)
 

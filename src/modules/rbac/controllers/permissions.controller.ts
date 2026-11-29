@@ -36,7 +36,7 @@ export class PermissionsController {
   constructor(private readonly rbacPermissionService: RbacPermissionService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Katalog permission organisasi milik tenant' })
+  @ApiOperation({ summary: 'Katalog permission organisasi milik aplikasi' })
   @ApiResponse({ status: 200, type: PermissionsResponseDto })
   async getPermissions(
     @Req() req: TenantUserRequest,
@@ -45,7 +45,7 @@ export class PermissionsController {
   }
 
   @Get('codes')
-  @ApiOperation({ summary: 'Daftar flat kode permission tenant' })
+  @ApiOperation({ summary: 'Daftar flat kode permission aplikasi' })
   @ApiResponse({ status: 200, type: PermissionCodesResponseDto })
   async getPermissionCodes(
     @Req() req: TenantUserRequest,
@@ -57,7 +57,7 @@ export class PermissionsController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Detail satu permission tenant' })
+  @ApiOperation({ summary: 'Detail satu permission aplikasi' })
   @ApiResponse({ status: 200, type: RbacPermissionResponseDto })
   async getById(
     @Req() req: TenantUserRequest,
@@ -72,7 +72,7 @@ export class PermissionsController {
 
   @Post()
   @ApiOperation({
-    summary: 'Tambah permission ke katalog tenant',
+    summary: 'Tambah permission ke katalog aplikasi',
     description:
       'Permission baru di Better Auth statement aktif setelah restart aplikasi.',
   })
@@ -106,7 +106,7 @@ export class PermissionsController {
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Soft delete permission dari katalog tenant' })
+  @ApiOperation({ summary: 'Soft delete permission dari katalog aplikasi' })
   @ApiResponse({ status: 204 })
   async remove(
     @Req() req: TenantUserRequest,

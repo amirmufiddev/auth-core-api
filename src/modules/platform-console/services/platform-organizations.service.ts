@@ -120,7 +120,7 @@ export class PlatformOrganizationsService {
 
     const tenantValid = await this.orgRepo.tenantExists(tenantId);
     if (!tenantValid) {
-      throw new BadRequestException('Tenant tidak ditemukan.');
+      throw new BadRequestException('Aplikasi tidak ditemukan.');
     }
 
     const exists = await this.orgRepo.findByTenantAndSlug(tenantId, input.slug);

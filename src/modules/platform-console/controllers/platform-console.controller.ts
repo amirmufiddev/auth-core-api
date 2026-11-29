@@ -104,7 +104,7 @@ export class PlatformConsoleController {
   @Get('users')
   @RequirePlatformPermission('user:read')
   @ApiOperation({
-    summary: 'Daftar user terpaginasi (platform atau semua tenant)',
+    summary: 'Daftar user terpaginasi (platform atau semua aplikasi)',
   })
   async listUsers(
     @Query('page') page = '0',
@@ -219,7 +219,7 @@ export class PlatformConsoleController {
 
   @Get('organizations')
   @RequirePlatformPermission('organization:read')
-  @ApiOperation({ summary: 'Daftar organisasi multi-tenant' })
+  @ApiOperation({ summary: 'Daftar organisasi lintas aplikasi' })
   async listOrganizations(
     @Query('page') page = '0',
     @Query('pageSize') pageSize = '10',

@@ -165,7 +165,7 @@ describe('PlatformPermissionGuard', () => {
 
     await expect(guard.canActivate(ctx)).rejects.toThrow(ForbiddenException);
     expect(queried).toContain(schema.user);
-    expect(queried).not.toContain(schema.authCoreRole);
+    expect(queried).not.toContain(schema.tenAuthRole);
   });
 
   it('should allow auditor with auditLog:read on @RequirePlatformPermission("auditLog:read")', async () => {

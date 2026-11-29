@@ -262,7 +262,7 @@ export class PortalTenantApiKeysService {
     const stored = await this.apiKeyRepo.findByTenantAndId(tenantId, created.id);
     if (!stored) {
       throw new NotFoundException(
-        'API Key tenant gagal diverifikasi setelah pembuatan.',
+        'API Key aplikasi gagal diverifikasi setelah pembuatan.',
       );
     }
 
@@ -295,7 +295,7 @@ export class PortalTenantApiKeysService {
 
     const deleted = await this.apiKeyRepo.deleteByTenantAndId(tenantId, keyId);
     if (!deleted) {
-      throw new NotFoundException('API Key tenant tidak ditemukan.');
+      throw new NotFoundException('API Key aplikasi tidak ditemukan.');
     }
   }
 }

@@ -38,7 +38,7 @@ export class OrganizationOwnerGuard implements CanActivate {
 
     if (!tenantId) {
       throw new ForbiddenException(
-        'Hanya user tenant yang dapat mengelola role organisasi.',
+        'Hanya user aplikasi yang dapat mengelola role organisasi.',
       );
     }
 

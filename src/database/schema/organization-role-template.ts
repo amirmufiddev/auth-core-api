@@ -8,7 +8,7 @@ import {
 import { tenant } from './tenant';
 import { tenantIdNotBlank, tenantScopeColumn } from './tenant-scope';
 
-/** Template role yang disalin ke organization baru di dalam tenant yang sama. */
+/** Template role yang disalin ke organization baru di dalam aplikasi yang sama. */
 export const organizationRoleTemplate = pgTable(
   'organization_role_template',
   {

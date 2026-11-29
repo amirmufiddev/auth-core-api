@@ -298,7 +298,7 @@ export class OrganizationRoleService {
     }
     if (orgTenantId !== ctx.tenantId) {
       throw BusinessError.forbidden(
-        'Organisasi tidak termasuk dalam tenant yang aktif pada request ini.',
+        'Organisasi tidak termasuk dalam aplikasi yang aktif pada request ini.',
         'CROSS_TENANT_ORGANIZATION',
       );
     }
@@ -321,7 +321,7 @@ export class OrganizationRoleService {
     }
     if (orgTenantId !== tenantId) {
       throw BusinessError.forbidden(
-        'Organisasi tidak termasuk dalam tenant ini.',
+        'Organisasi tidak termasuk dalam aplikasi ini.',
         'CROSS_TENANT_ORGANIZATION',
       );
     }

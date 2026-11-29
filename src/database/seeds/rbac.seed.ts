@@ -107,7 +107,7 @@ export async function seedOrganizationCatalogForTenant(
 export const rbacSeeder: Seeder = {
   name: 'rbac',
   async run({ pool }: SeederContext): Promise<void> {
-    // Katalog organisasi diisi per tenant lewat seedOrganizationCatalogForTenant.
+    // Katalog organisasi diisi per aplikasi lewat seedOrganizationCatalogForTenant.
     // Seeder global hanya menyiapkan role platform.
     const defaultConsoleRoles = [
       {
@@ -161,7 +161,7 @@ export const rbacSeeder: Seeder = {
         name: 'Security Admin',
         slug: 'security_admin',
         description:
-          'Mengelola sesi staf, pembekuan akun, plugin login platform, dan audit. API key serta aplikasi pelanggan diatur pemilik tenant.',
+          'Mengelola sesi staf, pembekuan akun, plugin login platform, dan audit. API key serta aplikasi pelanggan diatur pemilik aplikasi.',
         isSystem: true,
         permissions: {
           tenant: ['read'],
@@ -180,7 +180,7 @@ export const rbacSeeder: Seeder = {
         name: 'Org Manager',
         slug: 'org_manager',
         description:
-          'Membuat tenant, mengubah status dan tier, serta membaca staf dan audit platform.',
+          'Membuat aplikasi, mengubah status dan tier, serta membaca staf dan audit platform.',
         isSystem: false,
         permissions: {
           tenant: ['read', 'create', 'update'],
@@ -198,7 +198,7 @@ export const rbacSeeder: Seeder = {
         name: 'Support Agent',
         slug: 'support_agent',
         description:
-          'Mencari akun di direktori, masuk sebagai pengguna, dan mencabut sesi. Melihat tenant dalam mode dukungan.',
+          'Mencari akun di direktori, masuk sebagai pengguna, dan mencabut sesi. Melihat aplikasi dalam mode dukungan.',
         isSystem: false,
         permissions: {
           tenant: ['read'],
@@ -212,7 +212,7 @@ export const rbacSeeder: Seeder = {
         name: 'Compliance Auditor',
         slug: 'auditor',
         description:
-          'Membaca direktori akun, role, sesi, tenant, dan plugin, lalu mengekspor audit platform.',
+          'Membaca direktori akun, role, sesi, aplikasi, dan plugin, lalu mengekspor audit platform.',
         isSystem: false,
         permissions: {
           tenant: ['read'],
@@ -231,7 +231,7 @@ export const rbacSeeder: Seeder = {
         name: 'Standard User',
         slug: 'user',
         description:
-          'Akun pelanggan. Mengelola tenant yang ia miliki dari shell tenant.',
+          'Akun pelanggan. Mengelola aplikasi yang ia miliki dari shell aplikasi.',
         isSystem: true,
         permissions: {},
       },

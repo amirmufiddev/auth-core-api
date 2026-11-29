@@ -30,7 +30,7 @@ export class SocialBridgeController {
       throw new BadRequestException({
         statusCode: 400,
         code: 'TENANT_CONTEXT_REQUIRED',
-        message: 'Social login bridge harus dimulai dari konteks tenant.',
+        message: 'Social login bridge harus dimulai dari konteks aplikasi.',
       });
     }
 
@@ -85,7 +85,7 @@ export class SocialBridgeController {
       throw new BadRequestException({
         statusCode: 400,
         code: 'TENANT_CONTEXT_REQUIRED',
-        message: 'Exchange harus dijalankan pada host tenant.',
+        message: 'Exchange harus dijalankan pada host aplikasi.',
       });
     }
 

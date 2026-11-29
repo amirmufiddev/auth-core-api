@@ -55,7 +55,7 @@ export class TenantUserGuard implements CanActivate {
 
     if (!tenantId) {
       throw new ForbiddenException(
-        'Hanya user tenant yang dapat mengakses katalog permission organisasi.',
+        'Hanya user aplikasi yang dapat mengakses katalog permission organisasi.',
       );
     }
 

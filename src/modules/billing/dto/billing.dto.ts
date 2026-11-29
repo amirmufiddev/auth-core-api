@@ -75,7 +75,7 @@ export class RecordBillingDto {
 
   @ApiPropertyOptional({
     enum: TENANT_BILLING_STATUSES,
-    description: 'Override opsional untuk tenant.billingStatus',
+    description: 'Override opsional untuk aplikasi.billingStatus',
   })
   @IsOptional()
   @IsIn(TENANT_BILLING_STATUSES)

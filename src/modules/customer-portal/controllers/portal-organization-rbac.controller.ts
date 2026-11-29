@@ -36,7 +36,7 @@ export class PortalOrganizationRbacController {
   ) {}
 
   @Get(':tenantId/permissions')
-  @ApiOperation({ summary: 'Katalog permission organisasi milik tenant' })
+  @ApiOperation({ summary: 'Katalog permission organisasi milik aplikasi' })
   async listPermissions(
     @Param('tenantId') tenantId: string,
   ): Promise<PermissionsResponseDto> {
@@ -72,7 +72,7 @@ export class PortalOrganizationRbacController {
 
   @Delete(':tenantId/permissions/:permissionId')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Hapus permission dari katalog tenant' })
+  @ApiOperation({ summary: 'Hapus permission dari katalog aplikasi' })
   async removePermission(
     @Param('tenantId') tenantId: string,
     @Param('permissionId') permissionId: string,
@@ -88,7 +88,7 @@ export class PortalOrganizationRbacController {
   }
 
   @Post(':tenantId/role-templates')
-  @ApiOperation({ summary: 'Tambah template role tenant' })
+  @ApiOperation({ summary: 'Tambah template role aplikasi' })
   async createTemplate(
     @Param('tenantId') tenantId: string,
     @Body() body: UpsertOrganizationRoleTemplateDto,
@@ -98,7 +98,7 @@ export class PortalOrganizationRbacController {
   }
 
   @Patch(':tenantId/role-templates/:roleName')
-  @ApiOperation({ summary: 'Ubah template role tenant' })
+  @ApiOperation({ summary: 'Ubah template role aplikasi' })
   async updateTemplate(
     @Param('tenantId') tenantId: string,
     @Param('roleName') roleName: string,
@@ -135,7 +135,7 @@ export class PortalOrganizationRbacController {
   }
 
   @Post(':tenantId/organizations/:organizationId/roles')
-  @ApiOperation({ summary: 'Buat role pada organisasi di dalam tenant' })
+  @ApiOperation({ summary: 'Buat role pada organisasi di dalam aplikasi' })
   async createRole(
     @Param('tenantId') tenantId: string,
     @Param('organizationId') organizationId: string,

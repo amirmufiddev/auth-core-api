@@ -90,7 +90,7 @@ Single-Page Application (SPA) berbasis React 19 + Vite yang menyediakan tiga per
    - **Auth Features Manager (`/platform/auth-features`)**: Pengaturan runtime 54 modul Better Auth, penerapan preset arsitektur (`minimal`, `saas`, `enterprise`, `full`), dan ekspor kode (`auth.ts`, `auth-client.ts`, `.env`).
 
 2. **Customer Portal (`/tenants` & `/tenants/:tenantId/*`)**
-   - Manajemen tenant mandiri oleh pemilik aplikasi: Ringkasan & _Hosted Login URL_, Pengaturan Tenant, Konfigurasi Fitur IAM & Secret per Tenant, Aplikasi Terhubung (OAuth 2.1 Clients dengan batas tier), Tenant API Keys, Daftar User Tenant Terisolasi, Daftar Organization, Editor Role & Permission Organisasi (`Templates`, `Role organisasi`, `Katalog`), serta Ringkasan Billing.
+   - Manajemen tenant mandiri oleh pemilik aplikasi: Ringkasan & _Hosted Login URL_, Pengaturan Aplikasi, Konfigurasi Fitur IAM & Secret per Tenant, Aplikasi Terhubung (OAuth 2.1 Clients dengan batas tier), Tenant API Keys, Daftar User Aplikasi Terisolasi, Daftar Organization, Editor Role & Permission Organisasi (`Templates`, `Role organisasi`, `Katalog`), serta Ringkasan Billing.
 
 3. **Hosted Authentication UI (`/login`, `/register`, `/verify-2fa`, `/consent`, dan `/t/:tenantSlug/*`)**
    - Halaman autentikasi beranimasi (_Animated Split Layout_ dengan `AnimatedAuthBackground` dan maskot 3D _glossy shield_ `AuthMascot`) untuk akun platform maupun halaman login _hosted_ per tenant (`/t/:tenantSlug/login`, `register`, `verify-2fa`, `consent`, `accept-invitation`).

@@ -82,19 +82,19 @@ export class PlatformPermissionGuard implements CanActivate {
       roleSlugs.length === 1
         ? await this.db
             .select({
-              slug: schema.authCoreRole.slug,
-              permissions: schema.authCoreRole.permissions,
+              slug: schema.tenAuthRole.slug,
+              permissions: schema.tenAuthRole.permissions,
             })
-            .from(schema.authCoreRole)
-            .where(eq(schema.authCoreRole.slug, roleSlugs[0]))
+            .from(schema.tenAuthRole)
+            .where(eq(schema.tenAuthRole.slug, roleSlugs[0]))
             .limit(1)
         : await this.db
             .select({
-              slug: schema.authCoreRole.slug,
-              permissions: schema.authCoreRole.permissions,
+              slug: schema.tenAuthRole.slug,
+              permissions: schema.tenAuthRole.permissions,
             })
-            .from(schema.authCoreRole)
-            .where(inArray(schema.authCoreRole.slug, roleSlugs));
+            .from(schema.tenAuthRole)
+            .where(inArray(schema.tenAuthRole.slug, roleSlugs));
 
     const { resource, action } = requiredPermission;
     const hasPermission = roles.some((role) => {

@@ -32,7 +32,7 @@ export class TenantOrganizationRolesController {
 
   @Get()
   @ApiOperation({
-    summary: 'Daftar role sebuah organisasi di tenant user yang login',
+    summary: 'Daftar role sebuah organisasi di aplikasi user yang login',
   })
   async list(
     @Req() req: TenantUserRequest,
@@ -46,7 +46,7 @@ export class TenantOrganizationRolesController {
   }
 
   @Post()
-  @ApiOperation({ summary: 'Buat role organisasi untuk tenant user' })
+  @ApiOperation({ summary: 'Buat role organisasi untuk aplikasi user' })
   async create(
     @Req() req: TenantUserRequest,
     @Param('organizationId') organizationId: string,
@@ -61,7 +61,7 @@ export class TenantOrganizationRolesController {
   }
 
   @Patch(':roleId')
-  @ApiOperation({ summary: 'Ubah role organisasi untuk tenant user' })
+  @ApiOperation({ summary: 'Ubah role organisasi untuk aplikasi user' })
   async update(
     @Req() req: TenantUserRequest,
     @Param('organizationId') organizationId: string,
@@ -80,7 +80,7 @@ export class TenantOrganizationRolesController {
   @Delete(':roleId')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({
-    summary: 'Hapus role organisasi selain owner, untuk tenant user',
+    summary: 'Hapus role organisasi selain owner, untuk aplikasi user',
   })
   async remove(
     @Req() req: TenantUserRequest,

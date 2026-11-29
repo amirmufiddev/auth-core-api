@@ -58,7 +58,7 @@ export class TenantOwnerGuard implements CanActivate {
 
     const tenant = await this.tenantService.getTenantById(tenantId);
     if (tenant.ownerUserId !== user.id) {
-      throw new ForbiddenException('Anda tidak memiliki akses ke tenant ini.');
+      throw new ForbiddenException('Anda tidak memiliki akses ke aplikasi ini.');
     }
 
     return true;

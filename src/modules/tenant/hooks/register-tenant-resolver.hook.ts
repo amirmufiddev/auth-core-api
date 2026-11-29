@@ -271,7 +271,7 @@ export function registerTenantResolverHook(
         400,
         'TENANT_MISMATCH',
         'Bad Request',
-        `Host tenant '${hostSlug}' tidak cocok dengan path tenant '${pathSlug}'.`,
+        `Host aplikasi '${hostSlug}' tidak cocok dengan path aplikasi '${pathSlug}'.`,
       );
       return;
     }
@@ -288,7 +288,7 @@ export function registerTenantResolverHook(
         404,
         'TENANT_NOT_FOUND',
         'Not Found',
-        `Tenant '${effectiveSlug}' tidak ditemukan.`,
+        `Aplikasi '${effectiveSlug}' tidak ditemukan.`,
       );
       return;
     }
@@ -301,7 +301,7 @@ export function registerTenantResolverHook(
             404,
             'TENANT_NOT_FOUND',
             'Not Found',
-            `Tenant '${effectiveSlug}' tidak ditemukan.`,
+            `Aplikasi '${effectiveSlug}' tidak ditemukan.`,
           );
           return;
         }
@@ -312,7 +312,7 @@ export function registerTenantResolverHook(
             403,
             'TENANT_SUSPENDED',
             'Forbidden',
-            `Tenant '${summary.slug}' sedang ditangguhkan.`,
+            `Aplikasi '${summary.slug}' sedang ditangguhkan.`,
           );
           return;
         }

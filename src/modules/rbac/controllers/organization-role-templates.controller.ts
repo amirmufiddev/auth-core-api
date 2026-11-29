@@ -33,7 +33,7 @@ export class OrganizationRoleTemplatesController {
 
   @Get()
   @ApiOperation({
-    summary: 'Daftar template role milik tenant',
+    summary: 'Daftar template role milik aplikasi',
   })
   async list(@Req() req: TenantUserRequest) {
     const rows = await this.templateService.list(req.tenantUser!.tenantId);
@@ -41,7 +41,7 @@ export class OrganizationRoleTemplatesController {
   }
 
   @Post()
-  @ApiOperation({ summary: 'Tambah template role tenant' })
+  @ApiOperation({ summary: 'Tambah template role aplikasi' })
   async create(
     @Req() req: TenantUserRequest,
     @Body() body: UpsertOrganizationRoleTemplateDto,
@@ -54,7 +54,7 @@ export class OrganizationRoleTemplatesController {
   }
 
   @Patch(':roleName')
-  @ApiOperation({ summary: 'Ubah template role tenant' })
+  @ApiOperation({ summary: 'Ubah template role aplikasi' })
   async update(
     @Req() req: TenantUserRequest,
     @Param('roleName') roleName: string,
@@ -73,7 +73,7 @@ export class OrganizationRoleTemplatesController {
 
   @Delete(':roleName')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Hapus template role tenant selain owner' })
+  @ApiOperation({ summary: 'Hapus template role aplikasi selain owner' })
   remove(@Req() req: TenantUserRequest, @Param('roleName') roleName: string) {
     return this.templateService.remove(req.tenantUser!.tenantId, roleName);
   }

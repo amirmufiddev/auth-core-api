@@ -27,7 +27,7 @@ export class OperatorTenantController {
 
   @Get()
   @RequirePlatformPermission('tenant:read')
-  @ApiOperation({ summary: 'Daftar tenant multi-tenant terpaginasi' })
+  @ApiOperation({ summary: 'Daftar aplikasi terpaginasi' })
   async listTenants(@Query() query: ListTenantsQueryDto) {
     const result = await this.tenantService.listTenants({
       page: query.page ?? 0,
@@ -47,7 +47,7 @@ export class OperatorTenantController {
 
   @Get(':id')
   @RequirePlatformPermission('tenant:read')
-  @ApiOperation({ summary: 'Detail tenant berdasarkan ID' })
+  @ApiOperation({ summary: 'Detail aplikasi berdasarkan ID' })
   async getTenant(@Param('id') id: string): Promise<TenantResponseDto> {
     const tenant = await this.tenantService.getTenantById(id);
     return TenantResponseDto.fromEntity(tenant);
@@ -55,7 +55,7 @@ export class OperatorTenantController {
 
   @Post()
   @RequirePlatformPermission('tenant:create')
-  @ApiOperation({ summary: 'Buat tenant baru dengan validasi reserved slug' })
+  @ApiOperation({ summary: 'Buat aplikasi baru dengan validasi reserved slug' })
   async createTenant(
     @Body() body: CreateTenantDto,
   ): Promise<TenantResponseDto> {
@@ -65,7 +65,7 @@ export class OperatorTenantController {
 
   @Patch(':id')
   @RequirePlatformPermission('tenant:update')
-  @ApiOperation({ summary: 'Perbarui tenant (slug bersifat immutable)' })
+  @ApiOperation({ summary: 'Perbarui aplikasi (slug bersifat immutable)' })
   async updateTenant(
     @Param('id') id: string,
     @Body() body: UpdateTenantDto,
@@ -76,7 +76,7 @@ export class OperatorTenantController {
 
   @Patch(':id/tier')
   @RequirePlatformPermission('tenant:update')
-  @ApiOperation({ summary: 'Ubah tier tenant dan naikkan configVersion' })
+  @ApiOperation({ summary: 'Ubah tier aplikasi dan naikkan configVersion' })
   async changeTier(
     @Param('id') id: string,
     @Body() body: ChangeTenantTierDto,
@@ -87,7 +87,7 @@ export class OperatorTenantController {
 
   @Post(':id/suspend')
   @RequirePlatformPermission('tenant:update')
-  @ApiOperation({ summary: 'Tangguhkan tenant dan invalidasi slug cache' })
+  @ApiOperation({ summary: 'Tangguhkan aplikasi dan invalidasi slug cache' })
   async suspendTenant(@Param('id') id: string): Promise<TenantResponseDto> {
     const updated = await this.tenantService.suspendTenant(id);
     return TenantResponseDto.fromEntity(updated);
@@ -95,7 +95,7 @@ export class OperatorTenantController {
 
   @Post(':id/activate')
   @RequirePlatformPermission('tenant:update')
-  @ApiOperation({ summary: 'Aktifkan kembali tenant' })
+  @ApiOperation({ summary: 'Aktifkan kembali aplikasi' })
   async activateTenant(@Param('id') id: string): Promise<TenantResponseDto> {
     const updated = await this.tenantService.activateTenant(id);
     return TenantResponseDto.fromEntity(updated);

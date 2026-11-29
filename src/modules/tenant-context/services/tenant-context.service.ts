@@ -71,7 +71,7 @@ export class TenantContextService {
     if (status === 'suspended') {
       throw new ForbiddenException({
         code: 'TENANT_SUSPENDED',
-        message: 'Tenant sedang ditangguhkan.',
+        message: 'Aplikasi sedang ditangguhkan.',
       });
     }
   }
@@ -99,7 +99,7 @@ export class TenantContextService {
     if (userRecord.tenantId !== tenantId) {
       throw new ForbiddenException({
         code: 'CROSS_TENANT_SESSION',
-        message: 'User tidak termasuk dalam tenant yang aktif.',
+        message: 'User tidak termasuk dalam aplikasi yang aktif.',
       });
     }
     if (userRecord.banned) {
@@ -127,7 +127,7 @@ export class TenantContextService {
     if (userRecord.tenantId !== params.tenantId) {
       throw new ForbiddenException({
         code: 'CROSS_TENANT_SESSION',
-        message: 'User tidak termasuk dalam tenant yang aktif.',
+        message: 'User tidak termasuk dalam aplikasi yang aktif.',
       });
     }
 
@@ -148,7 +148,7 @@ export class TenantContextService {
       throw new ForbiddenException({
         code: 'CROSS_TENANT_ORGANIZATION',
         message:
-          'Organisasi tidak termasuk dalam tenant yang aktif pada request ini.',
+          'Organisasi tidak termasuk dalam aplikasi yang aktif pada request ini.',
       });
     }
 
@@ -235,7 +235,7 @@ export class TenantContextService {
       throw new ForbiddenException({
         code: 'CROSS_TENANT_ORGANIZATION',
         message:
-          'Organisasi tidak termasuk dalam tenant yang aktif pada request ini.',
+          'Organisasi tidak termasuk dalam aplikasi yang aktif pada request ini.',
       });
     }
     if (params.userId) {

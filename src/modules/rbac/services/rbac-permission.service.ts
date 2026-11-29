@@ -120,7 +120,7 @@ export class RbacPermissionService {
         const code = `${resource}:${action}`;
         if (!allowed.has(code)) {
           throw BusinessError.unprocessable(
-            `Permission ${code} tidak ada di katalog tenant`,
+            `Permission ${code} tidak ada di katalog aplikasi`,
             'UNKNOWN_PERMISSION',
           );
         }

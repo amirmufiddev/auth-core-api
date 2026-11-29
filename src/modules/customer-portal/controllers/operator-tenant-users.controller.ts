@@ -10,7 +10,7 @@ import { PortalTenantOverviewResponse } from '../dto/portal-tenant-overview.dto'
 import { PortalTenantOverviewService } from '../services/portal-tenant-overview.service';
 import { PortalTenantUsersService } from '../services/portal-tenant-users.service';
 
-@ApiTags('Operator / Tenants')
+@ApiTags('Operator / Aplikasi')
 @ApiBearerAuth()
 @Controller({ path: 'api/admin/tenants', version: VERSION_NEUTRAL })
 export class OperatorTenantUsersController {
@@ -23,7 +23,7 @@ export class OperatorTenantUsersController {
   @Get(':tenantId/overview')
   @RequirePlatformPermission('tenant:read')
   @ApiOperation({
-    summary: 'Ringkasan metrik dan kesiapan tenant untuk operator platform',
+    summary: 'Ringkasan metrik dan kesiapan aplikasi untuk operator platform',
   })
   async getTenantOverview(
     @Param('tenantId') tenantId: string,
@@ -34,7 +34,7 @@ export class OperatorTenantUsersController {
   @Get(':tenantId/users')
   @RequirePlatformPermission('user:read')
   @ApiOperation({
-    summary: 'Daftar user terisolasi milik tenant untuk operator platform',
+    summary: 'Daftar user terisolasi milik aplikasi untuk operator platform',
   })
   async listTenantUsers(
     @Param('tenantId') tenantId: string,

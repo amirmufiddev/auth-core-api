@@ -500,7 +500,7 @@ it('should reject a session that claims tenantId null when the user row is a ten
 
   await expect(guard.canActivate(ctx)).rejects.toThrow(ForbiddenException);
   expect(queried).toContain(schema.user);
-  expect(queried).not.toContain(schema.authCoreRole);
+  expect(queried).not.toContain(schema.tenAuthRole);
 });
 ```
 

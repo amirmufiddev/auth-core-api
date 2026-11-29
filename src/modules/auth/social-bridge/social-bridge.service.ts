@@ -115,7 +115,7 @@ export class SocialBridgeService {
       throw new BadRequestException({
         statusCode: 400,
         code: 'SOCIAL_PROVIDER_NOT_CONFIGURED',
-        message: `Provider '${input.provider}' belum dikonfigurasi untuk tenant ini.`,
+        message: `Provider '${input.provider}' belum dikonfigurasi untuk aplikasi ini.`,
       });
     }
 
@@ -146,7 +146,7 @@ export class SocialBridgeService {
       throw new UnauthorizedException({
         statusCode: 401,
         code: 'SOCIAL_PROVIDER_NOT_CONFIGURED',
-        message: `Kredensial '${providerKey}' untuk tenant tidak ditemukan.`,
+        message: `Kredensial '${providerKey}' untuk aplikasi tidak ditemukan.`,
       });
     }
 
@@ -215,7 +215,7 @@ export class SocialBridgeService {
       throw new ForbiddenException({
         statusCode: 403,
         code: 'TENANT_MISMATCH',
-        message: 'Exchange code tidak cocok dengan tenant pada host ini.',
+        message: 'Exchange code tidak cocok dengan aplikasi pada host ini.',
       });
     }
 

@@ -298,7 +298,7 @@ export class CustomerPortalService {
 
     if (tenant.tierId === targetTier.id) {
       throw BusinessError.badRequest(
-        'Tenant sudah berada pada paket ini.',
+        'Aplikasi sudah berada pada paket ini.',
         'SAME_TIER',
         { tierId: targetTier.id },
       );

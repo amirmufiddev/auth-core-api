@@ -65,7 +65,7 @@ export class RlsInterceptor implements NestInterceptor {
                 new ForbiddenException({
                   code: CROSS_TENANT_ORGANIZATION_ERROR,
                   message:
-                    'Organisasi aktif tidak termasuk dalam tenant sesi ini.',
+                    'Organisasi aktif tidak termasuk dalam aplikasi sesi ini.',
                 }),
               );
               return;

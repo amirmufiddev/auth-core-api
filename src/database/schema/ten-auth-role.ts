@@ -2,7 +2,7 @@ import { pgTable, text, boolean, jsonb, timestamp } from 'drizzle-orm/pg-core';
 
 export type RolePermissionMatrix = Record<string, string[]>;
 
-export const authCoreRole = pgTable('ten_auth_role', {
+export const tenAuthRole = pgTable('ten_auth_role', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   slug: text('slug').notNull().unique(),
@@ -19,5 +19,5 @@ export const authCoreRole = pgTable('ten_auth_role', {
     .notNull(),
 });
 
-export type TenAuthRoleRow = typeof authCoreRole.$inferSelect;
-export type NewTenAuthRoleRow = typeof authCoreRole.$inferInsert;
+export type TenAuthRoleRow = typeof tenAuthRole.$inferSelect;
+export type NewTenAuthRoleRow = typeof tenAuthRole.$inferInsert;

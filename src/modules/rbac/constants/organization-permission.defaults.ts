@@ -1,6 +1,6 @@
 /**
  * Katalog default permission organisasi.
- * Resource mengikuti modul shell tenant dan kemampuan organisasi yang dipakai Better Auth.
+ * Resource mengikuti modul shell aplikasi dan kemampuan organisasi yang dipakai Better Auth.
  */
 
 export interface OrganizationPermissionActionDefault {
@@ -21,29 +21,29 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     {
       resource: 'settings',
       displayName: 'Pengaturan',
-      description: 'Pengaturan tenant.',
+      description: 'Pengaturan Aplikasi.',
       actions: [
         {
           action: 'read',
           displayName: 'Lihat pengaturan',
-          description: 'Melihat pengaturan tenant',
+          description: 'Melihat pengaturan aplikasi',
         },
         {
           action: 'update',
           displayName: 'Ubah pengaturan',
-          description: 'Mengubah pengaturan tenant',
+          description: 'Mengubah pengaturan aplikasi',
         },
       ],
     },
     {
       resource: 'feature',
       displayName: 'Fitur IAM',
-      description: 'Fitur login yang diaktifkan tenant.',
+      description: 'Fitur login yang diaktifkan Aplikasi.',
       actions: [
         {
           action: 'read',
           displayName: 'Lihat fitur',
-          description: 'Melihat status fitur IAM tenant',
+          description: 'Melihat status fitur IAM aplikasi',
         },
         {
           action: 'update',
@@ -55,12 +55,12 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     {
       resource: 'oauthClient',
       displayName: 'Aplikasi terhubung',
-      description: 'OAuth client yang terhubung ke tenant.',
+      description: 'OAuth client yang terhubung ke aplikasi.',
       actions: [
         {
           action: 'read',
           displayName: 'Lihat aplikasi',
-          description: 'Melihat OAuth client tenant',
+          description: 'Melihat OAuth client aplikasi',
         },
         {
           action: 'create',
@@ -77,12 +77,12 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     {
       resource: 'apiKey',
       displayName: 'API key',
-      description: 'API key milik tenant.',
+      description: 'API key milik aplikasi.',
       actions: [
         {
           action: 'read',
           displayName: 'Lihat API key',
-          description: 'Melihat API key tenant',
+          description: 'Melihat API key aplikasi',
         },
         {
           action: 'create',
@@ -99,19 +99,19 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     {
       resource: 'user',
       displayName: 'Users',
-      description: 'Pengguna yang terdaftar di tenant.',
+      description: 'Pengguna yang terdaftar di aplikasi.',
       actions: [
         {
           action: 'read',
           displayName: 'Lihat user',
-          description: 'Melihat daftar user tenant',
+          description: 'Melihat daftar user aplikasi',
         },
       ],
     },
     {
       resource: 'organization',
       displayName: 'Organizations',
-      description: 'Organisasi di dalam tenant.',
+      description: 'Organisasi di dalam aplikasi.',
       actions: [
         {
           action: 'read',
@@ -214,12 +214,12 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     {
       resource: 'billing',
       displayName: 'Billing',
-      description: 'Tagihan Ten Auth milik tenant.',
+      description: 'Tagihan Ten Auth milik aplikasi.',
       actions: [
         {
           action: 'read',
           displayName: 'Lihat billing',
-          description: 'Melihat status tagihan tenant',
+          description: 'Melihat status tagihan aplikasi',
         },
       ],
     },

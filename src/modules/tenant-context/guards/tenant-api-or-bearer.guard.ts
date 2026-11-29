@@ -65,7 +65,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
     if (!tenantCtx.tenantId) {
       throw new ForbiddenException({
         code: 'TENANT_CONTEXT_REQUIRED',
-        message: 'Endpoint ini hanya dapat diakses dalam konteks tenant.',
+        message: 'Endpoint ini hanya dapat diakses dalam konteks aplikasi.',
       });
     }
 
@@ -102,7 +102,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
           throw new ForbiddenException({
             code: 'CROSS_TENANT_API_KEY',
             message:
-              'API Key milik tenant lain tidak dapat digunakan pada konteks tenant ini.',
+              'API Key milik aplikasi lain tidak dapat digunakan pada konteks aplikasi ini.',
           });
         }
 
@@ -122,7 +122,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
         throw new ForbiddenException({
           code: 'CROSS_TENANT_API_KEY',
           message:
-            'API Key milik tenant lain tidak dapat digunakan pada konteks tenant ini.',
+            'API Key milik aplikasi lain tidak dapat digunakan pada konteks aplikasi ini.',
         });
       }
 
@@ -133,7 +133,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
     const cookieHeader = readHeader(headers, 'cookie');
     if (!authHeader && !cookieHeader) {
       throw new UnauthorizedException(
-        'Bearer token atau Tenant API Key diperlukan.',
+        'Bearer token atau API Key Aplikasi diperlukan.',
       );
     }
 
@@ -161,7 +161,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
       if (status === 403) {
         throw new ForbiddenException({
           code: 'CROSS_TENANT_SESSION',
-          message: 'Sesi tidak valid untuk konteks tenant ini.',
+          message: 'Sesi tidak valid untuk konteks aplikasi ini.',
         });
       }
       if (!bearerToken) {
@@ -180,7 +180,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
         throw new ForbiddenException({
           code: 'CROSS_TENANT_SESSION',
           message:
-            'Sesi milik tenant lain tidak dapat digunakan di tenant ini.',
+            'Sesi milik aplikasi lain tidak dapat digunakan di aplikasi ini.',
         });
       }
 
@@ -205,7 +205,7 @@ export class TenantApiOrBearerGuard implements CanActivate {
           throw new ForbiddenException({
             code: 'CROSS_TENANT_SESSION',
             message:
-              'Bearer token milik tenant lain tidak dapat digunakan di tenant ini.',
+              'Bearer token milik aplikasi lain tidak dapat digunakan di aplikasi ini.',
           });
         }
 

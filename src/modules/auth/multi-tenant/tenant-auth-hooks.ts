@@ -577,7 +577,7 @@ async function verifyOAuthTokenOwnership(
 
       if ((row.tenantId ?? null) !== expectedTenantId) {
         throwCrossTenantOAuthError(
-          'OAuth token milik tenant lain tidak dapat digunakan di tenant ini.',
+          'OAuth token milik aplikasi lain tidak dapat digunakan di aplikasi ini.',
         );
       }
       if (row.clientId) {
@@ -655,7 +655,7 @@ export function buildTenantIsolationPlugin(
             Promise.reject(
               new APIError('FORBIDDEN', {
                 code: TENANT_SUSPENDED_ERROR,
-                message: 'Tenant sedang ditangguhkan.',
+                message: 'Aplikasi sedang ditangguhkan.',
               }),
             ),
           ),
@@ -792,7 +792,7 @@ export function buildTenantIsolationPlugin(
               throw new APIError('FORBIDDEN', {
                 code: CROSS_TENANT_ORGANIZATION_ERROR,
                 message:
-                  'Organisasi tidak termasuk dalam tenant yang aktif pada request ini.',
+                  'Organisasi tidak termasuk dalam aplikasi yang aktif pada request ini.',
               });
             }
           }),
@@ -810,7 +810,7 @@ export function buildTenantIsolationPlugin(
             if (!unscopedAdapter.findOne) {
               throw new APIError('FORBIDDEN', {
                 code: CROSS_TENANT_ADMIN_ERROR,
-                message: 'Aksi admin hanya sah di dalam tenant akun ini.',
+                message: 'Aksi admin hanya sah di dalam aplikasi akun ini.',
               });
             }
             const row = (await unscopedAdapter.findOne({
@@ -825,7 +825,7 @@ export function buildTenantIsolationPlugin(
             if (!row || actorTenantId !== requestTenantId) {
               throw new APIError('FORBIDDEN', {
                 code: CROSS_TENANT_ADMIN_ERROR,
-                message: 'Aksi admin hanya sah di dalam tenant akun ini.',
+                message: 'Aksi admin hanya sah di dalam aplikasi akun ini.',
               });
             }
           }),
@@ -971,7 +971,7 @@ export function createTenantDatabaseHooks(options: {
               throw new APIError('FORBIDDEN', {
                 code: CROSS_TENANT_SESSION_ERROR,
                 message:
-                  'Akun user tidak dapat membuat sesi pada konteks tenant ini.',
+                  'Akun user tidak dapat membuat sesi pada konteks aplikasi ini.',
               });
             }
           }

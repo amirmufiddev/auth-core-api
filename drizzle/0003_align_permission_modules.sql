@@ -8,10 +8,10 @@ SELECT t."id", v.resource, v.action, v.action_display_name, v.action_description
 FROM "tenant" t
 CROSS JOIN (
   VALUES
-    ('settings', 'read', 'Lihat pengaturan', 'Melihat pengaturan tenant', 'Pengaturan', 'Pengaturan tenant.'),
-    ('settings', 'update', 'Ubah pengaturan', 'Mengubah pengaturan tenant', 'Pengaturan', 'Pengaturan tenant.'),
-    ('feature', 'read', 'Lihat fitur', 'Melihat status fitur IAM tenant', 'Fitur IAM', 'Fitur login yang diaktifkan tenant.'),
-    ('feature', 'update', 'Ubah fitur', 'Mengubah fitur IAM yang aktif', 'Fitur IAM', 'Fitur login yang diaktifkan tenant.'),
+    ('settings', 'read', 'Lihat pengaturan', 'Melihat pengaturan tenant', 'Pengaturan', 'Pengaturan Aplikasi.'),
+    ('settings', 'update', 'Ubah pengaturan', 'Mengubah pengaturan tenant', 'Pengaturan', 'Pengaturan Aplikasi.'),
+    ('feature', 'read', 'Lihat fitur', 'Melihat status fitur IAM tenant', 'Fitur IAM', 'Fitur login yang diaktifkan Aplikasi.'),
+    ('feature', 'update', 'Ubah fitur', 'Mengubah fitur IAM yang aktif', 'Fitur IAM', 'Fitur login yang diaktifkan Aplikasi.'),
     ('oauthClient', 'read', 'Lihat aplikasi', 'Melihat OAuth client tenant', 'Aplikasi terhubung', 'OAuth client yang terhubung ke tenant.'),
     ('oauthClient', 'create', 'Daftarkan aplikasi', 'Mendaftarkan OAuth client', 'Aplikasi terhubung', 'OAuth client yang terhubung ke tenant.'),
     ('oauthClient', 'delete', 'Cabut aplikasi', 'Menghapus OAuth client', 'Aplikasi terhubung', 'OAuth client yang terhubung ke tenant.'),

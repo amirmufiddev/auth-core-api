@@ -9,7 +9,7 @@ Dokumen ini merapikan permukaan console setelah Ten Auth menjadi multi-tenant. K
 
 ## 1. Masalah
 
-Sidebar di `ten-auth-console/src/config/menus.ts` masih satu pohon untuk semua akun: menu Application (Users, Roles, Organizations, Sessions, API Keys, Audit, Auth Features), menu operator, dan Tenant Portal. Kelola satu tenant hidup lagi sebagai tab di `/tenants/$tenantId`. Header memakai `OrganizationSwitcher`, tetapi labelnya "Switch Tenant / Workspace", sehingga platform, tenant, dan organisasi tercampur. Menu dan tombol tidak disaring menurut role.
+Sidebar di `ten-auth-console/src/config/menus.ts` masih satu pohon untuk semua akun: menu Application (Users, Roles, Organizations, Sessions, API Keys, Audit, Auth Features), menu operator, dan Tenant Portal. Kelola satu tenant hidup lagi sebagai tab di `/tenants/$tenantId`. Header memakai `OrganizationSwitcher`, tetapi labelnya "Switch Application", sehingga platform, tenant, dan organisasi tercampur. Menu dan tombol tidak disaring menurut role.
 
 Empat kategori akun tetap seperti yang sudah berjalan:
 

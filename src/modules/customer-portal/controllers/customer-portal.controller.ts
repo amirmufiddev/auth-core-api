@@ -85,7 +85,7 @@ export class CustomerPortalController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Daftar tenant milik pelanggan yang sedang login' })
+  @ApiOperation({ summary: 'Daftar aplikasi milik pelanggan yang sedang login' })
   async listOwnedTenants(
     @Session() session: PortalSessionContext | null,
     @Query() query: ListPortalTenantsQueryDto,
@@ -102,7 +102,7 @@ export class CustomerPortalController {
   }
 
   @Post()
-  @ApiOperation({ summary: 'Buat tenant baru untuk pelanggan aktif' })
+  @ApiOperation({ summary: 'Buat aplikasi baru untuk pelanggan aktif' })
   async createTenant(
     @Session() session: PortalSessionContext | null,
     @Body() body: CreatePortalTenantDto,
@@ -113,7 +113,7 @@ export class CustomerPortalController {
   }
 
   @Get(':tenantId')
-  @ApiOperation({ summary: 'Detail tenant milik pelanggan' })
+  @ApiOperation({ summary: 'Detail aplikasi milik pelanggan' })
   async getTenant(
     @Param('tenantId') tenantId: string,
   ): Promise<TenantResponseDto> {
@@ -123,7 +123,7 @@ export class CustomerPortalController {
 
   @Get(':tenantId/overview')
   @ApiOperation({
-    summary: 'Ringkasan metrik, kesiapan setup, fitur, dan aktivitas tenant',
+    summary: 'Ringkasan metrik, kesiapan setup, fitur, dan aktivitas aplikasi',
   })
   async getTenantOverview(
     @Param('tenantId') tenantId: string,
@@ -133,7 +133,7 @@ export class CustomerPortalController {
 
   @Patch(':tenantId')
   @ApiOperation({
-    summary: 'Perbarui nama tenant milik pelanggan (slug bersifat immutable)',
+    summary: 'Perbarui nama aplikasi milik pelanggan (slug bersifat immutable)',
   })
   async updateTenant(
     @Param('tenantId') tenantId: string,
@@ -146,7 +146,7 @@ export class CustomerPortalController {
   @Get(':tenantId/api-keys')
   @ApiOperation({
     summary:
-      'Daftar API Key terikat tenant (WHERE apikey.tenant_id = :tenantId)',
+      'Daftar API Key terikat aplikasi (WHERE apikey.tenant_id = :tenantId)',
   })
   async listTenantApiKeys(
     @Param('tenantId') tenantId: string,
@@ -163,7 +163,7 @@ export class CustomerPortalController {
   @Post(':tenantId/api-keys')
   @ApiOperation({
     summary:
-      'Buat Tenant API Key (plainApiKey dikembalikan satu kali; memerlukan fitur apiKey aktif di tier tenant)',
+      'Buat Aplikasi API Key (plainApiKey dikembalikan satu kali; memerlukan fitur apiKey aktif di tier aplikasi)',
   })
   async createTenantApiKey(
     @Param('tenantId') tenantId: string,
@@ -181,7 +181,7 @@ export class CustomerPortalController {
 
   @Delete(':tenantId/api-keys/:keyId')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Cabut / hapus Tenant API Key' })
+  @ApiOperation({ summary: 'Cabut / hapus API Key Aplikasi' })
   @ApiParam({ name: 'keyId', description: 'Internal apikey.id' })
   async deleteTenantApiKey(
     @Param('tenantId') tenantId: string,
@@ -191,7 +191,7 @@ export class CustomerPortalController {
   }
 
   @Get(':tenantId/oauth-clients')
-  @ApiOperation({ summary: 'Daftar OAuth client terikat tenant' })
+  @ApiOperation({ summary: 'Daftar OAuth client terikat aplikasi' })
   async listOAuthClients(
     @Param('tenantId') tenantId: string,
     @Query() query: ListPortalOAuthClientsQueryDto,
@@ -207,7 +207,7 @@ export class CustomerPortalController {
   @Post(':tenantId/oauth-clients')
   @ApiOperation({
     summary:
-      'Buat OAuth client terikat tenant (Free tier maksimal 1 client; plainClientSecret dikembalikan 1 kali)',
+      'Buat OAuth client terikat aplikasi (Free tier maksimal 1 client; plainClientSecret dikembalikan 1 kali)',
   })
   async createOAuthClient(
     @Param('tenantId') tenantId: string,
@@ -220,7 +220,7 @@ export class CustomerPortalController {
 
   @Delete(':tenantId/oauth-clients/:clientId')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Hapus OAuth client milik tenant' })
+  @ApiOperation({ summary: 'Hapus OAuth client milik aplikasi' })
   @ApiParam({
     name: 'clientId',
     description: 'Internal OAuth client record ID (oauth_client.id)',
@@ -233,7 +233,7 @@ export class CustomerPortalController {
   }
 
   @Get(':tenantId/billing')
-  @ApiOperation({ summary: 'Ringkasan status dan riwayat billing tenant' })
+  @ApiOperation({ summary: 'Ringkasan status dan riwayat billing aplikasi' })
   async getTenantBilling(
     @Param('tenantId') tenantId: string,
     @Query() query: ListPortalBillingQueryDto,
@@ -254,7 +254,7 @@ export class CustomerPortalController {
   @Post(':tenantId/billing/change-plan')
   @ApiOperation({
     summary:
-      'Ajukan perubahan paket tier tenant (langsung aktif atau permintaan Enterprise)',
+      'Ajukan perubahan paket tier aplikasi (langsung aktif atau permintaan Enterprise)',
   })
   async changeTenantPlan(
     @Param('tenantId') tenantId: string,
@@ -278,7 +278,7 @@ export class CustomerPortalController {
   @Get(':tenantId/users')
   @ApiOperation({
     summary:
-      'Daftar user terisolasi milik tenant (WHERE user.tenant_id = :tenantId)',
+      'Daftar user terisolasi milik aplikasi (WHERE user.tenant_id = :tenantId)',
   })
   async listTenantUsers(
     @Param('tenantId') tenantId: string,
@@ -295,7 +295,7 @@ export class CustomerPortalController {
   @Get(':tenantId/organizations')
   @ApiOperation({
     summary:
-      'Daftar organization terisolasi milik tenant (WHERE organization.tenant_id = :tenantId)',
+      'Daftar organization terisolasi milik aplikasi (WHERE organization.tenant_id = :tenantId)',
   })
   async listTenantOrganizations(
     @Param('tenantId') tenantId: string,
@@ -324,7 +324,7 @@ export class CustomerPortalController {
   @Put(':tenantId/features')
   @ApiOperation({
     summary:
-      'Perbarui konfigurasi fitur & secret terenkripsi milik tenant (validasi tier & status fitur)',
+      'Perbarui konfigurasi fitur & secret terenkripsi milik aplikasi (validasi tier & status fitur)',
   })
   async updateTenantFeature(
     @Param('tenantId') tenantId: string,

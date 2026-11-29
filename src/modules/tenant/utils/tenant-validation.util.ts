@@ -105,7 +105,7 @@ export function normalizeAndValidateTenantSlug(rawSlug: string): string {
 
   if (RESERVED_SLUG_SET.has(slug) || !TENANT_SLUG_REGEX.test(slug)) {
     throw BusinessError.badRequest(
-      `Slug tenant '${slug}' tidak valid atau termasuk reserved slug.`,
+      `Slug aplikasi '${slug}' tidak valid atau termasuk reserved slug.`,
       'INVALID_TENANT_SLUG',
       { slug },
     );
@@ -148,7 +148,7 @@ export function mapTenantCreatePgError(
   const { code, constraint } = extractPgErrorDetails(err);
   if (code === '23505') {
     throw BusinessError.conflict(
-      `Slug tenant '${slug}' sudah digunakan.`,
+      `Slug aplikasi '${slug}' sudah digunakan.`,
       'TENANT_SLUG_CONFLICT',
       { slug },
     );

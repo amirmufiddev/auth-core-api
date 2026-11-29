@@ -798,7 +798,7 @@ Expected: FAIL on new assertions.
 
 - [ ] **Step 3: Implement org tenant scoping, child `tenantId` propagation, `RlsContext` update, and portal org listing**
 
-Perbarui `organization-access.ts`, `RlsContext`, `RlsInterceptor`, hook `organization` di `auth.ts` (isi `tenantId` pada `organization`, `member`, `invitation`, `organization_role`, validasi `beforeSetActiveOrganization`, dan pastikan invitation hanya dapat diterima pada tenant yang sama), plus endpoint read-only `GET /api/portal/tenants/:tenantId/organizations`.
+Perbarui `organization-access.ts`, `RlsContext`, `RlsInterceptor`, hook `organization` di `auth.ts` (isi `tenantId` pada `organization`, `member`, `invitation`, `organization_role`, validasi `beforeSetActiveOrganization`, dan pastikan invitation hanya dapat diterima pada aplikasi yang sama), plus endpoint read-only `GET /api/portal/tenants/:tenantId/organizations`.
 
 - [ ] **Step 4: Run tests to verify pass**
 
@@ -894,7 +894,7 @@ Tambahkan `/consent` dan `/auth/accept-invitation` ke `routes.test.mjs`.
 Run: `cd ten-auth-console && bun run test:routes`
 Expected: FAIL.
 
-- [ ] **Step 3: Implement `/consent`, `/auth/accept-invitation`, dan tab Organizations pada Portal Tenant**
+- [ ] **Step 3: Implement `/consent`, `/auth/accept-invitation`, dan tab Organizations pada Portal Aplikasi**
 
 Gunakan `authClient.oauth2.consent(...)` dan `authClient.organization.acceptInvitation(...)` (dengan UI dari `components/ui/*`). Tambahkan tab Organizations pada `PortalTenantDetailPage` agar Amir bisa memantau workspace di tenant-nya tanpa masuk menjadi member org tersebut.
 
@@ -1037,7 +1037,7 @@ git commit -m "feat(feature-tier): implement 4-layer feature catalog, O(1) catal
 
 ---
 
-### Task 17: Console UI — Operator Feature/Tier Matrix & Portal Tenant IAM Config
+### Task 17: Console UI — Operator Feature/Tier Matrix & Portal Aplikasi IAM Config
 
 **Files:**
 

@@ -15,15 +15,15 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
   async listAll(): Promise<TenAuthRoleRow[]> {
     return this.db
       .select()
-      .from(schema.authCoreRole)
-      .orderBy(asc(schema.authCoreRole.createdAt));
+      .from(schema.tenAuthRole)
+      .orderBy(asc(schema.tenAuthRole.createdAt));
   }
 
   async findById(id: string): Promise<TenAuthRoleRow | null> {
     const [found] = await this.db
       .select()
-      .from(schema.authCoreRole)
-      .where(eq(schema.authCoreRole.id, id))
+      .from(schema.tenAuthRole)
+      .where(eq(schema.tenAuthRole.id, id))
       .limit(1);
     return found ?? null;
   }
@@ -31,8 +31,8 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
   async findBySlug(slug: string): Promise<TenAuthRoleRow | null> {
     const [found] = await this.db
       .select()
-      .from(schema.authCoreRole)
-      .where(eq(schema.authCoreRole.slug, slug))
+      .from(schema.tenAuthRole)
+      .where(eq(schema.tenAuthRole.slug, slug))
       .limit(1);
     return found ?? null;
   }
@@ -44,7 +44,7 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
     description: string;
   }): Promise<TenAuthRoleRow> {
     const [created] = await this.db
-      .insert(schema.authCoreRole)
+      .insert(schema.tenAuthRole)
       .values({
         id: input.id,
         name: input.name,
@@ -66,21 +66,21 @@ export class PlatformRoleRepository implements IPlatformRoleRepository {
     },
   ): Promise<TenAuthRoleRow> {
     const [updated] = await this.db
-      .update(schema.authCoreRole)
+      .update(schema.tenAuthRole)
       .set({
         name: patch.name,
         description: patch.description,
         permissions: patch.permissions,
         updatedAt: new Date(),
       })
-      .where(eq(schema.authCoreRole.id, id))
+      .where(eq(schema.tenAuthRole.id, id))
       .returning();
     return updated;
   }
 
   async deleteById(id: string): Promise<void> {
     await this.db
-      .delete(schema.authCoreRole)
-      .where(eq(schema.authCoreRole.id, id));
+      .delete(schema.tenAuthRole)
+      .where(eq(schema.tenAuthRole.id, id));
   }
 }

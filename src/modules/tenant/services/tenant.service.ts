@@ -137,7 +137,7 @@ export class TenantService {
     const existing = await this.tenantRepo.findBySlug(slug);
     if (existing) {
       throw BusinessError.conflict(
-        `Slug tenant '${slug}' sudah digunakan.`,
+        `Slug aplikasi '${slug}' sudah digunakan.`,
         'TENANT_SLUG_CONFLICT',
         { slug },
       );
@@ -171,7 +171,7 @@ export class TenantService {
   async updateTenant(id: string, input: UpdateTenantInput): Promise<TenantRow> {
     if (input.slug !== undefined) {
       throw BusinessError.badRequest(
-        'Slug tenant bersifat immutable dan tidak dapat diubah.',
+        'Slug aplikasi bersifat immutable dan tidak dapat diubah.',
         'TENANT_SLUG_IMMUTABLE',
         { tenantId: id },
       );

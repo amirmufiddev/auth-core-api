@@ -1129,7 +1129,7 @@ const buildPluginsConfig = (
             if (!tenantId) {
               throw new APIError('FORBIDDEN', {
                 code: 'TENANT_CONTEXT_REQUIRED',
-                message: 'Organisasi hanya dapat dibuat dalam konteks tenant.',
+                message: 'Organisasi hanya dapat dibuat dalam konteks aplikasi.',
               });
             }
             return Promise.resolve({
