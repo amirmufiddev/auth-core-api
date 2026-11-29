@@ -481,6 +481,7 @@ describe('createTenantRewriteUrl & registerTenantResolverHook', () => {
       create: mock(),
       update: mock(),
       incrementConfigVersion: mock(() => Promise.resolve(1)),
+      findDefaultTier: mock(() => Promise.resolve({ id: 'tier_free' })),
     };
 
     const moduleRef = await Test.createTestingModule({

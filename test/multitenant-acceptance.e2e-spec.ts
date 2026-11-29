@@ -482,6 +482,7 @@ describe('Multi-Tenant E2E Acceptance Suite (PRD §16 & §19)', () => {
         });
         return Promise.resolve(nextVersion);
       },
+      findDefaultTier: mock(() => Promise.resolve({ id: 'tier_free' })),
       tierExists: (tierId) =>
         Promise.resolve(tiersStore.some((t) => t.id === tierId)),
     };
