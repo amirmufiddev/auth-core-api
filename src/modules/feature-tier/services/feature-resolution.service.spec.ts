@@ -92,6 +92,14 @@ describe('FeatureResolutionService & FeatureCatalogService (Review Focus #3)', (
         }),
       ),
       bumpTenantConfigVersion: mock(() => Promise.resolve(2)),
+      findTierByCode: mock(() => Promise.resolve(null)),
+      getMaxSortOrder: mock(() => Promise.resolve(null)),
+      findDefaultTier: mock(() => Promise.resolve(null)),
+      insertTier: mock(() => Promise.reject(new Error('unused'))),
+      deleteTier: mock(() => Promise.resolve(false)),
+      countTierUsage: mock(() =>
+        Promise.resolve({ tenantCount: 0, billingCount: 0 }),
+      ),
     };
 
     const tenantService = {
@@ -200,6 +208,14 @@ describe('FeatureResolutionService & FeatureCatalogService (Review Focus #3)', (
         }),
       ),
       bumpTenantConfigVersion: mock(() => Promise.resolve(2)),
+      findTierByCode: mock(() => Promise.resolve(null)),
+      getMaxSortOrder: mock(() => Promise.resolve(null)),
+      findDefaultTier: mock(() => Promise.resolve(null)),
+      insertTier: mock(() => Promise.reject(new Error('unused'))),
+      deleteTier: mock(() => Promise.resolve(false)),
+      countTierUsage: mock(() =>
+        Promise.resolve({ tenantCount: 0, billingCount: 0 }),
+      ),
     };
 
     const invalidateCatalog = mock(() => Promise.resolve(5));
@@ -272,6 +288,14 @@ describe('FeatureResolutionService & FeatureCatalogService (Review Focus #3)', (
         }),
       ),
       bumpTenantConfigVersion: mock(() => Promise.resolve(2)),
+      findTierByCode: mock(() => Promise.resolve(null)),
+      getMaxSortOrder: mock(() => Promise.resolve(null)),
+      findDefaultTier: mock(() => Promise.resolve(null)),
+      insertTier: mock(() => Promise.reject(new Error('unused'))),
+      deleteTier: mock(() => Promise.resolve(false)),
+      countTierUsage: mock(() =>
+        Promise.resolve({ tenantCount: 0, billingCount: 0 }),
+      ),
     };
 
     const tenantService = {

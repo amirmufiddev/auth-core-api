@@ -723,6 +723,13 @@ describe('Multi-Tenant E2E Acceptance Suite (PRD §16 & §19)', () => {
         });
         return Promise.resolve(nextVersion);
       },
+      findTierByCode: () => Promise.resolve(null),
+      getMaxSortOrder: () => Promise.resolve(null),
+      findDefaultTier: () => Promise.resolve(null),
+      insertTier: () => Promise.reject(new Error('unused')),
+      deleteTier: () => Promise.resolve(false),
+      countTierUsage: () =>
+        Promise.resolve({ tenantCount: 0, billingCount: 0 }),
     };
 
     const tenantContextRepo: ITenantContextRepository = {
