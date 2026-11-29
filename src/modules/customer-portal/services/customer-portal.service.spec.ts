@@ -754,7 +754,6 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
         name: 'Acme Inc',
         slug: 'acme-inc',
         ownerUserId: 'usr_owner',
-        tierId: 'tier_free',
       });
     });
 
