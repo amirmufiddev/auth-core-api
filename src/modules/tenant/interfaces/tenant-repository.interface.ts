@@ -82,4 +82,5 @@ export interface ITenantRepository {
   ): Promise<TenantRow>;
   incrementConfigVersion(id: string): Promise<number>;
   tierExists?(tierId: string): Promise<boolean>;
+  findDefaultTier(): Promise<{ id: string } | null>;
 }

@@ -31,8 +31,6 @@ import { DRIZZLE } from '@/database/database.constants';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '@/database/schema';
 
-const DEFAULT_TIER_ID = 'tier_free';
-
 @Injectable()
 export class TenantService {
   private readonly logger = new Logger(TenantService.name);
@@ -48,6 +46,17 @@ export class TenantService {
     @Inject(DRIZZLE)
     private readonly db?: NodePgDatabase<typeof schema>,
   ) {}
+
+  private async resolveDefaultTierId(): Promise<string> {
+    const tier = await this.tenantRepo.findDefaultTier();
+    if (!tier) {
+      throw BusinessError.conflict(
+        'Tidak ada tier default. Tandai satu tier sebagai default sebelum membuat aplikasi.',
+        'NO_DEFAULT_TIER',
+      );
+    }
+    return tier.id;
+  }
 
   private async ensureTierExists(tierId: string): Promise<void> {
     if (!this.tenantRepo.tierExists) return;
@@ -132,7 +141,8 @@ export class TenantService {
 
   async createTenant(input: CreateTenantInput): Promise<TenantRow> {
     const slug = normalizeAndValidateTenantSlug(input.slug);
-    const tierId = input.tierId?.trim() || DEFAULT_TIER_ID;
+    const explicitTierId = input.tierId?.trim();
+    const tierId = explicitTierId || (await this.resolveDefaultTierId());
 
     const existing = await this.tenantRepo.findBySlug(slug);
     if (existing) {

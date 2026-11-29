@@ -55,6 +55,7 @@ describe('TenantService', () => {
       ),
       incrementConfigVersion: mock(() => Promise.resolve(2)),
       tierExists: mock(() => Promise.resolve(true)),
+      findDefaultTier: mock(() => Promise.resolve({ id: 'tier_growth' })),
     };
 
     const redisClient = {
@@ -70,6 +71,44 @@ describe('TenantService', () => {
 
     return { tenantRepo, redisClient, eventEmitter };
   };
+
+  it('assigns the isDefault tier when createTenant omits tierId', async () => {
+    const mocks = createMocks();
+    const service = new TenantService(
+      mocks.tenantRepo,
+      mocks.redisClient,
+      mocks.eventEmitter,
+    );
+
+    const created = await service.createTenant({
+      name: 'Acme Corp',
+      slug: 'acme',
+      ownerUserId: 'usr_1',
+    });
+
+    expect(mocks.tenantRepo.findDefaultTier).toHaveBeenCalled();
+    expect(created.tierId).toBe('tier_growth');
+  });
+
+  it('rejects createTenant with NO_DEFAULT_TIER when no default exists', async () => {
+    const mocks = createMocks();
+    (mocks.tenantRepo.findDefaultTier as ReturnType<typeof mock>).mockResolvedValue(
+      null,
+    );
+    const service = new TenantService(
+      mocks.tenantRepo,
+      mocks.redisClient,
+      mocks.eventEmitter,
+    );
+
+    await expect(
+      service.createTenant({
+        name: 'Acme Corp',
+        slug: 'acme',
+        ownerUserId: 'usr_1',
+      }),
+    ).rejects.toMatchObject({ code: 'NO_DEFAULT_TIER', httpStatus: 409 });
+  });
 
   it('should reject all 15 reserved tenant slugs with 400 INVALID_TENANT_SLUG', async () => {
     const mocks = createMocks();

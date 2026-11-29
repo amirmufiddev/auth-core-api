@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, ilike, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, ilike, or, sql, type SQL } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { clampZeroBasedPagination } from '@/common/dto/pagination.helper';
 import { DRIZZLE } from '@/database/database.constants';
@@ -152,5 +152,15 @@ export class TenantRepository implements ITenantRepository {
       .where(eq(schema.authTiers.id, tierId))
       .limit(1);
     return Boolean(found);
+  }
+
+  async findDefaultTier(): Promise<{ id: string } | null> {
+    const [row] = await this.db
+      .select({ id: schema.authTiers.id })
+      .from(schema.authTiers)
+      .where(eq(schema.authTiers.isDefault, true))
+      .orderBy(asc(schema.authTiers.sortOrder), asc(schema.authTiers.name))
+      .limit(1);
+    return row ?? null;
   }
 }

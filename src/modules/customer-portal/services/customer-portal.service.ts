@@ -109,7 +109,6 @@ export class CustomerPortalService {
       name: input.name,
       slug: input.slug,
       ownerUserId,
-      tierId: DEFAULT_TIER_ID,
     });
   }
 
