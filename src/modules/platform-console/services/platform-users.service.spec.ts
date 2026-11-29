@@ -1,6 +1,10 @@
 import * as argon2 from 'argon2';
 import { describe, expect, it, mock } from 'bun:test';
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import type { User } from '@/database/schema';
 import type {
   IPlatformAuditRepository,
@@ -282,6 +286,33 @@ describe('PlatformUsersService', () => {
       false,
     );
     expect(mocks.emailService.send).toHaveBeenCalledTimes(1);
+  });
+
+  it('should throw BadRequestException when explicit password is weak', async () => {
+    const mocks = createMocks();
+    const service = new PlatformUsersService(
+      mocks.userRepo,
+      mocks.sessionRepo,
+      mocks.auditRepo,
+      mocks.featureConfig,
+      mocks.emailService,
+      mocks.configService,
+    );
+
+    await expect(
+      service.createUser(
+        {
+          name: 'Weak',
+          email: 'weak@example.com',
+          password: 'password',
+          role: 'user',
+          emailVerified: true,
+          twoFactorEnabled: false,
+        },
+        actor,
+      ),
+    ).rejects.toThrow(BadRequestException);
+    expect(mocks.userRepo.createPlatformUser).not.toHaveBeenCalled();
   });
 
   it('should throw ConflictException when platform email already exists', async () => {

@@ -3,6 +3,7 @@ import type {
   PermissionCodeDto,
   ResourcePermissionDto,
 } from '../dto/permission.dto';
+import { isDefaultOrganizationPermission } from '../constants/organization-permission.defaults';
 
 export function buildBetterAuthStatementFromRows(
   rows: Pick<RbacPermission, 'resource' | 'action'>[],
@@ -55,6 +56,7 @@ export function buildPermissionCatalogView(rows: RbacPermission[]): {
       resource: row.resource,
       action: row.action,
       displayName: row.actionDisplayName,
+      system: isDefaultOrganizationPermission(row.resource, row.action),
     });
   }
 

@@ -1,6 +1,7 @@
 import * as crypto from 'node:crypto';
 import * as argon2 from 'argon2';
 import {
+  BadRequestException,
   ConflictException,
   Inject,
   Injectable,
@@ -9,6 +10,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { AppConfig } from '@/config';
 import { AuthFeatureConfigService } from '@/modules/auth';
+import { assertStrongPassword } from '@/modules/auth/password-policy.util';
 import { EmailService } from '@/modules/email';
 import { mapPlatformUserRecord } from '../dto/platform-user.mapper';
 import type {
@@ -140,6 +142,17 @@ export class PlatformUsersService {
 
     const hasExplicitPassword =
       typeof input.password === 'string' && input.password.length > 0;
+    if (hasExplicitPassword) {
+      try {
+        assertStrongPassword(input.password!);
+      } catch (err) {
+        throw new BadRequestException(
+          err instanceof Error
+            ? err.message
+            : 'Kata sandi tidak memenuhi persyaratan.',
+        );
+      }
+    }
     const rawPassword = hasExplicitPassword
       ? input.password!
       : crypto.randomBytes(24).toString('base64url');

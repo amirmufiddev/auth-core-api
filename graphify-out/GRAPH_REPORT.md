@@ -1,18 +1,13 @@
 # Graph Report - ten-auth-api  (2026-11-29)
 
 ## Corpus Check
-- 507 files · ~377,544 words
+- 509 files · ~378,006 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3186 nodes · 7262 edges · 155 communities (145 shown, 10 thin omitted)
+- 3191 nodes · 7282 edges · 162 communities (148 shown, 14 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
-
-## Graph Freshness
-- Built from commit: `dc313d82`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_member.controller.ts|member.controller.ts]]
@@ -80,7 +75,6 @@
 - [[_COMMUNITY_RlsContext|RlsContext]]
 - [[_COMMUNITY_clampZeroBasedPagination|clampZeroBasedPagination]]
 - [[_COMMUNITY_OrganizationRoleResponseDto|OrganizationRoleResponseDto]]
-- [[_COMMUNITY_OrganizationRoleTemplateService|OrganizationRoleTemplateService]]
 - [[_COMMUNITY_PortalOrganizationRbacController|PortalOrganizationRbacController]]
 - [[_COMMUNITY_Notifikasi — Panduan & Pattern|Notifikasi — Panduan & Pattern]]
 - [[_COMMUNITY_AppLoggerService|AppLoggerService]]
@@ -160,8 +154,15 @@
 - [[_COMMUNITY_Hardcoded Credentials|Hardcoded Credentials]]
 - [[_COMMUNITY_Authentication & Authorization|Authentication & Authorization]]
 - [[_COMMUNITY_Module Isolation (ESLint)|Module Isolation (ESLint)]]
+- [[_COMMUNITY_Modul `_template` (Modular SOLID Blueprint)|Modul `_template` (Modular SOLID Blueprint)]]
+- [[_COMMUNITY_portal-tenant-overview.repository.spec.ts|portal-tenant-overview.repository.spec.ts]]
+- [[_COMMUNITY_TenantProbeController|TenantProbeController]]
+- [[_COMMUNITY_AcceptanceBetterAuthModule|AcceptanceBetterAuthModule]]
+- [[_COMMUNITY_Pengembangan lokal|Pengembangan lokal]]
 - [[_COMMUNITY_patch.util.spec.ts|patch.util.spec.ts]]
 - [[_COMMUNITY_geo.util.ts|geo.util.ts]]
+- [[_COMMUNITY_invitation-link.util.ts|invitation-link.util.ts]]
+- [[_COMMUNITY_json|json]]
 - [[_COMMUNITY_coordinate.util.ts|coordinate.util.ts]]
 - [[_COMMUNITY_crypto.util.ts|crypto.util.ts]]
 - [[_COMMUNITY_creem_subscription|creem_subscription]]
@@ -191,50 +192,50 @@
   src/modules/auth/auth.ts → src/database/schema/better-auth-two-factor.ts
 
 ## Import Cycles
+- 4-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
 - 4-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
 - 4-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 4-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/feature-tier.module.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/index.ts -> src/modules/auth/social-bridge/social-bridge.service.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts`
-- 5-file cycle: `src/modules/auth/index.ts -> src/modules/auth/social-bridge/social-bridge.service.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts`
-- 5-file cycle: `src/modules/auth/index.ts -> src/modules/auth/social-bridge/social-bridge.service.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/feature-tier.module.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
-- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/controllers/public-pricing.controller.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
 - 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/feature-tier.module.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/feature-tier.module.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/feature-tier.module.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/controllers/public-pricing.controller.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/index.ts -> src/modules/auth/social-bridge/social-bridge.service.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts`
+- 5-file cycle: `src/modules/auth/index.ts -> src/modules/auth/social-bridge/social-bridge.service.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts`
+- 5-file cycle: `src/modules/auth/index.ts -> src/modules/auth/social-bridge/social-bridge.service.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-catalog.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/auth/social-bridge/social-bridge.repository.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
+- 5-file cycle: `src/modules/auth/auth.module.ts -> src/modules/feature-tier/index.ts -> src/modules/feature-tier/services/tenant-feature-config.service.ts -> src/modules/feature-tier/services/feature-resolution.service.ts -> src/modules/auth/index.ts -> src/modules/auth/auth.module.ts`
 
-## Communities (155 total, 10 thin omitted)
+## Communities (162 total, 14 thin omitted)
 
 ### Community 0 - "member.controller.ts"
-Cohesion: 0.06
-Nodes (22): PaginationDto, Member, PendingMemberLink, pendingMemberLinks, MemberController, InvitationResponseDto, InviteMemberDto, ListMemberQueryDto (+14 more)
+Cohesion: 0.19
+Nodes (4): InviteMemberInput, ListMembersOptions, IMemberRepository, MemberService
 
 ### Community 1 - "seed.ts"
-Cohesion: 0.09
-Nodes (36): defaultSeeders, ensureSeedsTable(), getExecutedSeeds(), getNextBatchNumber(), main(), parseCliArgs(), recordExecutedSeed(), runSeeders() (+28 more)
+Cohesion: 0.08
+Nodes (41): defaultSeeders, ensureSeedsTable(), getExecutedSeeds(), getNextBatchNumber(), main(), parseCliArgs(), recordExecutedSeed(), runSeeders() (+33 more)
 
 ### Community 2 - "auth.module.ts"
-Cohesion: 0.07
-Nodes (27): BETTER_AUTH_REDIS_CLIENT, BETTER_AUTH_SECONDARY_STORAGE, BetterAuthCacheModule, AgentAuthPluginFactory, AuthModule, AuthRuntimeCoreModule, dynamicEsmImport, SocialBridgeController (+19 more)
+Cohesion: 0.06
+Nodes (22): resolveTenantCookieConfig(), SocialBridgeController, FetchSocialBridgeOAuthClient, ISocialBridgeOAuthClient, OAuthUserProfile, ProviderEndpoints, SOCIAL_BRIDGE_OAUTH_CLIENT_TOKEN, SOCIAL_PROVIDER_ENDPOINTS (+14 more)
 
 ### Community 3 - "tenant-context.service.ts"
 Cohesion: 0.08
 Nodes (19): TenantContextController, ListOrganizationMembersQueryDto, ListTenantOrganizationsQueryDto, PosSessionContextDto, TenantAuthRequestContext, TenantContextPaginationQueryDto, TenantContextRequest, extractApiKey() (+11 more)
 
 ### Community 4 - "platform-console.module.ts"
-Cohesion: 0.14
-Nodes (21): AuthFeatureConfigService, AuthConfigController, SessionPayload, AuthSessionContext, PLATFORM_AUDIT_REPOSITORY_TOKEN, PLATFORM_SESSION_REPOSITORY_TOKEN, PLATFORM_USER_REPOSITORY_TOKEN, IPlatformOAuthClientRepository (+13 more)
+Cohesion: 0.11
+Nodes (20): AuthFeatureConfigService, AuthConfigController, SessionPayload, AuthSessionContext, IPlatformAuditRepository, IPlatformSessionRepository, IPlatformUserRepository, ListUsersQuery (+12 more)
 
 ### Community 5 - "index.ts"
 Cohesion: 0.05
 Nodes (41): API Conventions, API Design Red Flags, API Versioning, Autentikasi, Auth, Base URL, Checklist API Design, Contoh Lengkap (+33 more)
 
 ### Community 6 - "billing.service.ts"
-Cohesion: 0.09
-Nodes (22): NewTenantBillingRecord, TenantBillingRecord, TenantBillingRecordStatus, TenantBillingStatus, BillingSessionContext, OperatorBillingController, BILLING_RECORD_STATUSES, BillingRecordResponseDto (+14 more)
+Cohesion: 0.08
+Nodes (23): clampZeroBasedPagination(), NewTenantBillingRecord, TenantBillingRecordStatus, TenantBillingStatus, BillingSessionContext, OperatorBillingController, BILLING_RECORD_STATUSES, BillingRecordResponseDto (+15 more)
 
 ### Community 7 - "dependencies"
 Cohesion: 0.04
@@ -246,19 +247,19 @@ Nodes (26): humanizeTemplateKey(), isValidEmail(), resolveSubject(), wrapAsHtml(
 
 ### Community 9 - "index.ts"
 Cohesion: 0.12
-Nodes (31): AuthDependencies, BETTER_AUTH_FEATURE_CATALOG_MAP, BetterAuthFeatureCategory, BetterAuthFeatureId, buildCatalogAvailableSettings(), buildDefaultFeatureConfigFromEnv(), envBool(), FEATURE_SECRET_SETTINGS (+23 more)
+Nodes (26): BETTER_AUTH_FEATURE_CATALOG, BETTER_AUTH_FEATURE_CATALOG_MAP, BetterAuthFeatureCategory, buildCatalogAvailableSettings(), buildDefaultFeatureConfigFromEnv(), envBool(), FEATURE_SECRET_SETTINGS, FeatureAvailableSetting (+18 more)
 
 ### Community 10 - "multitenant-acceptance.e2e-spec.ts"
-Cohesion: 0.22
-Nodes (9): clampZeroBasedPagination(), ListPortalTenantUsersQueryDto, PortalTenantUserResponseDto, IPortalTenantUserRepository, ListTenantUsersQuery, PORTAL_TENANT_USER_REPOSITORY_TOKEN, PortalTenantUserRow, PortalTenantUserRepository (+1 more)
+Cohesion: 0.20
+Nodes (9): OperatorTenantUsersController, ListPortalTenantUsersQueryDto, PortalTenantUserResponseDto, IPortalTenantUserRepository, ListTenantUsersQuery, PORTAL_TENANT_USER_REPOSITORY_TOKEN, PortalTenantUserRow, PortalTenantUserRepository (+1 more)
 
 ### Community 11 - ".assertFeatureEnabled"
-Cohesion: 0.16
-Nodes (3): Organization, IPlatformOrganizationRepository, PlatformOrganizationsService
+Cohesion: 0.07
+Nodes (14): AppConfig, Organization, EmailService, CreateConsoleOrgDto, UpdateConsoleOrgDto, UpdateOrgMemberRoleDto, CreateInvitationRecord, CreateOrgWithOwnerInput (+6 more)
 
 ### Community 12 - "customer-portal.dto.ts"
-Cohesion: 0.12
-Nodes (19): CustomerPortalController, PortalSessionContext, BILLING_RECORD_STATUSES, ChangePortalTenantPlanDto, ChangePortalTenantPlanResponseDto, CreatePortalTenantApiKeyDto, CreatePortalTenantDto, DANGEROUS_URI_SCHEMES (+11 more)
+Cohesion: 0.07
+Nodes (29): CustomerPortalController, PortalSessionContext, BILLING_RECORD_STATUSES, ChangePortalTenantPlanDto, ChangePortalTenantPlanResponseDto, CreatePortalTenantApiKeyDto, CreatePortalTenantDto, DANGEROUS_URI_SCHEMES (+21 more)
 
 ### Community 13 - "API Conventions"
 Cohesion: 0.05
@@ -270,11 +271,11 @@ Nodes (10): TemplateController, CreateTemplateDto, TemplateResponseDto, UpdateTe
 
 ### Community 15 - "template.service.ts"
 Cohesion: 0.08
-Nodes (25): AuditLogInput, ADAPTER_READ_METHODS, AdapterMethod, AdapterQueryArgs, AdapterWhereCondition, assertPayloadTenantMatch(), buildDynamicTenantSchema(), buildTenantIsolationPlugin() (+17 more)
+Nodes (27): AuditLogInput, ADAPTER_READ_METHODS, AdapterMethod, AdapterQueryArgs, AdapterWhereCondition, assertPayloadTenantMatch(), buildDynamicTenantSchema(), buildTenantIsolationPlugin() (+19 more)
 
 ### Community 16 - "IPlatformUserRepository"
-Cohesion: 0.05
-Nodes (37): Anti-Pattern, Anti-Pattern: console.log, Audit, Audit Log Pattern, Audit Log vs Application Log, Cara Pakai, Checklist Correlation ID, Checklist Health Checks (+29 more)
+Cohesion: 0.07
+Nodes (28): Anti-Pattern, Anti-Pattern: console.log, Audit Log Pattern, Audit Log vs Application Log, Cara Pakai, Contoh Penggunaan Benar, Correlation ID, Counter & Histogram (+20 more)
 
 ### Community 17 - "Logging & Observability"
 Cohesion: 0.06
@@ -285,56 +286,56 @@ Cohesion: 0.06
 Nodes (35): 1. Repository Lempar Error Mentah, 2. Service Tangkap & Transform, 3. Controller Tidak Tangkap, Async, Async Error Propagation, Async Function Caller — Wajib `await` atau `.catch()`, Bentuk Response Standar, Boundary (+27 more)
 
 ### Community 19 - "auth.ts"
-Cohesion: 0.12
-Nodes (30): normalizePhone(), prepareWhatsappNumber(), toWahaChatId(), WhatsappNumberResult, assignWhatsappNumber(), buildEmailAndPasswordConfig(), buildEmailVerificationConfig(), buildPaymentPlugins() (+22 more)
+Cohesion: 0.11
+Nodes (30): getSharedPool(), Invitation, AgentAuthPluginFactory, buildEmailAndPasswordConfig(), buildEmailVerificationConfig(), buildPaymentPlugins(), buildPluginsConfig(), buildSocialProvidersConfig() (+22 more)
 
 ### Community 20 - "platform-oauth-sso.service.ts"
-Cohesion: 0.08
-Nodes (8): CreateOAuthClientRecord, CreateSsoProviderRecord, IPlatformApiKeyRepository, IPlatformSsoProviderRepository, OAuthClientRow, PaginatedSearchQuery, SsoProviderRow, SsoProviderWithOrgRow
+Cohesion: 0.06
+Nodes (16): CreateOAuthClientDto, CreateSsoProviderDto, ToggleApiKeyDto, CreateOAuthClientRecord, CreateSsoProviderRecord, IPlatformApiKeyRepository, IPlatformOAuthClientRepository, IPlatformSsoProviderRepository (+8 more)
 
 ### Community 21 - "Error Handling — Pola & Best Practice"
 Cohesion: 0.06
 Nodes (34): Aturan Wajib, Base Repository & Soft Delete, Checklist Schema, Composite Indexes, Constraints, Daftar Isi, Database — Best Practice, Detail (+26 more)
 
 ### Community 22 - "tenant-feature-config.service.ts"
-Cohesion: 0.12
-Nodes (11): AppConfig, Passkey, Session, CreatePlatformUserRecord, IPlatformAuditRepository, IPlatformSessionRepository, IPlatformUserRepository, ListUsersQuery (+3 more)
+Cohesion: 0.13
+Nodes (5): ListTenantsQuery, NewTenantRow, TenantRow, UpdateTenantRepoOptions, TenantRepository
 
 ### Community 23 - "Database — Best Practice"
 Cohesion: 0.10
-Nodes (24): OperatorTenantUsersController, PortalTenantOverviewActivityPointDto, PortalTenantOverviewApiKeysDto, PortalTenantOverviewAttentionFeatureDto, PortalTenantOverviewAuditLogsDto, PortalTenantOverviewAuthMethodDto, PortalTenantOverviewFeatureCategoryDto, PortalTenantOverviewFeaturesDto (+16 more)
+Nodes (22): PortalTenantOverviewActivityPointDto, PortalTenantOverviewApiKeysDto, PortalTenantOverviewAttentionFeatureDto, PortalTenantOverviewAuditLogsDto, PortalTenantOverviewAuthMethodDto, PortalTenantOverviewFeatureCategoryDto, PortalTenantOverviewFeaturesDto, PortalTenantOverviewOAuthClientsDto (+14 more)
 
 ### Community 24 - "portal-tenant-api-keys.service.ts"
-Cohesion: 0.11
-Nodes (10): ApiKey, IPortalTenantApiKeyRepository, ListPortalTenantApiKeysQuery, PORTAL_TENANT_API_KEY_REPOSITORY_TOKEN, PortalTenantApiKeyWithOwnerRow, PortalTenantApiKeyRepository, BetterAuthApiKeyClient, PortalTenantApiKeyItem (+2 more)
+Cohesion: 0.23
+Nodes (6): ApiKey, IPortalTenantApiKeyRepository, ListPortalTenantApiKeysQuery, PortalTenantApiKeyWithOwnerRow, PortalTenantApiKeyRepository, ApiKeyWithOwnerRow
 
 ### Community 25 - "rbac-permission.service.ts"
-Cohesion: 0.20
-Nodes (4): NewOrganizationPermission, OrganizationPermission, IRbacPermissionRepository, RbacPermissionRepository
+Cohesion: 0.12
+Nodes (6): OrganizationPermission, PortalOrganizationRbacController, PermissionsController, CreateRbacPermissionDto, RbacPermissionResponseDto, RbacPermissionRepository
 
 ### Community 26 - "PlatformConsoleController"
-Cohesion: 0.14
-Nodes (8): OrganizationRolesController, TenantOrganizationRolesController, OrganizationRoleResponseDto, UpsertOrganizationRoleDto, OrganizationOwnerGuard, TenantUserContext, TenantUserGuard, TenantUserRequest
+Cohesion: 0.18
+Nodes (6): OrganizationRolesController, TenantOrganizationRolesController, OrganizationRoleResponseDto, UpsertOrganizationRoleDto, OrganizationOwnerGuard, TenantUserRequest
 
 ### Community 27 - "TenAuthRoleRow"
-Cohesion: 0.07
-Nodes (10): TenAuthRoleRow, ActorPermissionsController, AuthSessionContext, CreateConsoleRoleDto, UpdateConsoleRoleDto, IPlatformRoleRepository, PlatformConsoleModule, PlatformRoleRepository (+2 more)
+Cohesion: 0.11
+Nodes (6): TenAuthRoleRow, CreateConsoleRoleDto, UpdateConsoleRoleDto, IPlatformRoleRepository, PlatformRoleRepository, PlatformRolesService
 
 ### Community 28 - "AuthRuntimeRegistry"
-Cohesion: 0.13
-Nodes (12): Auth, AuthRuntimeHolder, InvalidationHandlers, startAuthInvalidationSubscriber(), stopAuthInvalidationSubscriber(), createContextAwareAuthProxy(), AuthRuntimeRegistry, AuthRuntimeRedisClient (+4 more)
+Cohesion: 0.12
+Nodes (11): InvalidationHandlers, startAuthInvalidationSubscriber(), stopAuthInvalidationSubscriber(), createContextAwareAuthProxy(), AuthRuntimeRegistry, AuthRuntimeRedisClient, AuthRuntimeRedisSubscriber, AuthRuntimeRegistryInitOptions (+3 more)
 
 ### Community 29 - "IFeatureTierRepository"
-Cohesion: 0.21
-Nodes (9): PortalSessionRequest, TenantOwnerGuard, createServiceDeps(), makeAggregates(), makeBillingRecord(), makeFeature(), makeRoleTemplate(), makeTenant() (+1 more)
+Cohesion: 0.18
+Nodes (6): RequirePlatformPermission(), PlatformPermissionGuard, PlatformPermissionMeta, PlatformSessionRequest, DummyController, assertPlatformAccount()
 
 ### Community 30 - "portal-organization-rbac.controller.ts"
-Cohesion: 0.09
-Nodes (17): RbacPermission, PermissionsController, mockCatalog, CreateRbacPermissionDto, ActionDto, PermissionCodeDto, PermissionCodesResponseDto, PermissionsResponseDto (+9 more)
+Cohesion: 0.07
+Nodes (25): Mock Manual (Tanpa `Test.createTestingModule`), DatabaseModule, NewOrganizationPermission, mockCatalog, PermissionCodesResponseDto, UpdateRbacPermissionDto, TenantUserContext, TenantUserGuard (+17 more)
 
 ### Community 31 - "permissions.controller.spec.ts"
-Cohesion: 0.06
-Nodes (32): AuditTrailLog, NewAuditTrailLog, PermissionScope, getParamDecoratorFactory(), TestClass, RequirePermission(), RequirePermissions(), RequirePlatformPermission() (+24 more)
+Cohesion: 0.08
+Nodes (15): CacheService, PermissionScope, getParamDecoratorFactory(), TestClass, RequirePermission(), RequirePermissions(), PermissionScopeInterceptor, TestController (+7 more)
 
 ### Community 32 - "🚀 Cara Pakai"
 Cohesion: 0.07
@@ -349,32 +350,32 @@ Cohesion: 0.07
 Nodes (29): Aturan, Boolean Parsing, Centralized Config, Checklist Configuration, Config Namespace, Configuration Red Flags, Contoh Namespace Config, Daftar Isi (+21 more)
 
 ### Community 35 - "User"
-Cohesion: 0.17
-Nodes (20): auditTrailLogs, Account, NewAccount, NewApiKey, deviceCode, walletAddress, NewInvitation, NewMember (+12 more)
+Cohesion: 0.15
+Nodes (24): auditTrailLogs, authTiers, Account, NewAccount, NewApiKey, deviceCode, walletAddress, NewInvitation (+16 more)
 
 ### Community 36 - "platform-console-repositories.interface.ts"
-Cohesion: 0.07
-Nodes (11): Repository Test Helper, GlobalCacheModule, CacheScopeMissingError, CacheService, LoggingInterceptor, AppLoggerService, color, levelColors (+3 more)
+Cohesion: 0.09
+Nodes (9): GlobalCacheModule, CacheScopeMissingError, LoggingInterceptor, AppLoggerService, color, levelColors, levelLabels, LogContext (+1 more)
 
 ### Community 37 - "Performance — N+1 Query & Eager Loading"
 Cohesion: 0.10
-Nodes (17): DailyUtcCount, IPortalTenantOverviewRepository, PORTAL_TENANT_OVERVIEW_REPOSITORY_TOKEN, TenantOverviewDbAggregates, TenantOverviewRecentApiKey, TenantOverviewRecentEvent, TenantOverviewRecentOrganization, TenantOverviewRecentUser (+9 more)
+Nodes (22): TenantBillingRecord, DailyUtcCount, IPortalTenantOverviewRepository, PORTAL_TENANT_OVERVIEW_REPOSITORY_TOKEN, TenantOverviewDbAggregates, TenantOverviewRecentApiKey, TenantOverviewRecentEvent, TenantOverviewRecentOAuthClient (+14 more)
 
 ### Community 38 - "testing.md"
-Cohesion: 0.11
-Nodes (8): normalizePagination(), ListSessionsQuery, SessionWithUserRow, CreateInvitationRecord, CreateOrgWithOwnerInput, ListOrganizationsQuery, OrgHydrationRelations, PlatformOrganizationRepository
+Cohesion: 0.13
+Nodes (8): CryptoModule, ALGORITHM, BusinessError, AllExceptionsFilter, PORTAL_TENANT_API_KEY_REPOSITORY_TOKEN, BetterAuthApiKeyClient, PortalTenantApiKeyItem, DummyAuthGuard
 
 ### Community 39 - "Ten Auth Multi-Tenant Implementation Plan"
 Cohesion: 0.09
 Nodes (22): Fase 0: Hardening, Path Alignment, Schema Baseline & SOLID Split Awal, Fase 1: Tenant, Billing Ledger & OAuth Client, Fase 2: Fastify 5 `rewriteUrl` + Callback `onRequest`, User Pool Tenant & `better-auth-multi-tenant`, Fase 4: Feature Management 4-Lapis, Tier & Encrypted Secrets, Global Constraints, Progress (ledger: `ten-auth-api/.superpowers/sdd/progress.md`), Review Focus, Task 10: `AuthRuntimeRegistry` (Shared Pools, `source`-Scoped LRU & O(1) `catalogVersion`) (+14 more)
 
 ### Community 41 - "rbac.module.spec.ts"
-Cohesion: 0.33
-Nodes (3): DatabaseModule, getSharedPool(), DEFAULT_PLATFORM_TENANT_CONTEXT
+Cohesion: 0.17
+Nodes (7): NewAuditTrailLog, AUDIT_TRAIL_REPOSITORY_TOKEN, FindAuditLogsParams, IAuditTrailRepository, AuditTrailRepository, AuditTrailService, LogAuditParams
 
 ### Community 42 - "customer-portal.service.ts"
-Cohesion: 0.15
-Nodes (11): CreatePortalOAuthClientDto, PortalTenantOverviewRecentOAuthClientDto, CreatePortalOAuthClientRecord, IPortalOAuthClientRepository, ListTenantOAuthClientsQuery, PORTAL_OAUTH_CLIENT_REPOSITORY_TOKEN, PortalOAuthClientRow, PortalOAuthClientType (+3 more)
+Cohesion: 0.13
+Nodes (13): BillingService, CreatePortalOAuthClientDto, PortalOAuthClientResponseDto, PortalTenantOverviewRecentOAuthClientDto, CreatePortalOAuthClientRecord, IPortalOAuthClientRepository, ListTenantOAuthClientsQuery, PORTAL_OAUTH_CLIENT_REPOSITORY_TOKEN (+5 more)
 
 ### Community 43 - "Clean Code — Panduan Prinsip SOLID & Standar Kode"
 Cohesion: 0.07
@@ -382,10 +383,10 @@ Nodes (26): 10. Client Application Integration — POS Amir Demo (`http://localh
 
 ### Community 44 - "env.validation.ts"
 Cohesion: 0.06
-Nodes (35): configureCompress(), assertProductionCorsAllowed(), configureCors(), CorsOriginPolicy, createBetterAuthCorsMiddleware(), parseCorsOrigins(), resolveCorsOriginPolicy(), configureHelmet() (+27 more)
+Nodes (37): configureCompress(), assertProductionCorsAllowed(), configureCors(), CorsOriginPolicy, createBetterAuthCorsMiddleware(), parseCorsOrigins(), resolveCorsOriginPolicy(), configureHelmet() (+29 more)
 
 ### Community 45 - "health.controller.ts"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (7): RedisHealthIndicator, DatabaseHealthIndicator, HealthCheckDetailDto, LivenessResponseDto, ReadinessResponseDto, HealthController, HealthModule
 
 ### Community 46 - "json"
@@ -401,40 +402,36 @@ Cohesion: 0.07
 Nodes (27): Apa itu N+1 Query, Batch Endpoint, Ceklist Performa Query, Contoh 1: Eager Load dengan `with` (Drizzle relational query), Contoh 2: Batch Find dengan `inArray`, Contoh 3: Aggregation (COUNT, SUM) di Database, Contoh 4: Bulk Insert dengan Drizzle, Daftar Isi (+19 more)
 
 ### Community 49 - "ConsoleActor"
-Cohesion: 0.05
-Nodes (16): PlatformConsoleController, UpdateAuthConfigDto, UpdateAuthFeaturePatch, BanConsoleUserDto, CreateApiKeyDto, CreateConsoleOrgDto, CreateConsoleUserDto, CreateOAuthClientDto (+8 more)
+Cohesion: 0.08
+Nodes (10): PlatformConsoleController, UpdateAuthConfigDto, UpdateAuthFeaturePatch, BanConsoleUserDto, CreateApiKeyDto, CreateConsoleUserDto, InviteOrgMemberDto, UpdateConsoleUserDto (+2 more)
 
 ### Community 50 - "compilerOptions"
-Cohesion: 0.10
-Nodes (7): normalizeCursorPagination(), CreatePlatformAuditRecord, DailyTrendCount, ListAuditLogsQuery, PlatformAuditRepository, pgDialect, PlatformSessionRepository
+Cohesion: 0.06
+Nodes (16): AuditTrailLog, Passkey, Session, normalizeCursorPagination(), normalizePagination(), CreatePlatformAuditRecord, CreatePlatformUserRecord, DailyTrendCount (+8 more)
 
 ### Community 51 - "register-tenant-resolver.hook.ts"
 Cohesion: 0.08
 Nodes (25): Aturan Anti-Duplikasi, Catatan, Checklist Code Review, Clean Code, Clean Code — Panduan Prinsip SOLID & Standar Kode, Code Duplication, Contoh Before/After, Contoh: Extract Method (+17 more)
-
-### Community 52 - "CryptoService"
-Cohesion: 0.13
-Nodes (3): CryptoModule, ALGORITHM, CryptoService
 
 ### Community 53 - "BusinessError"
 Cohesion: 0.08
 Nodes (23): compilerOptions, allowSyntheticDefaultImports, baseUrl, declaration, emitDecoratorMetadata, experimentalDecorators, forceConsistentCasingInFileNames, incremental (+15 more)
 
 ### Community 54 - "upload.service.ts"
-Cohesion: 0.09
-Nodes (19): ErrorResponseDto, MIME_MAP, DummyAuthGuard, UploadController, UploadResponseDto, IObjectStorageService, OBJECT_STORAGE_TOKEN, ALLOWED_TYPES (+11 more)
+Cohesion: 0.13
+Nodes (13): UploadConfig, isObjectMissing(), S3ObjectStorageAdapter, GetObjectResult, IObjectStorageService, OBJECT_STORAGE_TOKEN, PutObjectOptions, validateMagicBytes() (+5 more)
 
 ### Community 55 - "index.ts"
 Cohesion: 0.09
 Nodes (22): 1. Latar Belakang & Motivasi, 2. Struktur Modul Standar (Modular Idiomatik), 3.1. Single Responsibility Principle (SRP), 3.2. Open/Closed Principle (OCP), 3.3. Liskov Substitution Principle (LSP), 3.4. Interface Segregation Principle (ISP), 3.5. Dependency Inversion Principle (DIP), 3. Penerapan 5 Prinsip SOLID (+14 more)
 
 ### Community 56 - "OrganizationRole"
-Cohesion: 0.21
-Nodes (10): EncryptedPayload, PublicPricingController, FEATURE_TIER_REPOSITORY_TOKEN, CachedTenantConfigPayload, CachedTenantFeatureRow, FeatureResolutionRedisClient, loadTenantRowsWithCache(), FeatureResolutionService (+2 more)
+Cohesion: 0.07
+Nodes (28): BETTER_AUTH_REDIS_CLIENT, BETTER_AUTH_SECONDARY_STORAGE, BetterAuthCacheModule, EncryptedPayload, AuthFeatureConfigRow, TenantAuthFeatureConfigRow, AuthModule, AuthRuntimeCoreModule (+20 more)
 
 ### Community 57 - "TenantResponseDto"
-Cohesion: 0.19
-Nodes (12): handleAuthInvalidationMessage(), expectApiCode(), buildAdminRoleDbPayload(), BOOTSTRAP_BETTER_AUTH_STATEMENT, getAllPermissionCodes(), getBetterAuthStatement(), getDefaultPermissionScopes(), getDefaultRolePermissions() (+4 more)
+Cohesion: 0.13
+Nodes (9): RbacPermission, DEFAULT_ORGANIZATION_PERMISSION_CODES, isDefaultOrganizationPermission(), ActionDto, PermissionCodeDto, PermissionsResponseDto, ResourcePermissionDto, buildAllPermissionCodes() (+1 more)
 
 ### Community 58 - "Design Document: Register, Alternatif Auth, dan Onboarding Tenant"
 Cohesion: 0.10
@@ -453,44 +450,40 @@ Cohesion: 0.11
 Nodes (18): Alur Verifikasi, Channel Adapters, Contoh Implementasi, Driver Token, FCM Push Notification Foundation, Flow, Foundation Layer Status (P1), Komponen (+10 more)
 
 ### Community 62 - "RlsContext"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (6): RlsContext, RlsStore, storage, OrganizationTenantResolver, RlsInterceptor, SessionWithOrg
 
 ### Community 63 - "clampZeroBasedPagination"
-Cohesion: 0.22
-Nodes (8): ListPortalTenantOrgsQueryDto, PortalTenantOrgResponseDto, IPortalTenantOrgRepository, ListTenantOrgsQuery, PORTAL_TENANT_ORG_REPOSITORY_TOKEN, PortalTenantOrgRow, PortalTenantOrgRepository, PortalTenantOrgsService
+Cohesion: 0.20
+Nodes (9): TenantStatus, OperatorTenantController, ChangeTenantTierDto, CreateTenantDto, ListTenantsQueryDto, TENANT_BILLING_STATUSES, TENANT_STATUSES, TenantResponseDto (+1 more)
 
 ### Community 64 - "OrganizationRoleResponseDto"
 Cohesion: 0.16
 Nodes (4): NewOrganizationRole, OrganizationRole, IOrganizationRoleRepository, OrganizationRoleRepository
 
-### Community 65 - "OrganizationRoleTemplateService"
-Cohesion: 0.18
-Nodes (4): NewOrganizationRoleTemplate, OrganizationRoleTemplate, RbacRoleTemplateRepository, OrganizationRoleTemplateService
-
 ### Community 66 - "PortalOrganizationRbacController"
-Cohesion: 0.05
-Nodes (38): NewTenant, TenantStatus, CustomerPortalService, OperatorTenantController, ChangeTenantTierDto, CreateTenantDto, ListTenantsQueryDto, TENANT_BILLING_STATUSES (+30 more)
+Cohesion: 0.14
+Nodes (12): NewTenant, CreateTenantInput, ITenantRepository, RESERVED_TENANT_SLUGS, TenantSummaryCache, UpdateTenantInput, buildTenantSlugCacheKey(), publishTenantInvalidation() (+4 more)
 
 ### Community 67 - "Notifikasi — Panduan & Pattern"
-Cohesion: 0.11
-Nodes (15): Knowledge graph (graphify), Pengembangan lokal, Quality gates, Scaffold modul, Checklist Boundary & Kualitas, Opsi (a): Salin `_template` (Disarankan), Opsi (b): Nest CLI lalu Restructure, Public Entrypoint (`src/modules/foo/index.ts`): (+7 more)
+Cohesion: 0.33
+Nodes (6): Checklist Boundary & Kualitas, Opsi (a): Salin `_template` (Disarankan), Opsi (b): Nest CLI lalu Restructure, Public Entrypoint (`src/modules/foo/index.ts`):, Scaffold Modul Baru, Wiring Provider pada `foo.module.ts`:
 
 ### Community 68 - "AppLoggerService"
-Cohesion: 0.12
-Nodes (9): BusinessError, AllExceptionsFilter, MEMBER_ROLES, ROLES, SendEmailOptions, EmailTestConfig, TransporterMock, maskEmail() (+1 more)
+Cohesion: 0.16
+Nodes (6): EmailModule, SendEmailOptions, EmailTestConfig, TransporterMock, maskEmail(), maskPhone()
 
 ### Community 69 - "feature-resolution.service.ts"
-Cohesion: 0.14
-Nodes (3): OperatorFeatureTierController, PublicPricingCatalogResponse, FeatureCatalogService
+Cohesion: 0.07
+Nodes (19): AuthFeature, AuthFeatureAvailableSetting, AuthFeatureStatus, AuthTier, AuthFeatureSeedRow, OperatorFeatureTierController, PublicPricingController, PublicPricingCatalogResponse (+11 more)
 
 ### Community 70 - "Design Document: Integritas Batas Tenant"
 Cohesion: 0.12
 Nodes (17): 1. Keputusan yang dikunci, 2.1 Bentuk context, 2.2 Kunci cache, 2. Cache dan `RlsContext`, 3.1 Helper, 3.2 Plugin `admin()`, 3.3 Audit, 3. Guard akun platform (+9 more)
 
 ### Community 71 - ".error"
-Cohesion: 0.15
-Nodes (5): AuthFeature, AuthFeatureConfigRow, UpdateTierPricingRepoInput, UpsertTenantFeatureConfigInput, FeatureTierRepository
+Cohesion: 0.21
+Nodes (5): ALLOWED_TYPES, containsTraversal(), joinObjectKey(), sanitizeSubPath(), UploadService
 
 ### Community 72 - "require-permission.decorator.ts"
 Cohesion: 0.31
@@ -501,40 +494,40 @@ Cohesion: 0.12
 Nodes (15): Global Constraints, Integritas Batas Tenant — Implementation Plan, Self-review, Task 10: Adapter menolak tulisan lintas tenant, Task 11: Preflight dan migrasi, Task 12: Tes integrasi PostgreSQL, Task 1: `RlsContext` hanya objek, Task 2: Kunci cache tenant dan organization (+7 more)
 
 ### Community 74 - "openapi-merger.util.ts"
-Cohesion: 0.21
-Nodes (6): PortalOrganizationRbacController, OrganizationRoleTemplatesController, UpsertOrganizationRoleTemplateDto, OrganizationRoleTemplateResponse, parseObject(), toOrganizationRoleTemplateResponse()
+Cohesion: 0.12
+Nodes (7): NewOrganizationRoleTemplate, OrganizationRoleTemplate, OrganizationRoleTemplatesController, UpsertOrganizationRoleTemplateDto, OrganizationRoleTemplateResponse, parseObject(), toOrganizationRoleTemplateResponse()
 
 ### Community 76 - "Design Document: Console Shell per Tenant"
 Cohesion: 0.14
 Nodes (14): 1. Masalah, 2. Keputusan yang dikunci, 3.1 Shell platform, 3.2 Shell tenant, 3.3 Perjalanan login, 3.4 Mode dukungan, 3.5 Header, 3.6 Path lama (+6 more)
 
 ### Community 77 - "CacheService"
-Cohesion: 0.17
-Nodes (3): DrizzleSocialBridgeRepository, PROVIDER_TO_FEATURE_ID, TenantOAuthCredentials
+Cohesion: 0.21
+Nodes (5): Member, PendingMemberLink, pendingMemberLinks, RawMemberRow, MemberRepository
 
 ### Community 78 - "pagination.helper.ts"
 Cohesion: 0.18
-Nodes (12): AuthFeatureAvailableSetting, authFeatures, AuthFeatureStatus, authFeatureConfig, NewAuthFeatureConfigRow, NewAuthFeature, AuthFeatureSeedRow, PublicPricingFeatureDto (+4 more)
+Nodes (10): authFeatures, authFeatureConfig, NewAuthFeatureConfigRow, NewAuthFeature, AuthTierFeature, authTierFeatures, NewAuthTier, NewAuthTierFeature (+2 more)
 
 ### Community 79 - "PlatformUserRepository"
 Cohesion: 0.13
 Nodes (5): team, teamMember, TwoFactor, User, PlatformUserRepository
 
 ### Community 80 - "RequirePlatformPermission"
-Cohesion: 0.19
-Nodes (6): UploadConfig, isBucketMissing(), isObjectMissing(), S3ObjectStorageAdapter, GetObjectResult, PutObjectOptions
+Cohesion: 0.26
+Nodes (7): Auth, AuthDependencies, AuthRuntimeHolder, BetterAuthFeatureId, FeatureConfigMap, PublicAuthConfigResponse, ResolvedTenantFeatureRuntime
 
 ### Community 81 - "register-tenant-resolver.hook.spec.ts"
-Cohesion: 0.06
-Nodes (19): TenantContextStorage, createTenantRewriteUrl(), decodeSlugSegment(), extractTenantPathRewrite(), FastifyAdapterHookHost, FastifyOnRequestCallback, normalizeHostname(), registerTenantResolverHook() (+11 more)
+Cohesion: 0.12
+Nodes (17): decodeSlugSegment(), extractTenantPathRewrite(), FastifyAdapterHookHost, FastifyOnRequestCallback, normalizeHostname(), resolveHostSlug(), resolveRequestHostname(), TenantResolverHookOptions (+9 more)
 
 ### Community 82 - "3. Spesifikasi Target Perintah"
-Cohesion: 0.16
-Nodes (10): AuthTierFeature, authTierFeatures, authTiers, NewAuthTier, NewAuthTierFeature, NewVerification, Verification, NewRbacRoleTemplate (+2 more)
+Cohesion: 0.26
+Nodes (5): ErrorResponseDto, MIME_MAP, UploadController, UploadResponseDto, FileVisibility
 
 ### Community 83 - "Design Document: Database Seeder System (Admin, RBAC, Regional)"
-Cohesion: 0.20
-Nodes (6): AuthTier, UpdateTierPricingDto, TierWithFeatures, makeFeature(), makeRepo(), makeTier()
+Cohesion: 0.29
+Nodes (6): PaginationDto, ListMemberQueryDto, MemberDto, OrgMemberRole, MemberListItemDto, UpdateMemberRoleDto
 
 ### Community 84 - "better-auth-sso.ts"
 Cohesion: 0.15
@@ -553,16 +546,16 @@ Cohesion: 0.15
 Nodes (12): 1. Konteks & Tujuan, 2. Struktur & Konvensi Makefile, 3.1. Variabel Utama, 3.2. Setup & Environment, 3.3. Docker & Infrastructure Services, 3.4. Database & Drizzle ORM, 3.5. Development Lifecycle, 3.6. Code Quality, Linter, & Testing (+4 more)
 
 ### Community 88 - "rbac.module.ts"
-Cohesion: 0.17
-Nodes (4): TenantAuthFeatureConfigRow, UpdateTenantFeatureConfigDto, IFeatureTierRepository, readCatalogVersion()
+Cohesion: 0.22
+Nodes (4): ActorPermissionsController, AuthSessionContext, PlatformConsoleModule, PlatformActorPermissionsService
 
 ### Community 89 - "File Structure"
 Cohesion: 0.17
 Nodes (12): File Structure, Global Constraints, Register, Alternatif Auth, dan Onboarding Implementation Plan, Risiko & mitigasi, Task 1: Schema register dinamis + uji, Task 2: `RegisterEmailForm`, Task 3: Alternatif auth di register platform, Task 4: Register tenant — parity + alternatif (+4 more)
 
 ### Community 90 - "auth-feature.ts"
-Cohesion: 0.13
-Nodes (9): baseColumns, baseIndexes(), Invitation, Jwks, NewJwks, creemSubscription, subscription, NewRbacPermission (+1 more)
+Cohesion: 0.12
+Nodes (11): baseColumns, baseIndexes(), Jwks, NewJwks, creemSubscription, subscription, NewRbacPermission, NewPendingMemberLink (+3 more)
 
 ### Community 91 - "email.service.spec.ts"
 Cohesion: 0.15
@@ -577,8 +570,8 @@ Cohesion: 0.18
 Nodes (11): 10. Mock yang Salah, 1. Test yang Hit Real External Resources, 2. Shared State Between Tests, 3. Test Tanpa Assertion, 4. Missing Edge Cases, 5. Brittle Tests, 6. Sleep/Delay Anti-Pattern, 7. Test Naming yang Buruk (+3 more)
 
 ### Community 94 - "Checklist Security Review"
-Cohesion: 0.24
-Nodes (5): Aturan aman, CI (opsional), Kandidat yang sering “unused” setelah fork minimal, Menjalankan depcheck, Pemeliharaan dependensi (depcheck)
+Cohesion: 0.10
+Nodes (17): Core (default `AppModule`), Database, Memutuskan fork minimal, Tidak termuat di repo default, Tier modul: Core vs Optional, AI assistant, BullMQ / broadcast queue, Firebase Cloud Messaging (push) (+9 more)
 
 ### Community 95 - "Global Constraints"
 Cohesion: 0.18
@@ -596,17 +589,17 @@ Nodes (6): compat, __dirname, __filename, rule, createMockContext(), runRule()
 Cohesion: 0.31
 Nodes (3): HttpMetricsInterceptor, httpDurationHistogramProvider, MetricsModule
 
-### Community 101 - "DrizzleSocialBridgeRepository"
-Cohesion: 0.50
-Nodes (3): NewTenAuthRoleRow, RolePermissionMatrix, tenAuthRole
-
 ### Community 102 - "Logging & Observability Anti-Patterns"
 Cohesion: 0.18
 Nodes (10): Global Constraints, Modular Monolith & SOLID Architecture Transformation Implementation Plan, Task 1: Update ESLint Boundary Rule (`no-cross-module-import`), Task 2: Refactor `_template` to Modular SOLID Blueprint, Task 3: Refactor `regional` Module to Modular SOLID, Task 4: Refactor `member` Module to Modular SOLID, Task 5: Refactor `upload` Module to Decoupled SOLID (DIP & OCP), Task 6: Align `rbac`, `email`, and `health` Modules to Modular Standard (+2 more)
 
 ### Community 103 - "Anti-Patterns Reference"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (9): ✅ Correct, Custom ESLint Rules, Examples, Implementation Details, ❌ Incorrect (violations), no-cross-module-import, Options, Rule Details (+1 more)
+
+### Community 104 - "Kekuatan Boilerplate (yang perlu dipertahankan)"
+Cohesion: 0.27
+Nodes (4): MEMBER_ROLES, ROLES, InvitationResponseDto, InviteMemberDto
 
 ### Community 105 - "File Structure"
 Cohesion: 0.22
@@ -621,8 +614,8 @@ Cohesion: 0.22
 Nodes (9): 1. console.log di Production Code, 2. Missing Correlation ID, 3. Wrong Log Level, 4. Logging Sensitive Data, 5. No Metrics for Critical Operations, 6. Missing Health Check, 7. High-Volume Logging Tanpa Sampling, 8. Cross-Module Logging Leak (+1 more)
 
 ### Community 108 - "Error Handling Anti-Patterns"
-Cohesion: 0.22
-Nodes (9): 1. Direct Cross-Module Import, 2. Empty Catch / Swallow Exception, 3. Query di Loop (N+1), 4. Missing `RlsContext.run` (Tenant Leak), Anti-Patterns Reference, Detection Commands, Foundation Layer Anti-Patterns, Foundation Layer Status (P1) (+1 more)
+Cohesion: 0.40
+Nodes (5): 1. Direct Cross-Module Import, 2. Empty Catch / Swallow Exception, 3. Query di Loop (N+1), 4. Missing `RlsContext.run` (Tenant Leak), Foundation Layer Anti-Patterns
 
 ### Community 109 - "Security Anti-Patterns"
 Cohesion: 0.22
@@ -657,8 +650,8 @@ Cohesion: 0.25
 Nodes (7): Database Seeder System (Admin, RBAC, Regional) Implementation Plan, Global Constraints, Task 1: Seeder Interface and Ledger-Aware Runner Core, Task 2: RBAC Seeder (Permissions & Role Templates), Task 3: Admin User Seeder (Better Auth User & Credential Account), Task 4: Regional Seeder Adapter & Standalone Compatibility, Task 5: Integration, CLI Script Wiring, and End-to-End Verification
 
 ### Community 117 - "N+1 Query Anti-Patterns"
-Cohesion: 0.25
-Nodes (5): json, Router, urlencoded, createInMemoryRepo(), decodeJwtPayload()
+Cohesion: 0.27
+Nodes (4): MEMBER_REPOSITORY_TOKEN, MemberModule, MemberAcceptedBridge, MemberAcceptedPayload
 
 ### Community 118 - "Configuration Anti-Patterns"
 Cohesion: 0.29
@@ -673,8 +666,8 @@ Cohesion: 0.29
 Nodes (7): 1. Scattered process.env Access, 2. No Env Validation at Startup, 3. Hardcoded URLs/Hosts, 4. Default Values for Secrets, 5. Type Coercion Issues, 6. Missing .env.example, Configuration Anti-Patterns
 
 ### Community 121 - "5. Rencana Migrasi per Modul"
-Cohesion: 0.29
-Nodes (7): AI assistant, BullMQ / broadcast queue, Firebase Cloud Messaging (push), Inventory reconciliation cron, Konfigurasi Integrasi Opsional, Referensi, WhatsApp (WAHA)
+Cohesion: 0.22
+Nodes (9): Audit, Checklist Correlation ID, Checklist Health Checks, Checklist Observability, Levels, Logging, Metrics, Module Isolation (Cross-cutting) (+1 more)
 
 ### Community 122 - "package.json"
 Cohesion: 0.29
@@ -725,16 +718,16 @@ Cohesion: 0.40
 Nodes (5): 6.1 File, 6.2 Perilaku `platform/route.tsx`, 6.3 UI onboarding, 6.4 `_authenticated` layout, 6. Route dan layout `/platform/onboarding`
 
 ### Community 134 - "Duplication Anti-Patterns"
-Cohesion: 0.40
-Nodes (5): 1. Copy-Paste Programming, 2. Similar But Different, 3. Repeated Validation, 4. Shotgun Surgery, Duplication Anti-Patterns
+Cohesion: 0.22
+Nodes (9): 1. Copy-Paste Programming, 2. Similar But Different, 3. Repeated Validation, 4. Shotgun Surgery, Anti-Patterns Reference, Detection Commands, Duplication Anti-Patterns, Foundation Layer Status (P1) (+1 more)
 
 ### Community 136 - "domain-event-registry.ts"
 Cohesion: 0.47
 Nodes (4): DomainEventMap, EventName, EventPayload, TestEventName
 
 ### Community 137 - "Duplication Anti-Patterns"
-Cohesion: 0.40
-Nodes (5): Core (default `AppModule`), Database, Memutuskan fork minimal, Tidak termuat di repo default, Tier modul: Core vs Optional
+Cohesion: 0.52
+Nodes (5): normalizePhone(), prepareWhatsappNumber(), toWahaChatId(), WhatsappNumberResult, assignWhatsappNumber()
 
 ### Community 138 - "Tier modul: Core vs Optional"
 Cohesion: 0.40
@@ -754,7 +747,7 @@ Nodes (4): Aturan, Contoh Violation & Fix, Mengapa Penting untuk Security, Modul
 
 ### Community 142 - "CorrelationIdMiddleware"
 Cohesion: 0.13
-Nodes (11): AppModule, ResponseEnvelopeInterceptor, CorrelationIdMiddleware, i18nOptionsFactory(), I18nPaths, LoggerModule, BillingModule, CustomerPortalModule (+3 more)
+Nodes (10): AppModule, ResponseEnvelopeInterceptor, CorrelationIdMiddleware, i18nOptionsFactory(), I18nPaths, LoggerModule, BillingModule, CustomerPortalModule (+2 more)
 
 ### Community 143 - "CORS & Transport"
 Cohesion: 0.50
@@ -768,25 +761,41 @@ Nodes (4): Aturan Utama, Contoh Salah & Benar, Hardcoded Credentials, Lokasi yan
 Cohesion: 0.50
 Nodes (4): Aturan Utama, Contoh, Drizzle Raw SQL — Hati-hati, SQL Injection
 
+### Community 147 - "Modul `_template` (Modular SOLID Blueprint)"
+Cohesion: 0.33
+Nodes (5): Modul `_template` (Modular SOLID Blueprint), Pengujian & Verifikasi, Prinsip SOLID yang Diterapkan, Struktur Folder, Urutan Kerja Scaffold Modul Baru
+
+### Community 148 - "portal-tenant-overview.repository.spec.ts"
+Cohesion: 0.33
+Nodes (3): CapturedQuery, MockFixtureData, pgDialect
+
+### Community 151 - "Pengembangan lokal"
+Cohesion: 0.50
+Nodes (4): Knowledge graph (graphify), Pengembangan lokal, Quality gates, Scaffold modul
+
+### Community 155 - "json"
+Cohesion: 0.29
+Nodes (5): json, Router, urlencoded, createInMemoryRepo(), decodeJwtPayload()
+
 ## Knowledge Gaps
 - **1022 isolated node(s):** `__filename`, `__dirname`, `compat`, `collection`, `sourceRoot` (+1017 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Repository Test Helper` connect `platform-console-repositories.interface.ts` to `auth.module.ts`, `HttpMetricsInterceptor`, `AppLoggerService`, `rbac.module.spec.ts`, `Logging & Observability`, `register-tenant-resolver.hook.spec.ts`, `CryptoService`, `upload.service.ts`, `portal-organization-rbac.controller.ts`, `permissions.controller.spec.ts`?**
-  _High betweenness centrality (0.287) - this node is a cross-community bridge._
-- **Why does `Pola Mocking` connect `Logging & Observability` to `platform-console-repositories.interface.ts`?**
-  _High betweenness centrality (0.286) - this node is a cross-community bridge._
 - **Why does `Testing` connect `Logging & Observability` to `Design Document: Transformasi Arsitektur dari DDD ke Modular Monolith & SOLID`?**
-  _High betweenness centrality (0.280) - this node is a cross-community bridge._
+  _High betweenness centrality (0.301) - this node is a cross-community bridge._
+- **Why does `Mock Manual (Tanpa `Test.createTestingModule`)` connect `portal-organization-rbac.controller.ts` to `auth.module.ts`, `HttpMetricsInterceptor`, `platform-console-repositories.interface.ts`, `testing.md`, `rbac.module.spec.ts`, `Logging & Observability`, `upload.service.ts`, `OrganizationRole`, `RlsContext`, `permissions.controller.spec.ts`?**
+  _High betweenness centrality (0.301) - this node is a cross-community bridge._
+- **Why does `Pola Mocking` connect `Logging & Observability` to `portal-organization-rbac.controller.ts`?**
+  _High betweenness centrality (0.298) - this node is a cross-community bridge._
 - **What connects `__filename`, `__dirname`, `compat` to the rest of the system?**
   _1022 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `member.controller.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05962732919254658 - nodes in this community are weakly interconnected._
 - **Should `seed.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0858843537414966 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07683000604960677 - nodes in this community are weakly interconnected._
 - **Should `auth.module.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07071887784921099 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.061581920903954805 - nodes in this community are weakly interconnected._
+- **Should `tenant-context.service.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.07932310946589106 - nodes in this community are weakly interconnected._

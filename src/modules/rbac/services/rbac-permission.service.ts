@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { BusinessError } from '@/common/errors/business-error';
 import type { OrganizationPermission } from '@/database/schema';
+import { isDefaultOrganizationPermission } from '../constants/organization-permission.defaults';
 import {
   RBAC_PERMISSION_REPOSITORY_TOKEN,
   type IRbacPermissionRepository,
@@ -135,7 +136,15 @@ export class RbacPermissionService {
   }
 
   async remove(tenantId: string, id: string): Promise<void> {
-    await this.getById(tenantId, id);
+    const row = await this.getById(tenantId, id);
+    if (isDefaultOrganizationPermission(row.resource, row.action)) {
+      throw BusinessError.conflict(
+        `Permission ${row.resource}:${row.action} bawaan dan tidak dapat dihapus`,
+        'SYSTEM_PERMISSION_PROTECTED',
+        { resource: row.resource, action: row.action },
+      );
+    }
+
     const deleted = await this.permissionRepo.softDeleteForTenant(
       tenantId,
       id,

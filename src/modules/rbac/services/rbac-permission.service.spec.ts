@@ -162,6 +162,22 @@ describe('RbacPermissionService', () => {
   });
 
   describe('remove', () => {
+    it('should reject deleting a default catalog permission', async () => {
+      (repo.findActiveById as any).mockResolvedValueOnce({
+        ...mockPermission,
+        resource: 'member',
+        action: 'read',
+      });
+
+      await expect(service.remove('ten_1', 'perm-1')).rejects.toMatchObject({
+        code: 'SYSTEM_PERMISSION_PROTECTED',
+        httpStatus: 409,
+        message: 'Permission member:read bawaan dan tidak dapat dihapus',
+        context: { resource: 'member', action: 'read' },
+      });
+      expect(repo.softDeleteForTenant).not.toHaveBeenCalled();
+    });
+
     it('should soft delete permission', async () => {
       await service.remove('ten_1', 'perm-1');
       expect(repo.softDeleteForTenant).toHaveBeenCalledWith('ten_1', 'perm-1');

@@ -37,6 +37,9 @@ export class PermissionCodeDto {
 
   @ApiProperty({ example: 'Lihat Transaksi' })
   displayName: string;
+
+  @ApiProperty({ example: true })
+  system: boolean;
 }
 
 export class PermissionsResponseDto {

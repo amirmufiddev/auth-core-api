@@ -253,6 +253,19 @@ export const DEFAULT_ORGANIZATION_CATALOG: OrganizationPermissionResourceDefault
     },
   ];
 
+const DEFAULT_ORGANIZATION_PERMISSION_CODES = new Set(
+  DEFAULT_ORGANIZATION_CATALOG.flatMap((resource) =>
+    resource.actions.map((action) => `${resource.resource}:${action.action}`),
+  ),
+);
+
+export function isDefaultOrganizationPermission(
+  resource: string,
+  action: string,
+): boolean {
+  return DEFAULT_ORGANIZATION_PERMISSION_CODES.has(`${resource}:${action}`);
+}
+
 export function defaultOrganizationStatement(): Record<
   string,
   readonly string[]

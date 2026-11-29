@@ -39,6 +39,24 @@ describe('rbac-permission.mapper', () => {
     expect(view.permissions[0].code).toBe('member:read');
   });
 
+  it('marks catalog permissions as system and custom codes as not system', () => {
+    const view = buildPermissionCatalogView([
+      sampleRow(),
+      sampleRow({
+        id: 'id-2',
+        resource: 'invoice',
+        action: 'export',
+        actionDisplayName: 'Ekspor tagihan',
+      }),
+    ]);
+    const byCode = Object.fromEntries(
+      view.permissions.map((item) => [item.code, item.system]),
+    );
+
+    expect(byCode['member:read']).toBe(true);
+    expect(byCode['invoice:export']).toBe(false);
+  });
+
   it('should return sorted codes from rows', () => {
     const codes = buildAllPermissionCodes([
       { resource: 'ac', action: 'read' },

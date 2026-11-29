@@ -81,6 +81,7 @@ import {
   getEffectiveTenantContext,
   resolveTenantCookieConfig,
 } from './multi-tenant/tenant-auth-hooks';
+import { buildStrongPasswordPlugin } from './strong-password.plugin';
 
 export type AgentAuthPluginFactory = (options: {
   providerName: string;
@@ -772,6 +773,19 @@ const buildPluginsConfig = (
       assertLookupAdapter: databaseAdapter as {
         findOne?: (...args: unknown[]) => Promise<unknown>;
       },
+    }),
+  );
+
+  const minPasswordLength = Number(
+    getSetting(fc, 'emailAndPassword', 'minPasswordLength', 8),
+  );
+  const maxPasswordLength = Number(
+    getSetting(fc, 'emailAndPassword', 'maxPasswordLength', 128),
+  );
+  pluginsList.push(
+    buildStrongPasswordPlugin({
+      minLength: Number.isFinite(minPasswordLength) ? minPasswordLength : 8,
+      maxLength: Number.isFinite(maxPasswordLength) ? maxPasswordLength : 128,
     }),
   );
 
