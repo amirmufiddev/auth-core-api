@@ -432,9 +432,7 @@ export const featureTierSeeder: Seeder = {
     >) {
       const tierId = tierIdByCode.get(tierCode);
       if (!tierId) {
-        throw new Error(
-          `Tier "${tierCode}" not found in auth_tiers. Run auth-tiers seeder first.`,
-        );
+        continue;
       }
 
       for (const featureCode of featureCodes) {

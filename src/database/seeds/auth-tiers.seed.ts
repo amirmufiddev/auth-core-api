@@ -88,43 +88,24 @@ export function buildAuthTierRows(): AuthTierSeedRow[] {
 export const authTiersSeeder: Seeder = {
   name: 'auth-tiers',
   async run({ pool }: SeederContext): Promise<void> {
-    const tiers = buildAuthTierRows();
+    const countResult = await pool.query<{ count: number }>(
+      `SELECT COUNT(*)::int AS count FROM "auth_tiers";`,
+    );
+    const count = Number(countResult.rows[0]?.count ?? 0);
+    if (count > 0) return;
 
+    const tiers = buildAuthTierRows();
     for (const tier of tiers) {
       await pool.query(
         `
         INSERT INTO "auth_tiers" (
-          "id",
-          "code",
-          "name",
-          "description",
-          "sort_order",
-          "is_default",
-          "monthly_price",
-          "yearly_price",
-          "currency",
-          "is_popular",
-          "is_custom_price",
-          "max_oauth_clients",
-          "cta_label",
-          "created_at",
-          "updated_at"
+          "id", "code", "name", "description", "sort_order", "is_default",
+          "monthly_price", "yearly_price", "currency", "is_popular",
+          "is_custom_price", "max_oauth_clients", "cta_label",
+          "created_at", "updated_at"
         )
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, now(), now())
-        ON CONFLICT ("id") DO UPDATE
-          SET "code" = EXCLUDED.code,
-              "name" = EXCLUDED.name,
-              "description" = EXCLUDED.description,
-              "sort_order" = EXCLUDED.sort_order,
-              "is_default" = EXCLUDED.is_default,
-              "monthly_price" = EXCLUDED.monthly_price,
-              "yearly_price" = EXCLUDED.yearly_price,
-              "currency" = EXCLUDED.currency,
-              "is_popular" = EXCLUDED.is_popular,
-              "is_custom_price" = EXCLUDED.is_custom_price,
-              "max_oauth_clients" = EXCLUDED.max_oauth_clients,
-              "cta_label" = EXCLUDED.cta_label,
-              "updated_at" = now();
+        ON CONFLICT ("id") DO NOTHING;
         `,
         [
           tier.id,

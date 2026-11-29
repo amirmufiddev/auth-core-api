@@ -192,3 +192,27 @@ describe('feature-tier.seed', () => {
     });
   });
 });
+
+describe('featureTierSeeder missing tiers', () => {
+  it('skips tier-feature inserts when auth_tiers has no matching codes', async () => {
+    const calls: string[] = [];
+    const queryMock = mock((sql: string) => {
+      calls.push(sql);
+      if (sql.includes('SELECT "id", "code" FROM "auth_tiers"')) {
+        return Promise.resolve({ rows: [] });
+      }
+      return Promise.resolve({
+        rows: [{ id: '11111111-1111-1111-1111-111111111111', code: 'x' }],
+      });
+    });
+
+    await featureTierSeeder.run({
+      db: {} as any,
+      pool: { query: queryMock } as any,
+    });
+
+    expect(
+      calls.some((sql) => sql.includes('INSERT INTO "auth_tier_features"')),
+    ).toBe(false);
+  });
+});
