@@ -83,6 +83,12 @@ import {
 } from './multi-tenant/tenant-auth-hooks';
 import { buildStrongPasswordPlugin } from './strong-password.plugin';
 import {
+  buildEmailVerificationResendPlugin,
+  markVerificationEmailSent,
+  resolveResendCooldownSeconds,
+  verificationResendKey,
+} from './email-verification-resend.plugin';
+import {
   PASSWORD_COMPROMISE_PATHS,
   buildSetPasswordPlugin,
 } from './set-password.plugin';
@@ -380,16 +386,13 @@ const buildEmailAndPasswordConfig = (deps: AuthDependencies) => {
   const autoSignIn = Boolean(
     getSetting(fc, 'emailAndPassword', 'autoSignIn', true),
   );
-  const requireEmailVerification = Boolean(
-    getSetting(fc, 'emailAndPassword', 'requireEmailVerification', false),
-  );
-
   return {
     enabled,
     minPasswordLength,
     maxPasswordLength,
     autoSignIn,
-    requireEmailVerification,
+    // Sesi tetap dibuat. Jika verifikasi wajib, klien mengarahkan ke halaman Verify Email.
+    requireEmailVerification: false,
     async sendResetPassword({
       user,
       url,
@@ -442,6 +445,9 @@ const buildEmailVerificationConfig = (deps: AuthDependencies) => {
     sendOnSignUp: Boolean(
       getSetting(fc, 'emailVerification', 'sendOnSignUp', true),
     ),
+    sendOnSignIn: Boolean(
+      getSetting(fc, 'emailAndPassword', 'requireEmailVerification', false),
+    ),
     autoSignInAfterVerification: Boolean(
       getSetting(fc, 'emailVerification', 'autoSignInAfterVerification', true),
     ),
@@ -462,11 +468,23 @@ const buildEmailVerificationConfig = (deps: AuthDependencies) => {
         verificationUrl: url,
         appName,
       });
-      await deps.emailService.send({
-        to: user.email,
-        subject: `[${appName}] Verifikasi Alamat Email Anda`,
-        html,
-      });
+      try {
+        await deps.emailService.send({
+          to: user.email,
+          subject: `[${appName}] Verifikasi Alamat Email Anda`,
+          html,
+        });
+        markVerificationEmailSent(
+          verificationResendKey(deps.tenantContext?.tenantId, user.email),
+        );
+      } catch (err) {
+        deps.loggerService?.warn(
+          `Gagal mengirim email verifikasi ke ${user.email}: ${
+            err instanceof Error ? err.message : 'unknown error'
+          }`,
+          'Auth',
+        );
+      }
     },
   };
 };
@@ -792,6 +810,12 @@ const buildPluginsConfig = (
       maxLength: Number.isFinite(maxPasswordLength) ? maxPasswordLength : 128,
     }),
     buildSetPasswordPlugin(),
+    buildEmailVerificationResendPlugin({
+      cooldownSeconds: resolveResendCooldownSeconds(
+        getSetting(fc, 'emailVerification', 'resendCooldownSeconds', 60),
+      ),
+      tenantId: deps.tenantContext?.tenantId,
+    }),
   );
 
   if (isEnabled(fc, 'bearer', true)) {

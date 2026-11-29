@@ -123,6 +123,7 @@ describe('auth factory', () => {
     });
 
     const options = instance.options;
+    expect(options.emailAndPassword?.requireEmailVerification).toBe(false);
     expect(options.emailVerification?.sendVerificationEmail).toBeDefined();
 
     await options.emailVerification?.sendVerificationEmail?.({

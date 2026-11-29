@@ -132,6 +132,7 @@ export const BETTER_AUTH_FEATURE_CATALOG: FeatureCatalogEntry[] = [
       sendOnSignUp: true,
       autoSignInAfterVerification: true,
       expiresIn: 3600,
+      resendCooldownSeconds: 60,
     },
   },
   {
@@ -922,11 +923,22 @@ const FEATURE_SECRET_SETTINGS: Partial<
   ],
 };
 
-function settingKeyToLabel(key: string): string {
-  return key
-    .replace(/([A-Z])/g, ' $1')
-    .replace(/^./, (c) => c.toUpperCase())
-    .trim();
+const SETTING_LABEL_OVERRIDES: Partial<
+  Record<BetterAuthFeatureId, Record<string, string>>
+> = {
+  emailVerification: {
+    resendCooldownSeconds: 'Waktu tunggu resend (detik)',
+  },
+};
+
+function settingKeyToLabel(featureId: BetterAuthFeatureId, key: string): string {
+  return (
+    SETTING_LABEL_OVERRIDES[featureId]?.[key] ??
+    key
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/^./, (c) => c.toUpperCase())
+      .trim()
+  );
 }
 
 export function buildCatalogAvailableSettings(
@@ -953,7 +965,7 @@ export function buildCatalogAvailableSettings(
 
     settings.push({
       key,
-      label: settingKeyToLabel(key),
+      label: settingKeyToLabel(item.id, key),
       type,
       ...(isSecret ? {} : { defaultValue: value }),
     });

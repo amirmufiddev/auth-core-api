@@ -223,7 +223,10 @@ const FEATURE_SECRET_FIELDS: Partial<
   ],
 };
 
-function toLabel(key: string): string {
+function toLabel(featureId: string, key: string): string {
+  if (featureId === 'emailVerification' && key === 'resendCooldownSeconds') {
+    return 'Waktu tunggu resend (detik)';
+  }
   return key
     .replace(/([A-Z])/g, ' $1')
     .replace(/^./, (c) => c.toUpperCase())
@@ -254,7 +257,7 @@ function buildAvailableSettings(
 
     settings.push({
       key,
-      label: toLabel(key),
+      label: toLabel(item.id, key),
       type,
       ...(isSecret ? {} : { defaultValue: value }),
     });

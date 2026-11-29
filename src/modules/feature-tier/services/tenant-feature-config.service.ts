@@ -37,6 +37,22 @@ export interface TenantFeatureConfigView {
   secretsConfigured: Record<string, boolean>;
 }
 
+function mergeCatalogAvailableSettings(
+  stored: AuthFeatureAvailableSetting[] | null | undefined,
+  catalog: AuthFeatureAvailableSetting[] | null | undefined,
+): AuthFeatureAvailableSetting[] {
+  const merged = new Map<string, AuthFeatureAvailableSetting>();
+  for (const field of stored ?? []) {
+    merged.set(field.key, field);
+  }
+  for (const field of catalog ?? []) {
+    if (!merged.has(field.key)) {
+      merged.set(field.key, field);
+    }
+  }
+  return [...merged.values()];
+}
+
 interface TenantConfigRedisClient {
   del?: (...keys: string[]) => Promise<unknown>;
   publish?: (channel: string, message: string) => Promise<unknown>;
@@ -112,7 +128,10 @@ export class TenantFeatureConfigService {
         enabled: isActive && allowedInTier ? configuredEnabled : false,
         configuredEnabled,
         settings: cleanSettings,
-        availableSetting: feature.availableSetting ?? [],
+        availableSetting: mergeCatalogAvailableSettings(
+          feature.availableSetting,
+          catalogEntry?.availableSetting,
+        ),
         secretsConfigured,
       };
     });
@@ -272,7 +291,11 @@ export class TenantFeatureConfigService {
       enabled: isFeatureActive && isAllowedInTier ? saved.enabled : false,
       configuredEnabled: saved.enabled,
       settings: saved.settings,
-      availableSetting: feature.availableSetting ?? [],
+      availableSetting: mergeCatalogAvailableSettings(
+        feature.availableSetting,
+        BETTER_AUTH_FEATURE_CATALOG_MAP[feature.code as BetterAuthFeatureId]
+          ?.availableSetting,
+      ),
       secretsConfigured,
     };
   }
