@@ -23,8 +23,6 @@ import {
   type IPortalTenantOverviewRepository,
 } from '../interfaces/portal-tenant-overview-repository.interface';
 
-const DEFAULT_TIER_ID = 'tier_free';
-const FREE_TIER_MAX_OAUTH_CLIENTS = 1;
 const DAY_MS = 86_400_000;
 const ACTIVITY_DAYS = 14;
 const RECENT_BILLING_LIMIT = 3;
@@ -174,11 +172,7 @@ export class PortalTenantOverviewService {
     const apiKeyFeature = featureConfigs.find(
       (feature) => feature.featureCode === 'apiKey',
     );
-    const maxOAuthClients = tierRecord
-      ? (tierRecord.maxOAuthClients ?? null)
-      : tenant.tierId === DEFAULT_TIER_ID
-        ? FREE_TIER_MAX_OAUTH_CLIENTS
-        : null;
+    const maxOAuthClients = tierRecord?.maxOAuthClients ?? null;
 
     return {
       tenant: TenantResponseDto.fromEntity(tenant),

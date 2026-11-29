@@ -269,6 +269,16 @@ function createServiceDeps(opts?: {
     ),
   } as any;
 
+  const featureCatalogService = {
+    getTierById: mock((tierId: string) =>
+      Promise.resolve({
+        id: tierId,
+        maxOAuthClients:
+          tierId === 'tier_free' ? 1 : tierId === 'tier_startup' ? 2 : null,
+      }),
+    ),
+  } as any;
+
   const service = new PortalTenantOverviewService(
     overviewRepo,
     tenantService,
@@ -276,6 +286,7 @@ function createServiceDeps(opts?: {
     billingService,
     templateService,
     permissionService,
+    featureCatalogService,
   );
 
   return {
@@ -286,6 +297,7 @@ function createServiceDeps(opts?: {
     billingService,
     templateService,
     permissionService,
+    featureCatalogService,
   };
 }
 
@@ -548,6 +560,14 @@ describe('PortalTenantOverviewService', () => {
         missingSecrets: 0,
       },
     ]);
+  });
+
+  test('reads maxOAuthClients from a non-free tier row', async () => {
+    const deps = createServiceDeps({
+      tenant: makeTenant({ tierId: 'tier_startup' }),
+    });
+    const result = await deps.service.getOverview('ten_1');
+    expect(result.quotas.maxOAuthClients).toBe(2);
   });
 
   test('derives_quotas_for_free_vs_paid_and_disabled_api_key_feature', async () => {

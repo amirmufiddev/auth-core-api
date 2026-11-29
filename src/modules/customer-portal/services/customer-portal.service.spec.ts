@@ -857,7 +857,7 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
         oauthRepo.createWithQuotaCheck as ReturnType<typeof mock>
       ).mockRejectedValue(
         BusinessError.forbidden(
-          'Tier Free hanya mengizinkan maksimal 1 OAuth client per tenant.',
+          'Paket ini mengizinkan maksimal 1 OAuth client per aplikasi.',
           'TIER_CLIENT_LIMIT_REACHED',
           { tenantId: 'ten_1', limit: 1 },
         ),
@@ -883,6 +883,35 @@ describe('CustomerPortalModule (TenantOwnerGuard & CustomerPortalService)', () =
       expect(caught).toBeInstanceOf(BusinessError);
       expect((caught as BusinessError).httpStatus).toBe(403);
       expect((caught as BusinessError).code).toBe('TIER_CLIENT_LIMIT_REACHED');
+    });
+
+    it('passes maxClients from the tier row even when the tier is not tier_free', async () => {
+      const { service, oauthRepo, featureCatalogService, tenantService } =
+        createServiceMocks({ tierId: 'tier_startup' });
+      (featureCatalogService.getTierById as ReturnType<typeof mock>).mockResolvedValue(
+        {
+          id: 'tier_startup',
+          code: 'startup',
+          name: 'Startup',
+          maxOAuthClients: 1,
+        },
+      );
+      (tenantService.getTenantById as ReturnType<typeof mock>).mockResolvedValue(
+        makeTenantRow({ tierId: 'tier_startup' }),
+      );
+
+      await service.createTenantOAuthClient('ten_1', 'usr_owner', {
+        name: 'Limited',
+        type: 'oidc-confidential',
+        redirectUris: ['https://app.example/callback'],
+        scopes: ['openid'],
+        pkceRequired: true,
+      });
+
+      expect(oauthRepo.createWithQuotaCheck).toHaveBeenCalledWith(
+        expect.anything(),
+        1,
+      );
     });
 
     it('should allow creating OAuth clients with undefined maxClients on paid tiers', async () => {

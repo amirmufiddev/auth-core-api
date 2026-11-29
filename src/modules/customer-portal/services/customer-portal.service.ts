@@ -17,9 +17,6 @@ import {
   type PortalOAuthClientType,
 } from '../interfaces/portal-oauth-client-repository.interface';
 
-const DEFAULT_TIER_ID = 'tier_free';
-const FREE_TIER_MAX_OAUTH_CLIENTS = 1;
-
 export interface PortalOAuthClientItem {
   id: string;
   tenantId: string;
@@ -167,9 +164,12 @@ export class CustomerPortalService {
     },
   ): Promise<PortalOAuthClientItem> {
     const tenant = await this.tenantService.getTenantById(tenantId);
+    const tier = this.featureCatalogService
+      ? await this.featureCatalogService.getTierById(tenant.tierId)
+      : null;
     const maxClients =
-      tenant.tierId === DEFAULT_TIER_ID
-        ? FREE_TIER_MAX_OAUTH_CLIENTS
+      tier && typeof tier.maxOAuthClients === 'number'
+        ? tier.maxOAuthClients
         : undefined;
 
     const normalizedScopes = Array.from(

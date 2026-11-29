@@ -84,7 +84,7 @@ export class PortalOAuthClientRepository implements IPortalOAuthClientRepository
         const currentCount = Number(row?.total ?? 0);
         if (currentCount >= maxClients) {
           throw BusinessError.forbidden(
-            'Tier Free hanya mengizinkan maksimal 1 OAuth client per aplikasi.',
+            `Paket ini mengizinkan maksimal ${maxClients} OAuth client per aplikasi.`,
             'TIER_CLIENT_LIMIT_REACHED',
             {
               tenantId: input.tenantId,
