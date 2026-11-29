@@ -8,7 +8,6 @@ import {
   IsObject,
   IsOptional,
   IsString,
-  Matches,
   MaxLength,
   Min,
   MinLength,
@@ -73,7 +72,6 @@ export class UpdateTenantFeatureConfigDto {
 export class CreateTierDto {
   @ApiProperty({ example: 'startup' })
   @IsString()
-  @Matches(/^[a-z][a-z0-9_]{0,31}$/)
   code!: string;
 
   @ApiProperty({ example: 'Startup' })
