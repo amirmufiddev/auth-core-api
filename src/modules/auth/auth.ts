@@ -82,6 +82,10 @@ import {
   resolveTenantCookieConfig,
 } from './multi-tenant/tenant-auth-hooks';
 import { buildStrongPasswordPlugin } from './strong-password.plugin';
+import {
+  PASSWORD_COMPROMISE_PATHS,
+  buildSetPasswordPlugin,
+} from './set-password.plugin';
 
 export type AgentAuthPluginFactory = (options: {
   providerName: string;
@@ -787,6 +791,7 @@ const buildPluginsConfig = (
       minLength: Number.isFinite(minPasswordLength) ? minPasswordLength : 8,
       maxLength: Number.isFinite(maxPasswordLength) ? maxPasswordLength : 128,
     }),
+    buildSetPasswordPlugin(),
   );
 
   if (isEnabled(fc, 'bearer', true)) {
@@ -1645,6 +1650,7 @@ const buildPluginsConfig = (
             'Kata sandi terdeteksi dalam kebocoran data publik.',
           ),
         ),
+        paths: PASSWORD_COMPROMISE_PATHS,
       }),
     );
   }

@@ -14,6 +14,7 @@ const NEW_PASSWORD_BODY_FIELD: Record<string, 'password' | 'newPassword'> = {
   '/phone-number/reset-password': 'password',
   '/admin/create-user': 'password',
   '/admin/set-user-password': 'newPassword',
+  '/set-password': 'newPassword',
 };
 
 function isNewPasswordEndpoint(path: string | undefined): boolean {
