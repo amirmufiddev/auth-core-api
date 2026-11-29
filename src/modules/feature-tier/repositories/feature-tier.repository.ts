@@ -11,7 +11,9 @@ import type {
   TenantAuthFeatureConfigRow,
 } from '@/database/schema';
 import type {
+  CreateTierRepoInput,
   IFeatureTierRepository,
+  TierUsageCounts,
   TierWithFeatures,
   UpdateTierPricingRepoInput,
   UpsertTenantFeatureConfigInput,
@@ -64,7 +66,7 @@ export class FeatureTierRepository implements IFeatureTierRepository {
     const tiers = await this.db
       .select()
       .from(schema.authTiers)
-      .orderBy(asc(schema.authTiers.sortOrder), asc(schema.authTiers.id));
+      .orderBy(asc(schema.authTiers.sortOrder), asc(schema.authTiers.name));
 
     const mappings = await this.db
       .select({
@@ -111,15 +113,80 @@ export class FeatureTierRepository implements IFeatureTierRepository {
     return row ?? null;
   }
 
+  async findTierByCode(code: string): Promise<AuthTier | null> {
+    const [row] = await this.db
+      .select()
+      .from(schema.authTiers)
+      .where(eq(schema.authTiers.code, code))
+      .limit(1);
+    return row ?? null;
+  }
+
+  async getMaxSortOrder(): Promise<number | null> {
+    const [row] = await this.db
+      .select({ value: sql<number | null>`max(${schema.authTiers.sortOrder})` })
+      .from(schema.authTiers);
+    return row?.value ?? null;
+  }
+
+  async findDefaultTier(): Promise<AuthTier | null> {
+    const [row] = await this.db
+      .select()
+      .from(schema.authTiers)
+      .where(eq(schema.authTiers.isDefault, true))
+      .orderBy(asc(schema.authTiers.sortOrder), asc(schema.authTiers.name))
+      .limit(1);
+    return row ?? null;
+  }
+
+  async insertTier(input: CreateTierRepoInput): Promise<AuthTier> {
+    return this.db.transaction(async (tx) => {
+      if (input.isDefault) {
+        await tx
+          .update(schema.authTiers)
+          .set({ isDefault: false, updatedAt: new Date() })
+          .where(ne(schema.authTiers.id, input.id));
+      }
+      const [created] = await tx
+        .insert(schema.authTiers)
+        .values(input)
+        .returning();
+      return created;
+    });
+  }
+
+  async deleteTier(tierId: string): Promise<boolean> {
+    const deleted = await this.db
+      .delete(schema.authTiers)
+      .where(eq(schema.authTiers.id, tierId))
+      .returning({ id: schema.authTiers.id });
+    return deleted.length > 0;
+  }
+
+  async countTierUsage(tierId: string): Promise<TierUsageCounts> {
+    const [tenants] = await this.db
+      .select({ value: sql<number>`count(*)::int` })
+      .from(schema.tenant)
+      .where(eq(schema.tenant.tierId, tierId));
+    const [billing] = await this.db
+      .select({ value: sql<number>`count(*)::int` })
+      .from(schema.tenantBillingRecords)
+      .where(eq(schema.tenantBillingRecords.tierId, tierId));
+    return {
+      tenantCount: Number(tenants?.value ?? 0),
+      billingCount: Number(billing?.value ?? 0),
+    };
+  }
+
   async updateTierPricing(
     tierId: string,
     input: UpdateTierPricingRepoInput,
   ): Promise<AuthTier | null> {
     return this.db.transaction(async (tx) => {
-      if (input.isPopular === true) {
+      if (input.isDefault === true) {
         await tx
           .update(schema.authTiers)
-          .set({ isPopular: false, updatedAt: new Date() })
+          .set({ isDefault: false, updatedAt: new Date() })
           .where(ne(schema.authTiers.id, tierId));
       }
 
@@ -140,6 +207,8 @@ export class FeatureTierRepository implements IFeatureTierRepository {
       if (input.maxOAuthClients !== undefined)
         patch.maxOAuthClients = input.maxOAuthClients;
       if (input.ctaLabel !== undefined) patch.ctaLabel = input.ctaLabel;
+      if (input.sortOrder !== undefined) patch.sortOrder = input.sortOrder;
+      if (input.isDefault !== undefined) patch.isDefault = input.isDefault;
 
       const [updated] = await tx
         .update(schema.authTiers)

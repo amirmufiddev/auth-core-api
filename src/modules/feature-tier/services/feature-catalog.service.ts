@@ -7,6 +7,7 @@ import type {
 } from '@/database/schema';
 import { AuthRuntimeRegistry } from '@/modules/auth';
 import type {
+  CreateTierDto,
   PublicPricingCatalogResponse,
   UpdateTierPricingDto,
 } from '../dto/feature-tier.dto';
@@ -15,6 +16,8 @@ import {
   type IFeatureTierRepository,
   type TierWithFeatures,
 } from '../interfaces/feature-tier-repository.interface';
+
+const TIER_CODE_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
 
 @Injectable()
 export class FeatureCatalogService {
@@ -61,6 +64,104 @@ export class FeatureCatalogService {
     return tier;
   }
 
+  private isUniqueViolation(error: unknown): boolean {
+    return (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      (error as { code?: string }).code === '23505'
+    );
+  }
+
+  async createTier(
+    dto: CreateTierDto,
+  ): Promise<{ tier: TierWithFeatures; catalogVersion: number }> {
+    const code = dto.code.trim();
+    if (!TIER_CODE_PATTERN.test(code)) {
+      throw BusinessError.badRequest(
+        'Kode tier harus diawali huruf kecil dan hanya berisi huruf kecil, angka, atau garis bawah.',
+        'TIER_CODE_INVALID',
+        { code },
+      );
+    }
+    const taken = await this.repo.findTierByCode(code);
+    if (taken) {
+      throw BusinessError.conflict(
+        `Kode tier '${code}' sudah dipakai.`,
+        'TIER_CODE_TAKEN',
+        { code },
+      );
+    }
+
+    const currentDefault = await this.repo.findDefaultTier();
+    const isDefault = dto.isDefault === true || !currentDefault;
+    const maxSort = await this.repo.getMaxSortOrder();
+    const sortOrder = dto.sortOrder ?? (maxSort === null ? 0 : maxSort + 1);
+
+    let created: AuthTier;
+    try {
+      created = await this.repo.insertTier({
+        id: `tier_${code}`,
+        code,
+        name: dto.name.trim(),
+        description: dto.description?.trim() || null,
+        sortOrder,
+        isDefault,
+        monthlyPrice: dto.monthlyPrice ?? 0,
+        yearlyPrice: dto.yearlyPrice ?? 0,
+        currency: dto.currency?.trim().toUpperCase() || 'IDR',
+        isPopular: dto.isPopular ?? false,
+        isCustomPrice: dto.isCustomPrice ?? false,
+        maxOAuthClients: dto.maxOAuthClients ?? null,
+        ctaLabel: dto.ctaLabel?.trim() || null,
+      });
+    } catch (error) {
+      if (this.isUniqueViolation(error)) {
+        throw BusinessError.conflict(
+          `Kode tier '${code}' sudah dipakai.`,
+          'TIER_CODE_TAKEN',
+          { code },
+        );
+      }
+      throw error;
+    }
+
+    const catalogVersion =
+      (await this.authRuntimeRegistry?.invalidateCatalog()) ?? 0;
+    return {
+      tier: { ...created, featureIds: [], featureCodes: [] },
+      catalogVersion,
+    };
+  }
+
+  async deleteTier(
+    tierId: string,
+  ): Promise<{ deleted: true; tierId: string; catalogVersion: number }> {
+    const existing = await this.repo.findTierById(tierId);
+    if (!existing) {
+      throw BusinessError.notFound('Tier', tierId);
+    }
+    if (existing.isDefault) {
+      throw BusinessError.conflict(
+        `Tier ${existing.name} adalah paket default dan tidak dapat dihapus.`,
+        'TIER_IS_DEFAULT',
+        { tierId },
+      );
+    }
+    const usage = await this.repo.countTierUsage(tierId);
+    if (usage.tenantCount > 0 || usage.billingCount > 0) {
+      throw BusinessError.conflict(
+        `Tier ${existing.name} masih dipakai dan tidak dapat dihapus.`,
+        'TIER_IN_USE',
+        { tierId, ...usage },
+      );
+    }
+    await this.repo.deleteTier(tierId);
+    const catalogVersion =
+      (await this.authRuntimeRegistry?.invalidateCatalog()) ?? 0;
+    return { deleted: true, tierId, catalogVersion };
+  }
+
   async updateTierPricing(
     tierId: string,
     dto: UpdateTierPricingDto,
@@ -68,6 +169,14 @@ export class FeatureCatalogService {
     const existing = await this.repo.findTierById(tierId);
     if (!existing) {
       throw BusinessError.notFound('Tier', tierId);
+    }
+
+    if (dto.isDefault === false && existing.isDefault) {
+      throw BusinessError.conflict(
+        `Tier ${existing.name} adalah satu-satunya paket default.`,
+        'TIER_DEFAULT_REQUIRED',
+        { tierId },
+      );
     }
 
     const updated = await this.repo.updateTierPricing(tierId, {
@@ -94,6 +203,8 @@ export class FeatureCatalogService {
       ...(dto.ctaLabel !== undefined
         ? { ctaLabel: dto.ctaLabel?.trim() || null }
         : {}),
+      ...(dto.sortOrder !== undefined ? { sortOrder: dto.sortOrder } : {}),
+      ...(dto.isDefault !== undefined ? { isDefault: dto.isDefault } : {}),
     });
 
     if (!updated) {
@@ -126,7 +237,10 @@ export class FeatureCatalogService {
 
     return {
       tiers: [...tiers]
-        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .sort(
+          (a, b) =>
+            a.sortOrder - b.sortOrder || a.name.localeCompare(b.name),
+        )
         .map((tier) => ({
           code: tier.code,
           tierId: tier.id,

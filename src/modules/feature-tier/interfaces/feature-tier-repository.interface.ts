@@ -16,6 +16,27 @@ export interface TierWithFeatures extends AuthTier {
   featureCodes: string[];
 }
 
+export interface TierUsageCounts {
+  tenantCount: number;
+  billingCount: number;
+}
+
+export interface CreateTierRepoInput {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  sortOrder: number;
+  isDefault: boolean;
+  monthlyPrice: number;
+  yearlyPrice: number;
+  currency: string;
+  isPopular: boolean;
+  isCustomPrice: boolean;
+  maxOAuthClients: number | null;
+  ctaLabel: string | null;
+}
+
 export interface UpdateTierPricingRepoInput {
   name?: string;
   description?: string | null;
@@ -26,6 +47,8 @@ export interface UpdateTierPricingRepoInput {
   isCustomPrice?: boolean;
   maxOAuthClients?: number | null;
   ctaLabel?: string | null;
+  sortOrder?: number;
+  isDefault?: boolean;
 }
 
 export interface UpsertTenantFeatureConfigInput {
@@ -47,6 +70,12 @@ export interface IFeatureTierRepository {
 
   listTiersWithFeatures(): Promise<TierWithFeatures[]>;
   findTierById(tierId: string): Promise<AuthTier | null>;
+  findTierByCode(code: string): Promise<AuthTier | null>;
+  getMaxSortOrder(): Promise<number | null>;
+  findDefaultTier(): Promise<AuthTier | null>;
+  insertTier(input: CreateTierRepoInput): Promise<AuthTier>;
+  deleteTier(tierId: string): Promise<boolean>;
+  countTierUsage(tierId: string): Promise<TierUsageCounts>;
   updateTierPricing(
     tierId: string,
     input: UpdateTierPricingRepoInput,

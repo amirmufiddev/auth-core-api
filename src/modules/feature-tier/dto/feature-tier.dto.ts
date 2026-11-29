@@ -8,6 +8,7 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
   Min,
   MinLength,
@@ -69,6 +70,81 @@ export class UpdateTenantFeatureConfigDto {
   clearSecretKeys?: string[];
 }
 
+export class CreateTierDto {
+  @ApiProperty({ example: 'startup' })
+  @IsString()
+  @Matches(/^[a-z][a-z0-9_]{0,31}$/)
+  code!: string;
+
+  @ApiProperty({ example: 'Startup' })
+  @IsString()
+  @MinLength(1)
+  @MaxLength(64)
+  name!: string;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  description?: string | null;
+
+  @ApiPropertyOptional({ example: 5 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  sortOrder?: number;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  isDefault?: boolean;
+
+  @ApiPropertyOptional({ example: 499000 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  monthlyPrice?: number;
+
+  @ApiPropertyOptional({ example: 4790000 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  yearlyPrice?: number;
+
+  @ApiPropertyOptional({ example: 'IDR' })
+  @IsOptional()
+  @IsString()
+  @MinLength(3)
+  @MaxLength(6)
+  currency?: string;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  isPopular?: boolean;
+
+  @ApiPropertyOptional({ example: false })
+  @IsOptional()
+  @IsBoolean()
+  isCustomPrice?: boolean;
+
+  @ApiPropertyOptional({ nullable: true, example: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  maxOAuthClients?: number | null;
+
+  @ApiPropertyOptional({ nullable: true, example: 'Pilih Business' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  ctaLabel?: string | null;
+}
+
 export class UpdateTierPricingDto {
   @ApiPropertyOptional({ example: 'Business' })
   @IsOptional()
@@ -126,6 +202,18 @@ export class UpdateTierPricingDto {
   @IsString()
   @MaxLength(64)
   ctaLabel?: string | null;
+
+  @ApiPropertyOptional({ example: 5 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  sortOrder?: number;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  isDefault?: boolean;
 }
 
 export interface PublicPricingTierDto {

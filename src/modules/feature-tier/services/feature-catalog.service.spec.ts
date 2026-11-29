@@ -122,6 +122,22 @@ function makeRepo(
     findTenantFeatureConfig: mock(() => Promise.resolve(null)),
     upsertTenantFeatureConfig: mock(() => Promise.reject(new Error('unused'))),
     bumpTenantConfigVersion: mock(() => Promise.resolve(1)),
+    findTierByCode: mock(() => Promise.resolve(null)),
+    getMaxSortOrder: mock(() => Promise.resolve(4)),
+    findDefaultTier: mock(() => Promise.resolve(tierFree)),
+    insertTier: mock((input) =>
+      Promise.resolve(
+        makeTier({
+          ...input,
+          createdAt: new Date('2026-01-02T00:00:00Z'),
+          updatedAt: new Date('2026-01-02T00:00:00Z'),
+        }),
+      ),
+    ),
+    deleteTier: mock(() => Promise.resolve(true)),
+    countTierUsage: mock(() =>
+      Promise.resolve({ tenantCount: 0, billingCount: 0 }),
+    ),
     ...overrides,
   };
 }
@@ -179,5 +195,132 @@ describe('FeatureCatalogService (Pricing Catalog & Updates)', () => {
     ]);
     expect(catalog.tiers[1].featureCodes).toEqual(['emailAndPassword']);
     expect((catalog.features[0] as Record<string, unknown>).id).toBeUndefined();
+  });
+});
+
+describe('FeatureCatalogService tier catalog CRUD', () => {
+  it('creates tier_{code} with an empty feature list and invalidates the catalog', async () => {
+    const repo = makeRepo();
+    const invalidateCatalog = mock(() => Promise.resolve(3));
+    const service = new FeatureCatalogService(repo, { invalidateCatalog } as any);
+
+    const result = await service.createTier({ code: 'startup', name: ' Startup ' });
+
+    expect(repo.insertTier).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'tier_startup',
+        code: 'startup',
+        name: 'Startup',
+        sortOrder: 5,
+        isDefault: false,
+        monthlyPrice: 0,
+        yearlyPrice: 0,
+        currency: 'IDR',
+        isPopular: false,
+        isCustomPrice: false,
+        maxOAuthClients: null,
+        ctaLabel: null,
+        description: null,
+      }),
+    );
+    expect(result.tier.featureIds).toEqual([]);
+    expect(result.tier.featureCodes).toEqual([]);
+    expect(result.catalogVersion).toBe(3);
+  });
+
+  it('forces isDefault when no default tier exists', async () => {
+    const repo = makeRepo({
+      findDefaultTier: mock(() => Promise.resolve(null)),
+      getMaxSortOrder: mock(() => Promise.resolve(null)),
+    });
+    const service = new FeatureCatalogService(repo);
+    await service.createTier({ code: 'solo', name: 'Solo' });
+    expect(repo.insertTier).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'tier_solo', isDefault: true, sortOrder: 0 }),
+    );
+  });
+
+  it('rejects an invalid code with TIER_CODE_INVALID', async () => {
+    const service = new FeatureCatalogService(makeRepo());
+    await expect(service.createTier({ code: 'Startup', name: 'Startup' })).rejects.toMatchObject({
+      code: 'TIER_CODE_INVALID',
+      httpStatus: 400,
+    });
+  });
+
+  it('rejects a duplicate code with TIER_CODE_TAKEN', async () => {
+    const repo = makeRepo({
+      findTierByCode: mock(() => Promise.resolve(makeTier({ code: 'free', id: 'tier_free' }))),
+    });
+    const service = new FeatureCatalogService(repo);
+    await expect(service.createTier({ code: 'free', name: 'Free 2' })).rejects.toMatchObject({
+      code: 'TIER_CODE_TAKEN',
+      httpStatus: 409,
+    });
+  });
+
+  it('maps a unique violation from insertTier to TIER_CODE_TAKEN', async () => {
+    const repo = makeRepo({
+      insertTier: mock(() => Promise.reject({ code: '23505' })),
+    });
+    const service = new FeatureCatalogService(repo);
+    await expect(service.createTier({ code: 'startup', name: 'Startup' })).rejects.toMatchObject({
+      code: 'TIER_CODE_TAKEN',
+      httpStatus: 409,
+    });
+  });
+
+  it('rejects clearing the current default with TIER_DEFAULT_REQUIRED', async () => {
+    const service = new FeatureCatalogService(makeRepo());
+    await expect(
+      service.updateTierPricing('tier_free', { isDefault: false }),
+    ).rejects.toMatchObject({ code: 'TIER_DEFAULT_REQUIRED', httpStatus: 409 });
+  });
+
+  it('passes isDefault true through to the repository', async () => {
+    const repo = makeRepo();
+    const service = new FeatureCatalogService(repo);
+    await service.updateTierPricing('tier_business', { isDefault: true, sortOrder: 1 });
+    expect(repo.updateTierPricing).toHaveBeenCalledWith(
+      'tier_business',
+      expect.objectContaining({ isDefault: true, sortOrder: 1 }),
+    );
+  });
+
+  it('deletes an unused non-default tier and invalidates the catalog', async () => {
+    const repo = makeRepo();
+    const invalidateCatalog = mock(() => Promise.resolve(4));
+    const service = new FeatureCatalogService(repo, { invalidateCatalog } as any);
+    const result = await service.deleteTier('tier_business');
+    expect(repo.deleteTier).toHaveBeenCalledWith('tier_business');
+    expect(result).toEqual({ deleted: true, tierId: 'tier_business', catalogVersion: 4 });
+  });
+
+  it('rejects deleting the default tier with TIER_IS_DEFAULT', async () => {
+    const service = new FeatureCatalogService(makeRepo());
+    await expect(service.deleteTier('tier_free')).rejects.toMatchObject({
+      code: 'TIER_IS_DEFAULT',
+      httpStatus: 409,
+    });
+  });
+
+  it('rejects deleting a tier that still has tenants or billing rows', async () => {
+    const repo = makeRepo({
+      countTierUsage: mock(() => Promise.resolve({ tenantCount: 0, billingCount: 2 })),
+    });
+    const service = new FeatureCatalogService(repo);
+    await expect(service.deleteTier('tier_business')).rejects.toMatchObject({
+      code: 'TIER_IN_USE',
+      httpStatus: 409,
+      context: { tenantCount: 0, billingCount: 2 },
+    });
+  });
+
+  it('returns TIER_NOT_FOUND when deleting a missing tier', async () => {
+    const service = new FeatureCatalogService(makeRepo());
+    await expect(service.deleteTier('tier_missing')).rejects.toMatchObject({
+      code: 'TIER_NOT_FOUND',
+      httpStatus: 404,
+    });
   });
 });

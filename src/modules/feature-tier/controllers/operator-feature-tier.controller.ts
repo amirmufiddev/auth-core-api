@@ -1,15 +1,18 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
+  Post,
   Put,
   VERSION_NEUTRAL,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { RequirePlatformPermission } from '@/modules/rbac';
 import {
+  CreateTierDto,
   UpdateFeatureStatusDto,
   UpdateTierFeaturesDto,
   UpdateTierPricingDto,
@@ -47,6 +50,22 @@ export class OperatorFeatureTierController {
   @ApiOperation({ summary: 'Daftar seluruh tier beserta matriks fiturnya' })
   async listTiers() {
     return this.catalogService.listTiers();
+  }
+
+  @Post('tiers')
+  @RequirePlatformPermission('tier:update')
+  @ApiOperation({ summary: 'Buat tier baru dengan matriks fitur kosong' })
+  async createTier(@Body() body: CreateTierDto) {
+    return this.catalogService.createTier(body);
+  }
+
+  @Delete('tiers/:tierId')
+  @RequirePlatformPermission('tier:update')
+  @ApiOperation({
+    summary: 'Hapus tier yang bukan default dan tidak sedang dipakai',
+  })
+  async deleteTier(@Param('tierId') tierId: string) {
+    return this.catalogService.deleteTier(tierId);
   }
 
   @Put('tiers/:tierId/features')

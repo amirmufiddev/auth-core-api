@@ -58,7 +58,8 @@ export const PLATFORM_PERMISSION_CATALOG: PlatformPermissionModule[] = [
       {
         action: 'update',
         label: 'Ubah matriks',
-        description: 'Mengubah status fitur dan isi tier',
+        description:
+          'Membuat tier, mengubah metadata dan matriks fitur, serta menghapus tier yang tidak dipakai',
       },
     ],
   },
